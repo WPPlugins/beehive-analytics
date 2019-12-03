@@ -1,6 +1,6 @@
 === Beehive Google Analytics Dashboard Plugin for WordPress ===
 Plugin Name: Beehive Google Analytics Dashboard Plugin for WordPress
-Version: 3.2.1
+Version: 3.2.2
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
 Tags: google analytics wordpress, website analytics, google analytics report, google analytics dashboard, add google analytics to wordpress, google analytics wordpress plugin, free website analytics, best google analytics wordpress plugin, statistics, reports
 Author URI: https://premium.wpmudev.org/
@@ -9,7 +9,7 @@ Contributors: WPMUDEV
 Requires at least: 4.6
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 3.2.1
+Stable tag: 3.2.2
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -112,6 +112,24 @@ Beehive includes tools that make it easy for you to comply with data protection 
 2. Beehivee Analytics does statistical overviews of your content for today, yesterday, 7 days, 30 days, 90 days, or the past year.
 
 == Changelog ==
+
+= 3.2.2 (2019-12-03) =
+**📦 New:**
+
+- Added admin pages tracking option in single sites.
+
+**👌 Improvements:**
+
+- Show loading indicator when stats are being loaded.
+- Hide IP Anonymization settings in subsites if forced from network.
+- Updated the UI descriptions.
+- Show error message in plugin settings when required APIs are not enabled.
+
+**🐛 Bug Fixes:**
+
+- Fixed conflict with UpdraftPlus.
+- Fixed conflict with Backup Buddy.
+- Fixed wrong tooltip title in statistics page.
 
 = 3.2.1 (2019-10-28) =
 **📦 New:**

@@ -1,6 +1,6 @@
-=== Beehive Google Analytics Dashboard Plugin for WordPress ===
-Plugin Name: Beehive Google Analytics Dashboard Plugin for WordPress
-Version: 3.2.2
+=== Beehive Analytics ===
+Plugin Name: Beehive Analytics
+Version: 3.2.3
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
 Tags: google analytics wordpress, website analytics, google analytics report, google analytics dashboard, add google analytics to wordpress, google analytics wordpress plugin, free website analytics, best google analytics wordpress plugin, statistics, reports
 Author URI: https://premium.wpmudev.org/
@@ -9,7 +9,7 @@ Contributors: WPMUDEV
 Requires at least: 4.6
 Tested up to: 5.3
 Requires PHP: 5.4
-Stable tag: 3.2.2
+Stable tag: 3.2.3
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Add Google Analytics to WordPress, simple tracking code setup, free website stat
 
 **Trying to find how to add Google Analytics to WordPress or where you put the Google Analytics code? Beehive adds customizable Google Analytics dashboards to WordPress so you can track user behavior right from your single WordPress install or Multisite install**
 
-Fill your WordPress dashboard with valuable visitor data with just a click. Install, connect and create dashboards for your users.
+Fill your WordPress dashboard with valuable visitor data with just a click. Just install, connect and create dashboards for your users.
 
 ### Add Analytics Information Reports Including:
 * Analytics Overview - Users and Page Views for the current day, yesterday, 7 days, 30 days, 90 days or year.
@@ -38,7 +38,7 @@ Fill your WordPress dashboard with valuable visitor data with just a click. Inst
 * Social Networks - Learn what social networks push the most traffic back to your site.
 
 ### Add the Best in Google Analytics
-Originally released premium-only in 2009, Beehive has consistently ranked in the top 10 WPMU DEV premium plugins for total downloads and active installs. To celebrate 10-years of analytics we are making one of the best Google Analytics WordPress Plugins on the market free for everyone. Give website analytics free to all your clients!
+Originally released premium-only in 2009, Beehive has consistently ranked in the top 10 WPMU DEV premium plugins for total downloads and active installs. To celebrate 10-years of analytics we are making one of the best Google Analytics WordPress Plugin on the market free for everyone. Give website analytics free to all your clients!
 
 ###  Beehive Quick and Easy Setup for Smart Data-Driven Decisions
 Set up with Beehive is as easy as connecting your Google profile and verifying your site. No more hunting through code files or manually adding tracking links. Beehive makes it easy to get valuable statistics for bloggers, small business websites, eCommerce sites, enterprise networks and more.
@@ -108,12 +108,23 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 == Screenshots ==
 
-1. The Beehive Analytics setup wizard makes it easy to sync your Google account with just a few clicks.
-2. Beehivee Analytics does statistical overviews of your content for today, yesterday, 7 days, 30 days, 90 days, or the past year.
+1.
+2.
+3.
+4.
 
 == Changelog ==
 
-= 3.2.2 (2019-12-03) =
+= 3.2.3 (2019-12-16) =
+**👌 Improvements:**
+
+- Use Select2 for Google Analytics view selector.
+
+**🐛 Bug Fixes:**
+
+- WP 5.3.1 breaks statistics when an array is passed to wp_kses_post.
+
+= 3.2.2 (2019-11-20) =
 **📦 New:**
 
 - Added admin pages tracking option in single sites.
@@ -121,7 +132,7 @@ Beehive includes tools that make it easy for you to comply with data protection 
 **👌 Improvements:**
 
 - Show loading indicator when stats are being loaded.
-- Hide IP Anonymization settings in subsites if forced from network.
+- Hide IP Anonymization settings in subsites if forced from the network.
 - Updated the UI descriptions.
 - Show error message in plugin settings when required APIs are not enabled.
 
@@ -129,7 +140,7 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 - Fixed conflict with UpdraftPlus.
 - Fixed conflict with Backup Buddy.
-- Fixed wrong tooltip title in statistics page.
+- Fixed wrong tooltip title in the statistics page.
 
 = 3.2.1 (2019-10-28) =
 **📦 New:**

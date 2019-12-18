@@ -60,7 +60,7 @@ class Actions extends Base {
 			if ( 'network' === $state['origin'] ) {
 				$url = Template::settings_page( 'general', true );
 			} else {
-				$url = Template::settings_page( 'general', true, $state['origin'] );
+				$url = Template::settings_page( 'general', false, $state['origin'] );
 			}
 
 			// Setup redirect url.

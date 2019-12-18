@@ -76,7 +76,7 @@ do_action( 'beehive_google_account_notice' );
 
 	<div class="sui-form-field">
 		<label for="beehive-settings-google-account-id" class="sui-label"><?php esc_html_e( 'Choose your view (profile)', 'ga_trans' ); ?></label>
-		<select name="google[account_id]" id="beehive-settings-google-account-id">
+		<select class="sui-select" name="google[account_id]" id="beehive-settings-google-account-id">
 			<?php if ( empty( $accounts ) ) : ?>
 				<option value=""><?php esc_html_e( 'No website information', 'ga_trans' ); ?></option>
 			<?php else : ?>

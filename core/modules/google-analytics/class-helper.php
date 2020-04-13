@@ -1,4 +1,13 @@
 <?php
+/**
+ * The Google analytics helper class.
+ *
+ * @link    http://premium.wpmudev.org
+ * @since   3.2.0
+ *
+ * @author  Joel James <joel@incsub.com>
+ * @package Beehive\Core\Modules\Google_Analytics
+ */
 
 namespace Beehive\Core\Modules\Google_Analytics;
 
@@ -10,14 +19,24 @@ use Beehive\Core\Utils\Abstracts\Base;
 use Beehive\Core\Modules\Google_Auth\Helper as Auth_Helper;
 
 /**
- * The Google analytics helper class.
+ * Class Helper
  *
- * @link   http://premium.wpmudev.org
- * @since  3.2.0
- *
- * @author Joel James <joel@incsub.com>
+ * @package Beehive\Core\Modules\Google_Analytics
  */
 class Helper extends Base {
+
+	/**
+	 * List of plugin stats pages.
+	 *
+	 * @var array $plugin_pages
+	 *
+	 * @since 3.2.0
+	 * @since 3.2.4 Moved to module.
+	 */
+	public static $stats_pages = array(
+		'statistics_page_beehive-google-analytics',
+		'statistics_page_beehive-google-analytics-network',
+	);
 
 	/**
 	 * Get the post types where we can show analytics meta box.
@@ -30,7 +49,7 @@ class Helper extends Base {
 	 * @return array
 	 */
 	public function post_types() {
-		$post_types = [ 'post', 'page' ];
+		$post_types = array( 'post', 'page' );
 
 		/**
 		 * Filter to add/remove custom post types from analytics meta box.
@@ -50,13 +69,14 @@ class Helper extends Base {
 	 * If current site is not logged in, we can access the stats
 	 * data using network creds. Only in multisite.
 	 *
-	 * @param bool $network Network flag.
+	 * @param bool            $network   Network flag.
+	 * @param \Exception|bool $exception Exception if any.
 	 *
 	 * @since 3.2.0
 	 *
 	 * @return bool
 	 */
-	public function can_get_stats( $network = false ) {
+	public function can_get_stats( $network = false, &$exception = false ) {
 		// Get current source.
 		$source = $this->login_source( $network );
 
@@ -73,7 +93,14 @@ class Helper extends Base {
 		 *
 		 * @since 3.2.0
 		 */
-		return apply_filters( 'beehive_google_can_get_stats', $can );
+		$can = apply_filters( 'beehive_google_can_get_stats', $can );
+
+		// Setup an exception for not logged in status.
+		if ( ! $can ) {
+			$exception = new \Exception( __( 'You need to authenticate with your Google account to enable access to statistics.', 'ga_trans' ) );
+		}
+
+		return $can;
 	}
 
 	/**
@@ -124,5 +151,20 @@ class Helper extends Base {
 		 * @since 3.2.0
 		 */
 		return apply_filters( 'beehive_google_analytics_login_source', $source );
+	}
+
+	/**
+	 * Check if current page is plugin stats page.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @return bool
+	 */
+	public static function is_plugin_stats() {
+		// Get current screen id.
+		$current_screen = get_current_screen();
+
+		// Check if current page is our plugin stats page.
+		return isset( $current_screen->id ) && in_array( $current_screen->id, self::$stats_pages, true );
 	}
 }

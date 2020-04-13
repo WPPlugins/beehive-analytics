@@ -1,4 +1,13 @@
 <?php
+/**
+ * The Google auth class.
+ *
+ * @link    http://premium.wpmudev.org
+ * @since   3.2.0
+ *
+ * @author  Joel James <joel@incsub.com>
+ * @package Beehive\Core\Modules\Google_Auth
+ */
 
 namespace Beehive\Core\Modules\Google_Auth;
 
@@ -11,15 +20,11 @@ use Beehive\Core\Helpers\General;
 use Google_Service_PeopleService;
 use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Utils\Abstracts\Base;
-use Beehive\Core\Modules\Google_Auth\Views\Settings;
 
 /**
- * The Google auth class.
+ * Class Auth
  *
- * @link   http://premium.wpmudev.org
- * @since  3.2.0
- *
- * @author Joel James <joel@incsub.com>
+ * @package Beehive\Core\Modules\Google_Auth
  */
 class Auth extends Base {
 
@@ -41,9 +46,14 @@ class Auth extends Base {
 	 */
 	public function init() {
 		// Init child class.
-		Ajax::instance()->init();
 		Actions::instance()->init();
-		Settings::instance()->init();
+		Actions::instance();
+
+		// Views.
+		Views\Admin::instance()->init();
+
+		// Register endpoints.
+		Endpoints\Auth::instance();
 	}
 
 	/**
@@ -121,13 +131,13 @@ class Auth extends Base {
 		 *
 		 * @since 3.2.0
 		 */
-		$scopes = (array) apply_filters( 'beehive_google_auth_scopes', [] );
+		$scopes = (array) apply_filters( 'beehive_google_auth_scopes', array() );
 
 		// These are always required.
-		$required_scopes = [
+		$required_scopes = array(
 			Google_Service_PeopleService::USERINFO_PROFILE,
 			Google_Service_PeopleService::USERINFO_EMAIL,
-		];
+		);
 
 		// Merge all scopes.
 		$scopes = array_unique( array_merge( $required_scopes, $scopes ) );
@@ -171,7 +181,7 @@ class Auth extends Base {
 		 */
 		$default_client_id = apply_filters_deprecated(
 			'ga_project_client_id',
-			[ '640050123521-r5bp4142nh6dkh8bn0e6sn3pv852v3fm.apps.googleusercontent.com' ],
+			array( '640050123521-r5bp4142nh6dkh8bn0e6sn3pv852v3fm.apps.googleusercontent.com' ),
 			'3.2.0',
 			'beehive_google_default_client_id'
 		);
@@ -185,7 +195,7 @@ class Auth extends Base {
 		 */
 		$default_client_secret = apply_filters_deprecated(
 			'ga_project_client_secret',
-			[ 'wWEelqN4DvE2DJjUPp-4KSka' ],
+			array( 'wWEelqN4DvE2DJjUPp-4KSka' ),
 			'3.2.0',
 			'beehive_google_default_client_secret'
 		);
@@ -251,17 +261,19 @@ class Auth extends Base {
 		}
 
 		// Remove Google login data.
-		$logout = beehive_analytics()->settings->update_group( [], 'google_login', $network );
+		$logout = beehive_analytics()->settings->update_group( array(), 'google_login', $network );
 
-		// Remove the account id.
+		// Remove the account id and tracking id.
 		if ( $logout ) {
 			beehive_analytics()->settings->update( 'account_id', '', 'google', $network );
+			beehive_analytics()->settings->update( 'auto_track', '', 'misc', $network );
 		}
 
 		// Delete profiles from cache.
-		Cache::delete_cache( 'google_profiles', true, $network );
+		Cache::delete_transient( 'google_profiles', $network );
 
 		// Refresh caches.
+		Cache::refresh_transient();
 		Cache::refresh_cache();
 
 		/**

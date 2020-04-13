@@ -1,4 +1,13 @@
 <?php
+/**
+ * The Google general data class.
+ *
+ * @link    http://premium.wpmudev.org
+ * @since   3.2.0
+ *
+ * @author  Joel James <joel@incsub.com>
+ * @package Beehive\Core\Modules\Google_Auth
+ */
 
 namespace Beehive\Core\Modules\Google_Auth;
 
@@ -11,12 +20,9 @@ use Beehive\Core\Utils\Abstracts\Google_API;
 use Google_Service_PeopleService as Google_People;
 
 /**
- * The Google general data class.
+ * Class Data
  *
- * @link   http://premium.wpmudev.org
- * @since  3.2.0
- *
- * @author Joel James <joel@incsub.com>
+ * @package Beehive\Core\Modules\Google_Auth
  */
 class Data extends Google_API {
 
@@ -47,12 +53,12 @@ class Data extends Google_API {
 				// Get name and email address.
 				$person = $people->people->get(
 					'people/me',
-					[ 'personFields' => 'names,emailAddresses,photos' ]
+					array( 'personFields' => 'names,emailAddresses,photos' )
 				);
 
 				// Could not find.
 				if ( empty( $person ) ) {
-					return [];
+					return array();
 				}
 
 				// Get names.
@@ -63,11 +69,11 @@ class Data extends Google_API {
 				$photos = $person->getPhotos();
 
 				// Set data.
-				$user = [
+				$user = array(
 					'name'  => isset( $names[0] ) ? $names[0]->getDisplayName() : '',
 					'email' => isset( $emails[0] ) ? $emails[0]->getValue() : '',
 					'photo' => isset( $photos[0] ) ? $photos[0]->getUrl() : '',
-				];
+				);
 
 				// Get existing values.
 				$google_login = beehive_analytics()->settings->get_options( 'google_login', $network );
@@ -89,12 +95,12 @@ class Data extends Google_API {
 				 */
 				do_action( 'beehive_after_google_user_fetch', $user );
 			} catch ( Google_Service_Exception $e ) {
-				$user = [];
+				$user = array();
 
 				// Process the exception.
 				$this->error( $e );
 			} catch ( Exception $e ) {
-				$user = [];
+				$user = array();
 
 				// Process the exception.
 				$this->error( $e );

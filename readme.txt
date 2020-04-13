@@ -1,15 +1,15 @@
 === Beehive Analytics ===
 Plugin Name: Beehive Analytics
-Version: 3.2.3
+Version: 3.2.4
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
 Tags: google analytics wordpress, website analytics, google analytics report, google analytics dashboard, add google analytics to wordpress, google analytics wordpress plugin, free website analytics, best google analytics wordpress plugin, statistics, reports
 Author URI: https://premium.wpmudev.org/
 Author: WPMU DEV
 Contributors: WPMUDEV
 Requires at least: 4.6
-Tested up to: 5.3
+Tested up to: 5.4
 Requires PHP: 5.4
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Add Google Analytics to WordPress, simple tracking code setup, free website stat
 
 **Trying to find how to add Google Analytics to WordPress or where you put the Google Analytics code? Beehive adds customizable Google Analytics dashboards to WordPress so you can track user behavior right from your single WordPress install or Multisite install**
 
-Fill your WordPress dashboard with valuable visitor data with just a click. Just install, connect and create dashboards for your users.
+Fill your WordPress dashboard with valuable visitor data with just a click. Install, connect and create dashboards for your users.
 
 ### Add Analytics Information Reports Including:
 * Analytics Overview - Users and Page Views for the current day, yesterday, 7 days, 30 days, 90 days or year.
@@ -38,7 +38,7 @@ Fill your WordPress dashboard with valuable visitor data with just a click. Just
 * Social Networks - Learn what social networks push the most traffic back to your site.
 
 ### Add the Best in Google Analytics
-Originally released premium-only in 2009, Beehive has consistently ranked in the top 10 WPMU DEV premium plugins for total downloads and active installs. To celebrate 10-years of analytics we are making one of the best Google Analytics WordPress Plugin on the market free for everyone. Give website analytics free to all your clients!
+Originally released premium-only in 2009, Beehive has consistently ranked in the top 10 WPMU DEV premium plugins for total downloads and active installs. To celebrate 10-years of analytics we are making one of the best Google Analytics WordPress Plugins on the market free for everyone. Give website analytics free to all your clients!
 
 ###  Beehive Quick and Easy Setup for Smart Data-Driven Decisions
 Set up with Beehive is as easy as connecting your Google profile and verifying your site. No more hunting through code files or manually adding tracking links. Beehive makes it easy to get valuable statistics for bloggers, small business websites, eCommerce sites, enterprise networks and more.
@@ -108,12 +108,38 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 == Screenshots ==
 
-1.
-2.
-3.
-4.
+1. Beehive makes connecting Google Analytics super simple
+2. Customize your dashboard view with all the statistics you need
+3. Know what channels are sending you the most traffic
+4. See what locations you should be targeting and what pages are performing best
+5. Compare stats over specific time frames
+6. Give capabilities based on user role
 
 == Changelog ==
+
+= 3.2.4 (2020-04-13) =
+**📦 New:**
+
+- Added dashboard page.
+- Upgraded statistics page to use SUI.
+- Upgraded statistics widget to use SUI.
+- Added white labelling support.
+- Added ability to clear statistics cache from plugin settings.
+- Added rest endpoints for statistics and settings.
+- Added new filters for domain mapping support.
+
+**👌 Improvements:**
+
+- Upgraded to new SUI.
+- Improved UX to connect with Google.
+- Using ChartJS for all charts except Geo Chart.
+- Improved caching using transient.
+- Store plugin version in subsites for the upgrade process.
+- Merged reports and permission settings.
+
+**🐛 Bug Fixes:**
+
+- Fixed domain mapping support.
 
 = 3.2.3 (2019-12-16) =
 **👌 Improvements:**

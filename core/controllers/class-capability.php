@@ -1,4 +1,12 @@
 <?php
+/**
+ * The capability class of the plugin.
+ *
+ * @link    http://premium.wpmudev.org
+ * @since   3.2.0
+ * @author  Joel James <joel@incsub.com>
+ * @package Beehive\Core\Controllers
+ */
 
 namespace Beehive\Core\Controllers;
 
@@ -9,12 +17,9 @@ use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Utils\Abstracts\Base;
 
 /**
- * The capability class of the plugin.
+ * Class Capability
  *
- * @link   http://premium.wpmudev.org
- * @since  3.2.0
- *
- * @author Joel James <joel@incsub.com>
+ * @package Beehive\Core\Controllers
  */
 class Capability extends Base {
 
@@ -45,11 +50,11 @@ class Capability extends Base {
 	 */
 	public function init() {
 		// Set capability to roles after settings update.
-		add_action( 'beehive_settings_update', [ $this, 'set_analytics_capability' ], 10, 3 );
+		add_action( 'beehive_settings_update', array( $this, 'set_analytics_capability' ), 10, 3 );
 
 		// Make sure admins always have access.
-		add_filter( 'user_has_cap', [ $this, 'filter_settings_cap' ], 10, 3 );
-		add_filter( 'user_has_cap', [ $this, 'filter_analytics_cap' ], 10, 3 );
+		add_filter( 'user_has_cap', array( $this, 'filter_settings_cap' ), 10, 3 );
+		add_filter( 'user_has_cap', array( $this, 'filter_analytics_cap' ), 10, 3 );
 	}
 
 	/**
@@ -87,7 +92,7 @@ class Capability extends Base {
 
 		// Make sure admin user has the capability in single installations.
 		if ( ! is_multisite() ) {
-			$enabled_roles = array_merge( [ 'administrator' ], $enabled_roles );
+			$enabled_roles = array_merge( array( 'administrator' ), $enabled_roles );
 		}
 
 		// Loop through each roles.

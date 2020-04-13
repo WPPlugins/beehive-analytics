@@ -1,1369 +1,1383 @@
-# Copyright (C) 2019 WPMU DEV
+# Copyright (C) 2020 WPMU DEV
 # This file is distributed under the GNU General Public License (Version 2 - GPLv2).
 msgid ""
 msgstr ""
-"Project-Id-Version: Beehive Pro 3.2.3\n"
+"Project-Id-Version: Beehive Pro 3.2.4\n"
 "Report-Msgid-Bugs-To: https://wpmudev.org\n"
-"POT-Creation-Date: 2019-12-18 10:52:21+00:00\n"
+"POT-Creation-Date: 2020-04-13 09:15:17+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2019-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2020-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: app/templates/modals/google/logout.php:23
-#: app/templates/modals/google/logout.php:47
-#: app/templates/settings/google/account.php:61
-msgid "Log out"
-msgstr ""
-
-#: app/templates/modals/google/logout.php:26
-#: app/templates/modals/google/switch.php:26
-#: app/templates/modals/onboarding/google/account.php:32
-#: app/templates/modals/onboarding/google/single-setup.php:33
-#: app/templates/modals/onboarding/pro-sites.php:30
-#: app/templates/modals/onboarding/setup.php:69
-#: app/templates/modals/onboarding/setup.php:143
-#: app/templates/modals/onboarding/setup.php:185
-msgid "Close this dialog window"
-msgstr ""
-
-#: app/templates/modals/google/logout.php:34
-msgid "Logging out will remove analytics from your Dashboard."
-msgstr ""
-
-#: app/templates/modals/google/logout.php:35
-msgid "Are you sure you want to logout?"
-msgstr ""
-
-#: app/templates/modals/google/logout.php:42
-#: app/templates/modals/google/switch.php:42
-msgid "Cancel"
-msgstr ""
-
-#: app/templates/modals/google/switch.php:23
-#: app/templates/modals/google/switch.php:47
-msgid "Switch profile"
-msgstr ""
-
-#: app/templates/modals/google/switch.php:34
-msgid ""
-"When you switch your profile, you will be logged out and analytics will be "
-"removed from Dashboard."
-msgstr ""
-
-#: app/templates/modals/google/switch.php:35
-msgid "Are you sure you want to switch?"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:26
-msgid "Set up your account"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:29
-msgid ""
-"We have successfully connected your Google account. The next step is to "
-"choose your Analytics View to get data feeding."
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:41
-msgid "Choose your analytics view (profile)"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:44
-#: app/templates/settings/google/account.php:81
-msgid "No website information"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:58
-#: app/templates/settings/google/account.php:95
-msgid ""
-"You don't have any Google Analytics profile connected to your account. To "
-"get going, just <a href=\"%s\" target=\"_blank\">sign up for Google "
-"Analytics</a>."
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:70
-#: app/templates/settings/google/account.php:108
-msgid ""
-"Automatically add the Google Analytics tracking code to the <head> of my "
-"site"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:78
-msgid "Display Analytics statistics to:"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:95
-#: app/templates/settings/tabs/permissions.php:50
-msgid "Allow site admins to overwrite this setting"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/account.php:100
-#: app/templates/modals/onboarding/pro-sites.php:65
-msgid "Continue"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:24
-#: app/templates/modals/onboarding/google/single-setup.php:24
-#: app/templates/modals/onboarding/google/subsite-setup.php:27
-msgid "Welcome to %s"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:28
-#: app/templates/modals/onboarding/google/single-setup.php:28
-#: app/templates/modals/onboarding/google/subsite-setup.php:31
-msgid ""
-"%s, welcome to the hottest Google Analytics plugin for WordPress. Let's get "
-"started by connecting your Google Analytics account so that we can feed "
-"your analytics data.  If you only want to enable tracking without reports, "
-"you can paste your analytics code via the link below."
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:44
-#: app/templates/modals/onboarding/google/network-setup.php:58
-#: app/templates/modals/onboarding/google/single-setup.php:44
-#: app/templates/modals/onboarding/google/single-setup.php:58
-#: app/templates/modals/onboarding/google/subsite-setup.php:51
-#: app/templates/modals/onboarding/google/subsite-setup.php:69
-#: app/templates/modals/onboarding/google/subsite-setup.php:84
-#: app/templates/settings/google/network-setup.php:29
-#: app/templates/settings/google/network-setup.php:42
-#: app/templates/settings/google/single-setup.php:29
-#: app/templates/settings/google/single-setup.php:43
-#: app/templates/settings/google/subsite-setup.php:39
-#: app/templates/settings/google/subsite-setup.php:51
-#: app/templates/settings/google/subsite-setup.php:66
-msgid "Connect with Google"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:45
-#: app/templates/modals/onboarding/google/single-setup.php:45
-#: app/templates/modals/onboarding/google/subsite-setup.php:70
-#: app/templates/settings/google/network-setup.php:30
-#: app/templates/settings/google/single-setup.php:30
-#: app/templates/settings/google/subsite-setup.php:52
-msgid "Set up API Project"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:52
-#: app/templates/modals/onboarding/google/single-setup.php:52
-#: app/templates/modals/onboarding/google/subsite-setup.php:78
-#: app/templates/settings/google/network-setup.php:36
-#: app/templates/settings/google/single-setup.php:37
-#: app/templates/settings/google/subsite-setup.php:60
-msgid ""
-"Easily connect with Google by clicking the “Connect with Google” button and "
-"pasting the access code below. Please note, we only retrieve analytics "
-"information and no personally identifiable data."
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:63
-#: app/templates/modals/onboarding/google/single-setup.php:63
-#: app/templates/modals/onboarding/google/subsite-setup.php:95
-#: app/templates/settings/google/network-setup.php:47
-#: app/templates/settings/google/single-setup.php:48
-#: app/templates/settings/google/subsite-setup.php:71
-msgid "Access Code"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:64
-#: app/templates/modals/onboarding/google/single-setup.php:64
-#: app/templates/modals/onboarding/google/subsite-setup.php:96
-#: app/templates/settings/google/network-setup.php:48
-#: app/templates/settings/google/single-setup.php:49
-#: app/templates/settings/google/subsite-setup.php:72
-msgid "Place access code here"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:70
-#: app/templates/modals/onboarding/google/network-setup.php:96
-#: app/templates/modals/onboarding/google/single-setup.php:70
-#: app/templates/modals/onboarding/google/single-setup.php:96
-#: app/templates/modals/onboarding/google/subsite-setup.php:102
-#: app/templates/modals/onboarding/google/subsite-setup.php:128
-#: app/templates/settings/google/network-setup.php:54
-#: app/templates/settings/google/network-setup.php:79
-#: app/templates/settings/google/single-setup.php:55
-#: app/templates/settings/google/single-setup.php:81
-#: app/templates/settings/google/subsite-setup.php:78
-#: app/templates/settings/google/subsite-setup.php:104
-msgid "Authorize"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:79
-#: app/templates/modals/onboarding/google/single-setup.php:79
-#: app/templates/modals/onboarding/google/subsite-setup.php:111
-#: app/templates/settings/google/network-setup.php:62
-#: app/templates/settings/google/single-setup.php:64
-#: app/templates/settings/google/subsite-setup.php:87
-msgid ""
-"We recommend to set up API project, as it results in smoother experience "
-"for site admins. You can check the documentation on how to set up API "
-"project <a href=\"%s\" target=\"_blank\">here</a>."
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:83
-#: app/templates/modals/onboarding/google/single-setup.php:83
-#: app/templates/modals/onboarding/google/subsite-setup.php:115
-#: app/templates/settings/google/network-setup.php:66
-#: app/templates/settings/google/single-setup.php:68
-#: app/templates/settings/google/subsite-setup.php:91
-msgid "Google Client ID"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:84
-#: app/templates/modals/onboarding/google/single-setup.php:84
-#: app/templates/modals/onboarding/google/subsite-setup.php:116
-#: app/templates/settings/google/network-setup.php:67
-#: app/templates/settings/google/single-setup.php:69
-#: app/templates/settings/google/subsite-setup.php:92
-msgid "Place Google Client ID here"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:89
-#: app/templates/modals/onboarding/google/single-setup.php:89
-#: app/templates/modals/onboarding/google/subsite-setup.php:121
-#: app/templates/settings/google/network-setup.php:72
-#: app/templates/settings/google/single-setup.php:74
-#: app/templates/settings/google/subsite-setup.php:97
-msgid "Google Client Secret"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:90
-#: app/templates/modals/onboarding/google/single-setup.php:90
-#: app/templates/modals/onboarding/google/subsite-setup.php:122
-#: app/templates/settings/google/network-setup.php:73
-#: app/templates/settings/google/single-setup.php:75
-#: app/templates/settings/google/subsite-setup.php:98
-msgid "Place Google Client Secret here"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/network-setup.php:107
-#: app/templates/modals/onboarding/google/single-setup.php:107
-#: app/templates/modals/onboarding/google/subsite-setup.php:144
-msgid "Add Google Analytics tracking ID"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/subsite-setup.php:54
-#: app/templates/modals/onboarding/google/subsite-setup.php:87
-msgid "Why to connect wth Google?"
-msgstr ""
-
-#: app/templates/modals/onboarding/google/subsite-setup.php:55
-#: app/templates/modals/onboarding/google/subsite-setup.php:88
-msgid ""
-"We need to authenticate your account with Google to ensure you actually own "
-"the analytics data. We only retrieve analytics information and no "
-"personally identifiable data."
-msgstr ""
-
-#: app/templates/modals/onboarding/pro-sites.php:24
-#: app/templates/settings/tabs/general.php:124
-msgid "Pro Site Permissions"
-msgstr ""
-
-#: app/templates/modals/onboarding/pro-sites.php:27
-#: app/templates/settings/tabs/general.php:125
-msgid ""
-"We see you have Pro Sites active. Choose which levels you want to access "
-"analytics."
-msgstr ""
-
-#: app/templates/modals/onboarding/pro-sites.php:38
-#: app/templates/settings/tabs/general.php:129
-msgid "Google Analytics Settings"
-msgstr ""
-
-#: app/templates/modals/onboarding/pro-sites.php:39
-#: app/templates/settings/tabs/general.php:130
-msgid "Choose which Pro Site levels can configure analytics settings."
-msgstr ""
-
-#: app/templates/modals/onboarding/pro-sites.php:52
-#: app/templates/settings/tabs/general.php:141
-msgid "Dashboard Analytics"
-msgstr ""
-
-#: app/templates/modals/onboarding/pro-sites.php:53
-#: app/templates/settings/tabs/general.php:142
-msgid ""
-"Choose which Pro Site levels can view analytics in their WP Admin "
-"Dashboard's."
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:41
-#: app/templates/modals/onboarding/setup.php:97
-#: app/templates/modals/onboarding/setup.php:118
-#: app/templates/modals/onboarding/setup.php:164
-msgid "Skip this"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:57
-msgid "Add Tracking ID"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:61
-msgid ""
-"Paste your Google Analytics tracking ID in the field below to enable "
-"analytics tracking for the whole network. You can get your ID <a "
-"href=\"%s\" target=\"_blank\">here</a>."
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:63
-msgid ""
-"Paste your Google Analytics tracking ID in the field below to enable "
-"analytics tracking. You can get your ID <a href=\"%s\" "
-"target=\"_blank\">here</a>."
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:67
-#: app/templates/modals/onboarding/setup.php:141
-msgid "Go to previous slide"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:78
-msgid "Network-wide Tracking ID"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:80
-#: app/templates/settings/tabs/tracking.php:58
-#: app/templates/settings/tabs/tracking.php:69
-#: core/helpers/class-template.php:29
-msgid "Tracking ID"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:83
-#: app/templates/settings/tabs/tracking.php:75
-msgid "E.g: UA-XXXXXXXXX-X"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:88
-msgid "Save Code"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:135
-#: app/templates/settings/tabs/general.php:46
-msgid "Admin pages tracking"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:138
-#: app/templates/settings/tabs/general.php:47
-msgid "When enabled, you will get statistics from all admin pages."
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:154
-#: app/templates/settings/tabs/general.php:55
-msgid "Enable Admin pages tracking"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:157
-msgid "Finish"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:181
-msgid "Finishing Setup..."
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:186
-msgid "Skip"
-msgstr ""
-
-#: app/templates/modals/onboarding/setup.php:195
-msgid ""
-"Please wait a few moments while we set up your account. Note that data can "
-"take up to 24 hours to display."
-msgstr ""
-
-#: app/templates/settings/common/footer.php:19
-msgid "Made with"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:20
-msgid "by WPMU DEV"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:26
-#: app/templates/settings/common/footer.php:69
-msgid "The Hub"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:28
-msgid "Plugins"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:31
-#: app/templates/settings/common/footer.php:61
-#: core/controllers/class-admin.php:200
-msgid "Roadmap"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:34
-#: app/templates/settings/common/footer.php:64
-#: core/controllers/class-admin.php:197
-msgid "Support"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:37
-#: app/templates/settings/common/footer.php:67
-#: core/controllers/class-admin.php:153
-msgid "Docs"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:39
-msgid "Community"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:42
-msgid "Academy"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:45
-#: app/templates/settings/common/footer.php:72
-msgid "Terms of Service"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:48
-#: app/templates/settings/common/footer.php:75
-msgid "Privacy Policy"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:55
-msgid "Free Plugins"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:58
-msgid "Membership"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:82
-msgid "Facebook"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:85
-msgid "Twitter"
-msgstr ""
-
-#: app/templates/settings/common/footer.php:88
-msgid "Instagram"
-msgstr ""
-
-#: app/templates/settings/common/header.php:26
-#: app/templates/settings/settings.php:33 core/controllers/class-admin.php:127
-#: core/controllers/class-admin.php:152 core/helpers/class-template.php:28
-msgid "Settings"
-msgstr ""
-
-#: app/templates/settings/common/header.php:29
-msgid "View Documentation"
-msgstr ""
-
-#: app/templates/settings/common/notice.php:22
-msgid "Dismiss"
-msgstr ""
-
-#: app/templates/settings/google/account.php:25
-msgid "Connected Google Account"
-msgstr ""
-
-#: app/templates/settings/google/account.php:41
-msgid "No account information"
-msgstr ""
-
-#: app/templates/settings/google/account.php:49
-msgid "Open options"
-msgstr ""
-
-#: app/templates/settings/google/account.php:55
-msgid "Switch user"
-msgstr ""
-
-#: app/templates/settings/google/account.php:78
-msgid "Choose your view (profile)"
-msgstr ""
-
-#: app/templates/settings/google/account.php:88
-msgid "Site not here? Try logging into another account above!"
-msgstr ""
-
-#: app/templates/settings/google/subsite-setup.php:33
-msgid ""
-"Easily connect with Google and authorize your account. Note, we only "
-"retrieve analytics information and no personally identifiable data."
-msgstr ""
-
-#: app/templates/settings/settings.php:52
-msgid "Save Changes"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:22
-msgid "Account"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:23
-msgid ""
-"Authenticate with Google to connect your analytics profile and begin "
-"feeding analytics in your WordPress Dashboard."
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:67
-msgid "IP Anonymization"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:68
-msgid "When enabled, visitor IP address will be anonymized."
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:78
-msgid "Enable IP Anonymization"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:83
-msgid "Whole network tracking"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:87
-msgid "Force on sub-sites tracking"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:102
-msgid "Display Advertising"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:103
-msgid ""
-"Enable support for Google's Display Advertising and get additional "
-"demographic and interest reports. You can read more about it <a href=\"%s\" "
-"target=\"_blank\">here</a>."
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:111
-msgid "Enable Display Advertising Support"
-msgstr ""
-
-#: app/templates/settings/tabs/general.php:114
-msgid ""
-"Note: Enabling this feature requires <a href=\"%s\" "
-"target=\"_blank\">updating your privacy policy</a>."
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:19
-msgid "Roles or Capabilities"
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:20
-msgid ""
-"Choose which user roles or specific capabilities can see analytics in their "
-"WordPress Dashboard. User roles that don't match these won't see your "
-"analytics."
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:27
-msgid "Roles"
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:28
-msgid "Capabilities"
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:33
-msgid "Select minimum role"
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:59
-msgid "Custom Capability"
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:60
-msgid "Set custom capability"
-msgstr ""
-
-#: app/templates/settings/tabs/permissions.php:61
-msgid ""
-"Specify a custom capability that, if a user role matches it, can see "
-"analytics. You can view default capabilities <a href=\"%s\" "
-"target=\"_blank\">here</a>."
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:26
-msgid "Analytics Reports"
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:27
-msgid ""
-"Pick and choose the specific types of analytics to include in the Dashboard "
-"widgets."
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:35
-msgid "No roles are selected in Permissions settings."
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:60
-msgid ""
-"You have allowed only administrator to have access to dashboard widgets. "
-"You can configure it in <a href=\"%s\">Permissions tab</a>."
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:64
-msgid "You have allowed only administrator to have access to dashboard widgets."
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:72
-msgid "Select which statistics you want to display according to roles"
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:74
-msgid "Dashboard Widget"
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:99
-msgid "Open or close this item"
-msgstr ""
-
-#: app/templates/settings/tabs/reports.php:142
-msgid "All Statistics"
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:26
-msgid "Network Tracking"
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:27
-msgid ""
-"Copy and paste your Google Analytics tracking ID to add it to your website. "
-"Note: This tracking code will track your whole network. To track subsites, "
-"you need to add the tracking code separately for each one."
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:28
-#: app/templates/settings/tabs/tracking.php:36
-#: app/templates/settings/tabs/tracking.php:41
-msgid ""
-"Having trouble finding your tracking code? You can grab it <a href=\"%s\" "
-"target=\"_blank\">here</a>."
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:30
-msgid "Subsite Tracking"
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:31
-#: app/templates/settings/tabs/tracking.php:40
-msgid "Copy and paste your Google Analytics tracking ID to add it to your website."
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:34
-msgid ""
-"Note: Currently your statistics are provided from network wide tracking "
-"code. You can increase stats accuracy by <a href=\"%s\">logging in</a> and "
-"configuring your own profile."
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:39
-msgid "Tracking Statistics"
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:59
-#: app/templates/settings/tabs/tracking.php:70
-msgid ""
-"Note: This will only feed data to Google, to view analytics in your "
-"Dashboard you'll need to authenticate your account on the Settings tab."
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:60
-msgid "Use a different tracking ID"
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:63
-msgid "We have automatically got your tracking code from your connected profile."
-msgstr ""
-
-#: app/templates/settings/tabs/tracking.php:72
-msgid "Add tracking ID connected to the account"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:26
-#: app/templates/stats/google/post-metabox/metabox.php:31
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:35
-#: core/modules/google-analytics/views/class-settings.php:59
-#: core/modules/google-analytics/views/class-stats.php:251
-msgid "Sessions"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:27
-#: app/templates/stats/google/post-metabox/metabox.php:32
-msgid ""
-"Total number of Sessions within the date range. A session is the period of "
-"time user is actively engaged with your website, app, etc."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:30
-#: app/templates/stats/google/post-metabox/metabox.php:19
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:39
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:177
-#: core/modules/google-analytics/views/class-settings.php:60
-#: core/modules/google-analytics/views/class-stats.php:257
-msgid "Users"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:31
-#: app/templates/stats/google/post-metabox/metabox.php:20
-msgid "Users who have initiated at least one session during the date range."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:34
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:96
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:84
-#: app/templates/stats/google/post-metabox/metabox.php:25
-#: app/templates/stats/google/stats-page/metaboxes/countries.php:47
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:43
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:181
-#: core/modules/google-analytics/views/class-settings.php:61
-#: core/modules/google-analytics/views/class-stats.php:254
-msgid "Pageviews"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:35
-#: app/templates/stats/google/post-metabox/metabox.php:26
-msgid ""
-"Pageviews is the total number of pages viewed. Repeated views of a single "
-"page are counted."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:38
-#: app/templates/stats/google/post-metabox/metabox.php:40
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:47
-msgid "Pages/Sessions"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:39
-#: app/templates/stats/google/post-metabox/metabox.php:41
-msgid ""
-"Pages/Sessions (Average Page Depth) is the average number of pages viewed "
-"during a session. Repeated views of a single page are counted."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:42
-#: app/templates/stats/google/dashboard-widget/tabs/tab-pages.php:38
-#: app/templates/stats/google/stats-page/metaboxes/pages.php:37
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:51
-#: core/modules/google-analytics/views/class-settings.php:63
-#: core/modules/google-analytics/views/class-stats.php:253
-msgid "Avg. time"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:43
-#: app/templates/stats/google/post-metabox/metabox.php:47
-msgid "The average length of a session."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:46
-#: app/templates/stats/google/post-metabox/metabox.php:52
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:55
-#: core/modules/google-analytics/views/class-stats.php:259
-msgid "Bounce Rate"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:47
-#: app/templates/stats/google/post-metabox/metabox.php:53
-msgid ""
-"The percentage of single-page sessions in which there was no interaction "
-"with the page. A bounced session has a duration of 0 seconds."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:63
-#: app/templates/stats/google/dashboard-widget/elements/chart-options.php:79
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:32
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:36
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:40
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:44
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:48
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:52
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:56
-msgid "Stats are being loaded"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/notice.php:45
-msgid "Dismiss this notice"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/table.php:75
-#: app/templates/stats/google/stats-page/metaboxes/referrals.php:34
-#: core/modules/google-analytics/views/class-stats.php:246
-msgid "No information"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/table.php:75
-msgid "Table content is being loaded."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:29
-msgid "See all stats"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:32
-msgid "Go to Settings"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:42
-#: app/templates/stats/google/stats-page/stats.php:33
-msgid "Custom"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:50
-#: app/templates/stats/google/stats-page/stats.php:48
-msgid "From"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:55
-#: app/templates/stats/google/stats-page/stats.php:53
-msgid "To"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:60
-#: app/templates/stats/google/stats-page/stats.php:58
-msgid "Reset"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/elements/widget-header.php:61
-#: app/templates/stats/google/stats-page/stats.php:59
-msgid "Apply"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:36
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:53
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:66
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:91
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:105
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:119
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:133
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:147
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:161
-msgid "Empty chart draw"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:40
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:57
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:57
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:70
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:95
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:109
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:123
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:137
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:151
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:165
-msgid "Fetching latest data..."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:112
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:25
-#: app/templates/stats/google/dashboard-widget/tabs/tab-pages.php:21
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:27
-msgid "Please, <a href=\"%s\">authorize your account</a> to see the statistics."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:120
-msgid "We haven't collected enough data. Please check back soon."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:132
-msgid "No data for this period of time"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:134
-msgid "%s returning visitors"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-audience.php:136
-msgid "%s new visitors"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:34
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:35
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:80
-msgid ""
-"It may take up to 24 hours for data to begin feeding. Please check back "
-"soon."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:64
-#: app/templates/stats/google/dashboard-widget/tabs/tab-pages.php:30
-msgid "Top 5 visited pages."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:68
-#: app/templates/stats/google/stats-page/metaboxes/pages.php:17
-#: core/modules/google-analytics/views/class-settings.php:52
-#: core/modules/google-analytics/views/class-settings.php:101
-#: core/modules/google-analytics/views/class-stats.php:247
-msgid "Top Pages"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:72
-#: core/modules/google-analytics/views/class-stats.php:248
-msgid "Visits"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:88
-msgid "Top 5 countries visiting your website."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-general.php:92
-#: app/templates/stats/google/stats-page/metaboxes/countries.php:17
-#: app/templates/stats/google/stats-page/metaboxes/countries.php:43
-#: core/modules/google-analytics/views/class-settings.php:53
-#: core/modules/google-analytics/views/class-settings.php:73
-#: core/modules/google-analytics/views/class-settings.php:102
-#: core/modules/google-analytics/views/class-stats.php:250
-msgid "Top Countries"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-pages.php:34
-#: app/templates/stats/google/stats-page/metaboxes/pages.php:33
-msgid "Top Pages/most visited"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-pages.php:42
-#: app/templates/stats/google/stats-page/metaboxes/pages.php:41
-#: core/modules/google-analytics/views/class-stats.php:249
-msgid "Views"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-pages.php:46
-#: app/templates/stats/google/stats-page/metaboxes/pages.php:45
-#: core/modules/google-analytics/views/class-stats.php:252
-msgid "Trend"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:53
-msgid "Map without stats."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:76
-msgid "List of all countries visiting your website."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/tabs/tab-traffic.php:80
-msgid "Countries"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/widget.php:48
-#: core/modules/google-analytics/views/class-settings.php:49
-msgid "General Stats"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/widget.php:54
-#: core/modules/google-analytics/views/class-settings.php:57
-msgid "Audience"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/widget.php:60
-#: core/modules/google-analytics/views/class-settings.php:68
-msgid "Top Pages & Views"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/widget.php:66
-#: core/modules/google-analytics/views/class-settings.php:71
-msgid "Traffic"
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/widget.php:153
-msgid ""
-"No analytics type has been chosen to be displayed here. <a href=\"%s\">Go "
-"to settings</a> and select which statistics you want to show."
-msgstr ""
-
-#: app/templates/stats/google/dashboard-widget/widget.php:157
-msgid "No analytics type has been chosen to be displayed here."
-msgstr ""
-
-#: app/templates/stats/google/popular-widget/admin.php:17
+#: app/templates/stats/google/popular-widget/admin.php:18
 msgid "Title"
 msgstr ""
 
-#: app/templates/stats/google/popular-widget/admin.php:21
+#: app/templates/stats/google/popular-widget/admin.php:22
 msgid "Maximum number of posts to show:"
 msgstr ""
 
-#: app/templates/stats/google/post-metabox/metabox.php:22
-#. translators: %1$s - Value, %2$s - Date.
-msgid "%1$s users who have initiated at least one session between %2$s."
+#: core/controllers/class-admin.php:133
+msgid "Beehive Dashboard"
 msgstr ""
 
-#: app/templates/stats/google/post-metabox/metabox.php:28
-#. translators: %1$s - Value, %2$s - Date.
-msgid "%1$s views of this page between %2$s."
+#: core/controllers/class-admin.php:134 core/views/class-locale.php:285
+msgid "Dashboard"
 msgstr ""
 
-#: app/templates/stats/google/post-metabox/metabox.php:34
-#. translators: %1$s - Value, %2$s - Date.
-msgid "%1$s number of sessions within %2$s."
-msgstr ""
-
-#: app/templates/stats/google/post-metabox/metabox.php:43
-#. translators: %1$s - Value, %2$s - Date.
-msgid "%1$s page sessions between %2$s."
-msgstr ""
-
-#: app/templates/stats/google/post-metabox/metabox.php:46
-msgid "Avg. Time"
-msgstr ""
-
-#: app/templates/stats/google/post-metabox/metabox.php:49
-#. translators: %1$s - Value, %2$s - Date.
-msgid "This page has been viewed for about %1$s between %2$s."
-msgstr ""
-
-#: app/templates/stats/google/post-metabox/metabox.php:55
-#. translators: %1$s - Value, %2$s - Date.
-msgid "%1$s of single-page sessions without interaction between %2$s."
-msgstr ""
-
-#: app/templates/stats/google/stats-page/metaboxes/countries.php:39
-msgid "List of top 7 countries visiting your website."
-msgstr ""
-
-#: app/templates/stats/google/stats-page/metaboxes/pages.php:29
-msgid "Top 10 visited pages."
-msgstr ""
-
-#: app/templates/stats/google/stats-page/metaboxes/referrals.php:17
-#: core/modules/google-analytics/views/class-settings.php:103
-msgid "Referrals"
-msgstr ""
-
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:19
-#: core/modules/google-analytics/class-analytics.php:121
-#: core/modules/google-analytics/views/class-settings.php:100
-msgid "Visitors"
-msgstr ""
-
-#: app/templates/stats/google/stats-page/metaboxes/visitors.php:31
-msgid "Overview"
-msgstr ""
-
-#: app/templates/stats/google/stats-page/stats.php:25
-#: core/modules/google-analytics/class-analytics.php:173
-msgid "Statistics"
-msgstr ""
-
-#: app/templates/stats/google/stats-page/stats.php:38
-msgid "Compare to previous period"
-msgstr ""
-
-#: core/controllers/class-admin.php:126
+#: core/controllers/class-admin.php:144
 msgid "Beehive Settings"
 msgstr ""
 
-#: core/controllers/class-admin.php:153
+#: core/controllers/class-admin.php:145 core/controllers/class-admin.php:261
+#: core/views/class-locale.php:90
+msgid "Settings"
+msgstr ""
+
+#: core/controllers/class-admin.php:201 core/controllers/class-admin.php:202
+#: core/views/class-locale.php:286
+msgid "Statistics"
+msgstr ""
+
+#: core/controllers/class-admin.php:262
 msgid "Documentation"
 msgstr ""
 
-#: core/controllers/class-admin.php:161
+#: core/controllers/class-admin.php:262 core/views/class-locale.php:63
+msgid "Docs"
+msgstr ""
+
+#: core/controllers/class-admin.php:270
 msgid "Upgrade to Beehive Pro"
 msgstr ""
 
-#: core/controllers/class-admin.php:161
+#: core/controllers/class-admin.php:270
 msgid "Upgrade"
 msgstr ""
 
-#: core/controllers/class-admin.php:163
+#: core/controllers/class-admin.php:272
 msgid "Renew Your Membership"
 msgstr ""
 
-#: core/controllers/class-admin.php:163
+#: core/controllers/class-admin.php:272
 msgid "Renew Membership"
 msgstr ""
 
-#: core/controllers/class-admin.php:194
+#: core/controllers/class-admin.php:303
 msgid "Get Premium Support"
 msgstr ""
 
-#: core/controllers/class-admin.php:194
+#: core/controllers/class-admin.php:303
 msgid "Premium Support"
 msgstr ""
 
-#: core/controllers/class-admin.php:196
+#: core/controllers/class-admin.php:305
 msgid "Rate Beehive"
 msgstr ""
 
-#: core/controllers/class-admin.php:197
+#: core/controllers/class-admin.php:306
 msgid "Get Support"
 msgstr ""
 
-#: core/controllers/class-admin.php:200
+#: core/controllers/class-admin.php:306 core/views/class-locale.php:62
+msgid "Support"
+msgstr ""
+
+#: core/controllers/class-admin.php:309
 msgid "View our Public Roadmap"
 msgstr ""
 
-#: core/controllers/class-ajax.php:107
-msgid "Could not finish onboarding due to an unknown error. Please try again."
+#: core/controllers/class-admin.php:309 core/views/class-locale.php:61
+msgid "Roadmap"
 msgstr ""
 
-#: core/controllers/class-assets.php:135
-msgid "This field is required."
-msgstr ""
-
-#: core/controllers/class-assets.php:136
-msgid "Please input valid Client ID"
-msgstr ""
-
-#: core/controllers/class-assets.php:137
-msgid "Please input valid Client Secret"
-msgstr ""
-
-#: core/controllers/class-assets.php:138
-msgid "Please input valid Access Code"
-msgstr ""
-
-#: core/controllers/class-assets.php:139
-msgid "Please input valid Tracking ID"
-msgstr ""
-
-#: core/controllers/class-assets.php:140
-msgid ""
-"Whoops, looks like that's an invalid tracking ID. Double check you have "
-"your <a href=\"%s\" target=\"_blank\">Google tracking ID</a> and try again."
-msgstr ""
-
-#: core/controllers/class-compatibility.php:50
+#: core/controllers/class-compatibility.php:68
 msgid "Manage Settings"
 msgstr ""
 
-#: core/controllers/class-compatibility.php:56
+#: core/controllers/class-compatibility.php:77
 msgid "View Analytics"
 msgstr ""
 
-#: core/controllers/class-gdpr.php:45
+#: core/controllers/class-gdpr.php:51
 msgid ""
 "This website uses Google Analytics to track website traffic. Collected data "
 "is processed in such a way that visitors cannot be identified."
+msgstr ""
+
+#: core/endpoints/class-actions.php:61
+msgid "The action type to perform."
+msgstr ""
+
+#: core/endpoints/class-actions.php:70 core/endpoints/class-settings.php:73
+#: core/endpoints/class-settings.php:99
+#: core/modules/google-analytics/endpoints/class-data.php:60
+#: core/modules/google-analytics/endpoints/class-stats.php:94
+#: core/modules/google-analytics/endpoints/class-stats.php:124
+#: core/modules/google-analytics/endpoints/class-stats.php:154
+#: core/modules/google-analytics/endpoints/class-stats.php:199
+msgid "The network flag."
+msgstr ""
+
+#: core/endpoints/class-actions.php:108
+msgid "Unknown action."
+msgstr ""
+
+#: core/endpoints/class-actions.php:133
+msgid "Data refreshed. New data should begin feeding shortly."
+msgstr ""
+
+#: core/endpoints/class-settings.php:63 core/endpoints/class-settings.php:85
+msgid "The settings group name."
+msgstr ""
+
+#: core/endpoints/class-settings.php:68 core/endpoints/class-settings.php:90
+msgid "The settings item key."
+msgstr ""
+
+#: core/endpoints/class-settings.php:95
+msgid "The settings value to update."
 msgstr ""
 
 #. Plugin Name of the plugin/theme
 msgid "Beehive Pro"
 msgstr ""
 
-#: core/helpers/class-general.php:58
+#: core/helpers/class-general.php:68
 msgid "Beehive"
 msgstr ""
 
-#: core/helpers/class-general.php:158
+#: core/helpers/class-general.php:189
 msgid "User"
 msgstr ""
 
-#: core/helpers/class-template.php:30
-msgid "Permissions"
+#: core/modules/google-analytics/class-admin.php:110
+#: core/modules/google-analytics/views/class-locale.php:164
+#: core/modules/google-analytics/views/class-stats.php:296
+msgid "Visitors"
 msgstr ""
 
-#: core/helpers/class-template.php:40
-msgid "Reports"
-msgstr ""
-
-#: core/modules/google-analytics/class-analytics.php:142
+#: core/modules/google-analytics/class-admin.php:137
 msgid "Statistics for last 30 days"
 msgstr ""
 
-#: core/modules/google-analytics/class-analytics.php:172
-#: core/modules/google-analytics/class-analytics.php:183
-msgid "All statistics"
+#: core/modules/google-analytics/class-admin.php:168
+#: core/modules/google-analytics/class-admin.php:169
+#: core/modules/google-analytics/views/class-locale.php:140
+msgid "Google Analytics"
 msgstr ""
 
-#: core/modules/google-analytics/stats/class-format.php:235
+#: core/modules/google-analytics/class-helper.php:100
+msgid ""
+"You need to authenticate with your Google account to enable access to "
+"statistics."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:84
+#: core/modules/google-analytics/endpoints/class-stats.php:114
+#: core/modules/google-analytics/endpoints/class-stats.php:144
+msgid "The end date in YYYY-MM-DD format."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:89
+#: core/modules/google-analytics/endpoints/class-stats.php:119
+#: core/modules/google-analytics/endpoints/class-stats.php:149
+msgid "The start date in YYYY-MM-DD format."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:174
+msgid "No. of items required."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:194
+msgid "Should force skip cache."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:377
+msgid "Analytics API is up and working."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:387
+msgid "Analytics API is not ready."
+msgstr ""
+
+#: core/modules/google-analytics/endpoints/class-stats.php:413
+msgid "Couldn't fetch data. Please try again later."
+msgstr ""
+
+#: core/modules/google-analytics/stats/class-format.php:270
 msgid "Other"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-settings.php:51
-msgid "Summary"
+#: core/modules/google-analytics/views/class-locale.php:40
+#: core/modules/google-analytics/views/class-locale.php:101
+#: core/modules/google-analytics/views/class-locale.php:151
+#: core/modules/google-analytics/views/class-stats.php:231
+#: core/views/class-locale.php:301
+msgid "Users"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-settings.php:62
+#: core/modules/google-analytics/views/class-locale.php:41
+#: core/modules/google-analytics/views/class-locale.php:97
+#: core/modules/google-analytics/views/class-locale.php:152
+#: core/modules/google-analytics/views/class-stats.php:236
+#: core/views/class-locale.php:292
+msgid "Pageviews"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:42
+#: core/modules/google-analytics/views/class-locale.php:96
+#: core/modules/google-analytics/views/class-locale.php:150
+#: core/modules/google-analytics/views/class-stats.php:226
+#: core/views/class-locale.php:300
+msgid "Sessions"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:43
+#: core/modules/google-analytics/views/class-locale.php:98
+#: core/modules/google-analytics/views/class-stats.php:241
+#: core/views/class-locale.php:302
+msgid "Pages/Sessions"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:44
+#: core/modules/google-analytics/views/class-locale.php:99
+#: core/modules/google-analytics/views/class-stats.php:246
+msgid "Avg. Time"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:45
+#: core/modules/google-analytics/views/class-locale.php:100
+#: core/views/class-locale.php:304
+msgid "Bounce Rate"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:48
+msgid "Users who have initiated at least one session during the date range."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:50
+#. translators: %1$s: No. of users. %2$s: Date period.
+msgid "%1$d users who have initiated at least one session between %2$s."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:51
+msgid ""
+"Pageviews is the total number of pages viewed. Repeated views of a single "
+"page are counted."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:53
+#. translators: %1$s: No. of views. %2$s: Date period.
+msgid "%1$d views of this page between %2$s."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:54
+msgid ""
+"Total number of Sessions within the date range. A session is the period of "
+"time user is actively engaged with your website, app, etc."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:56
+#. translators: %1$s: No. of sessions. %2$s: Date period.
+msgid "%1$d number of sessions within %2$s."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:57
+msgid ""
+"Pages/Sessions (Average Page Depth) is the average number of pages viewed "
+"during a session. Repeated views of a single page are counted."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:59
+#. translators: %1$d: No. of page sessions. %2$s: Date period.
+msgid "%1$d page sessions between %2$s."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:60
+msgid "The average length of a session."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:62
+#. translators: %1$s: Length of sessions. %2$s: Date period.
+msgid "This page has an average session length of %1$s between %2$s."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:63
+msgid ""
+"The percentage of single-page sessions in which there was no interaction "
+"with the page. A bounced session has a duration of 0 seconds."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:65
+#. translators: %1$s: No. of single-page sessions. %2$s: Date period.
+msgid "%1$s of single-page sessions without interaction between %2$s."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:85
+#. translators: %s: Link to login.
+msgid ""
+"A Google Analytics account hasn't been linked yet. To see statistics, <a "
+"href=\"%s\" target=\"_blank\">link an account</a>."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:86
+msgid ""
+"It may take up to 24 hours for data to begin feeding. Please check back "
+"soon."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:91
+msgid "See all stats"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:92
+#: core/views/class-locale.php:182
+msgid "Refresh data"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:93
+msgid "General stats"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:94
+msgid "Audience"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:95
 #: core/modules/google-analytics/views/class-stats.php:258
-msgid "Pages/Session"
+msgid "Top Pages & Views"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-settings.php:64
-#: core/modules/google-analytics/views/class-stats.php:260
-msgid "Bounce Rates"
-msgstr ""
-
-#: core/modules/google-analytics/views/class-settings.php:74
+#: core/modules/google-analytics/views/class-locale.php:102
 #: core/modules/google-analytics/views/class-stats.php:262
-msgid "Mediums"
+msgid "Traffic"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-settings.php:75
-#: core/modules/google-analytics/views/class-stats.php:264
-msgid "Search Engines"
+#: core/modules/google-analytics/views/class-locale.php:103
+#: core/views/class-locale.php:294
+msgid "Top Page"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-settings.php:76
-#: core/modules/google-analytics/views/class-stats.php:263
-msgid "Social Networks"
+#: core/modules/google-analytics/views/class-locale.php:104
+msgid "Top Country"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:255
+#: core/modules/google-analytics/views/class-locale.php:105
+msgid "Top Referral"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:106
+#: core/modules/google-analytics/views/class-stats.php:276
+#: core/modules/google-analytics/views/class-stats.php:316
+#: core/views/class-locale.php:295
+msgid "Top Search Engine"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:107
+#: core/modules/google-analytics/views/class-stats.php:271
+#: core/modules/google-analytics/views/class-stats.php:308
+#: core/views/class-locale.php:296
+msgid "Top Medium"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:108
+#: core/modules/google-analytics/views/class-stats.php:281
+#: core/modules/google-analytics/views/class-stats.php:312
+msgid "Top Social Network"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:109
+#: core/views/class-locale.php:298
+msgid "None"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:110
+msgid "No data available."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:111
+#: core/modules/google-analytics/views/class-locale.php:165
+#: core/views/class-locale.php:306
+msgid "Fetching latest data..."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:112
+#: core/modules/google-analytics/views/class-locale.php:166
+msgid "Top Pages/most visited"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:113
+msgid "Views"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:114
+#: core/modules/google-analytics/views/class-locale.php:158
+#: core/modules/google-analytics/views/class-stats.php:266
+#: core/modules/google-analytics/views/class-stats.php:304
+msgid "Top Countries"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:115
 msgid "Returning visitors"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:256
+#: core/modules/google-analytics/views/class-locale.php:116
 msgid "New visitors"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:261
+#: core/modules/google-analytics/views/class-locale.php:121
+msgid "No data for this period of time"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:122
+msgid "returning visitors"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:123
+msgid "new visitors"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:144
+#. translators: %s: Link to settings page.
+msgid ""
+"A Google Analytics account hasn't been linked yet. To see statistics, <a "
+"href=\"%s\">link an account</a>."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:145
+msgid ""
+"There's no analytics data to display yet. Either you haven't had traffic to "
+"this site or we don't have any data from API yet. Please check back in few "
+"hours."
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:153
+msgid "Page/Sessions"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:154
+msgid "Avg. Sessions"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:155
+#: core/modules/google-analytics/views/class-stats.php:251
+msgid "Bounce Rates"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:156
+msgid "Select analytics time period to show"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:157
+msgid "Compare to last period"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:159
+msgid "No information"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:160
+msgid "Mediums"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:161
+#: core/modules/google-analytics/views/class-stats.php:300
+msgid "Top Pages"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:162
+msgid "Search Engines"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:163
+msgid "Social Networks"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:167
+msgid "Trend"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:168
+msgid "Country Code"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:169
+msgid "Country Name"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:170
+msgid "Visits Percentage"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:171
+msgid "Total Visits"
+msgstr ""
+
+#: core/modules/google-analytics/views/class-locale.php:172
 msgid "Country"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:265
-msgid "Select an option below to print chart data."
+#: core/modules/google-analytics/views/class-locale.php:173
+msgid "Country Sessions"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:266
+#: core/modules/google-analytics/views/class-locale.php:174
 msgid "has"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:267
+#: core/modules/google-analytics/views/class-locale.php:175
 msgid "Current Period"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:268
+#: core/modules/google-analytics/views/class-locale.php:176
 msgid "Previous Period"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:300
-msgid "Today"
+#: core/modules/google-analytics/views/class-locale.php:181
+msgid "Visitors chart is empty. There's no data to display."
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:304
-msgid "Yesterday"
+#: core/modules/google-analytics/views/class-locale.php:183
+#. translators: %s: Percent no. of visits per country.
+msgid "%s visits."
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:308
-msgid "Last 7 days"
+#: core/modules/google-analytics/views/class-stats.php:207
+msgid "Dashboard Widget"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:312
-msgid "Last 30 days"
+#: core/modules/google-analytics/views/class-stats.php:211
+#: core/modules/google-analytics/views/class-stats.php:215
+msgid "General Stats"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:316
-msgid "Last 90 days"
+#: core/modules/google-analytics/views/class-stats.php:222
+msgid "Audiences"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:320
-msgid "Last year"
+#: core/modules/google-analytics/views/class-stats.php:292
+msgid "All Statistics"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:324
-msgid "Last 3 years"
-msgstr ""
-
-#: core/modules/google-analytics/widgets/class-popular.php:41
-#: core/modules/google-analytics/widgets/class-popular.php:105
+#: core/modules/google-analytics/widgets/class-popular.php:48
+#: core/modules/google-analytics/widgets/class-popular.php:118
 msgid "Most popular posts"
 msgstr ""
 
-#: core/modules/google-analytics/widgets/class-popular.php:42
+#: core/modules/google-analytics/widgets/class-popular.php:49
 msgid "Your site's most popular posts."
 msgstr ""
 
-#: core/modules/google-analytics/widgets/class-popular.php:159
-msgid "Loading..."
-msgstr ""
-
-#: core/modules/google-analytics/widgets/class-popular.php:222
+#: core/modules/google-analytics/widgets/class-popular.php:162
 msgid "No data yet."
 msgstr ""
 
-#: core/modules/google-auth/class-ajax.php:113
-msgid ""
-"It appears the access code you used was invalid. Please get your access "
-"code again by clicking the “Connect with Google” button below and pasting "
-"it again. If you run into further issues you can <a href=\"%s\" "
-"target=\"_blank\">contact our Support</a> team for help."
+#: core/modules/google-analytics/widgets/class-popular.php:290
+msgid "Loading..."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:186
-msgid ""
-"It appears the connection with your Google Analytics account has been "
-"broken. Re-authenticate with Google to continue viewing analytics in your "
-"Dashboard."
+#: core/modules/google-auth/endpoints/class-auth.php:63
+#: core/modules/google-auth/endpoints/class-auth.php:107
+#: core/modules/google-auth/endpoints/class-auth.php:132
+msgid "Network flag"
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:212
-msgid ""
-"It appears the connection with your Google Analytics account has been "
-"broken. Re-authenticate with Google in %s’s settings to continue viewing "
-"analytics in your Dashboard."
+#: core/modules/google-auth/endpoints/class-auth.php:83
+msgid "The client ID from Google API project."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:214
-msgid "Re-Authenticate Account"
+#: core/modules/google-auth/endpoints/class-auth.php:88
+msgid "The client secret from Google API project."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:240
-msgid ""
-"It appears you haven’t finished linking up your Google Analytics account "
-"with %s. Finish the setup to view analytics in your Dashboard."
+#: core/modules/google-auth/endpoints/class-auth.php:93
+msgid "Where are you going to use the auth URL (default \"settings\")."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:242
-msgid "Connect Account"
+#: core/modules/google-auth/endpoints/class-auth.php:102
+msgid "Are you using it in a modal."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:268
-msgid ""
-"We authorized your account successfully. Choose your website below for "
-"displaying analytics."
+#: core/modules/google-auth/endpoints/class-auth.php:127
+msgid "The access code obtained from Google."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:271
-msgid ""
-"We couldn't connect your Google account. Please try reconnecting with the "
-"\"Connect\" button below. Alternately, you can set up a <a href=\"%s\" "
-"target=\"_blank\">new API project</a> with Google and use that instead. If "
-"you're still stuck you can <a href=\"%s\" target=\"_blank\">contact "
-"support</a> for assistance."
+#: core/modules/google-auth/endpoints/class-auth.php:162
+#: core/views/class-locale.php:116
+msgid "You have been successfully logged out."
 msgstr ""
 
-#: core/modules/google-auth/views/class-settings.php:277
+#: core/modules/google-auth/endpoints/class-auth.php:220
+#: core/views/class-locale.php:105
+#. translators: %s Support url.
+#. translators: %s: WPMUDEV support link.
 msgid ""
 "We couldn't authorize your Google account. Please fill in your API "
 "information again, or connect with Google using the button below in side "
-"tab. If you're still stuck, please <a href=\"%s\" target=\"_blank\">contact "
-"support</a> for assistance."
+"tab. If you're still stuck, please <a href=\"%s\">contact support</a> for "
+"assistance."
 msgstr ""
 
-#: core/utils/abstracts/class-admin-ajax.php:45
-msgid "Security check failed."
+#: core/utils/abstracts/class-endpoint.php:137
+msgid "Unknown error occurred."
 msgstr ""
 
-#: core/utils/abstracts/class-admin-ajax.php:74
-msgid "Sorry. You are not allowed to do this."
+#: core/utils/abstracts/class-endpoint.php:141
+#: core/utils/abstracts/class-endpoint.php:144
+#: core/utils/abstracts/class-endpoint.php:147
+#. translators: %s is error message from Google API.
+msgid "Google API Error: %s"
 msgstr ""
 
-#: core/utils/abstracts/class-admin-ajax.php:98
-msgid "Required values are not set. "
+#: core/utils/abstracts/class-endpoint.php:152
+msgid "Unknown error occurred. Please try clearing cache."
 msgstr ""
 
-#: core/utils/autoloader.php:8
+#: core/utils/autoloader.php:17
 msgid ""
 "Autoloader is missing. Please run composer install if you are on "
 "development version."
 msgstr ""
 
-#: core/utils/autoloader.php:75
+#: core/utils/autoloader.php:88
+#. translators: %s is the file path.
 msgid "The file attempting to be loaded at %s does not exist."
 msgstr ""
 
-#: core/views/class-settings.php:221
-msgid "Tracking ID updated successfully."
+#: core/views/class-admin.php:174
+#. translators: %s: heart icon
+msgid "Made with %s by WPMU DEV"
 msgstr ""
 
-#: core/views/class-settings.php:224
+#: core/views/class-admin.php:228 core/views/class-admin.php:261
+msgid "Last 7 days"
+msgstr ""
+
+#: core/views/class-admin.php:253
+msgid "Today"
+msgstr ""
+
+#: core/views/class-admin.php:257
+msgid "Yesterday"
+msgstr ""
+
+#: core/views/class-admin.php:265
+msgid "Last 30 days"
+msgstr ""
+
+#: core/views/class-admin.php:269
+msgid "Last 90 days"
+msgstr ""
+
+#: core/views/class-admin.php:273
+msgid "Last year"
+msgstr ""
+
+#: core/views/class-admin.php:277
+msgid "Last 3 years"
+msgstr ""
+
+#: core/views/class-locale.php:40
+msgid "Close this dialog."
+msgstr ""
+
+#: core/views/class-locale.php:41
+msgid "Go back to previous slide."
+msgstr ""
+
+#: core/views/class-locale.php:42
+msgid "Continue"
+msgstr ""
+
+#: core/views/class-locale.php:43
+msgid "Cancel"
+msgstr ""
+
+#: core/views/class-locale.php:46
+msgid "Dismiss this notice"
+msgstr ""
+
+#: core/views/class-locale.php:49
+msgid "Open item"
+msgstr ""
+
+#: core/views/class-locale.php:52
+msgid "Select this item"
+msgstr ""
+
+#: core/views/class-locale.php:53
+msgid "Open or close this item"
+msgstr ""
+
+#: core/views/class-locale.php:56
+msgid "View Documentation"
+msgstr ""
+
+#: core/views/class-locale.php:59
+msgid "The Hub"
+msgstr ""
+
+#: core/views/class-locale.php:60
+msgid "Plugins"
+msgstr ""
+
+#: core/views/class-locale.php:64
+msgid "Community"
+msgstr ""
+
+#: core/views/class-locale.php:65
+msgid "Academy"
+msgstr ""
+
+#: core/views/class-locale.php:66
+msgid "Terms of Service"
+msgstr ""
+
+#: core/views/class-locale.php:67
+msgid "Privacy Policy"
+msgstr ""
+
+#: core/views/class-locale.php:68
+msgid "Facebook"
+msgstr ""
+
+#: core/views/class-locale.php:69
+msgid "Twitter"
+msgstr ""
+
+#: core/views/class-locale.php:70
+msgid "Instagram"
+msgstr ""
+
+#: core/views/class-locale.php:73
+msgid "Dismiss"
+msgstr ""
+
+#: core/views/class-locale.php:91 core/views/class-locale.php:97
+msgid "Permissions"
+msgstr ""
+
+#: core/views/class-locale.php:92 core/views/class-locale.php:96
+msgid "Tracking Settings"
+msgstr ""
+
+#: core/views/class-locale.php:95
+msgid "General"
+msgstr ""
+
+#: core/views/class-locale.php:100
 msgid "Changes were saved successfully."
+msgstr ""
+
+#: core/views/class-locale.php:101
+msgid "Could not save the changes. Please try again."
+msgstr ""
+
+#: core/views/class-locale.php:103
+#. translators: %s: Google analytics signup link.
+msgid ""
+"You don't have any Google Analytics profile connected to your account. To "
+"get going, just <a href=\"%s\" target=\"_blank\">sign up for Google "
+"Analytics</a>."
+msgstr ""
+
+#: core/views/class-locale.php:107
+#. translators: %s: Google support doc link.
+msgid ""
+"Note: Enabling this feature requires <a href=\"%s\" "
+"target=\"_blank\">updating your privacy policy</a>."
+msgstr ""
+
+#: core/views/class-locale.php:108 core/views/class-locale.php:111
+msgid ""
+"Your Google Analytics account has been connected successfully. Choose which "
+"analytics profile you want to use for showing statistics."
+msgstr ""
+
+#: core/views/class-locale.php:110 core/views/class-locale.php:243
+#. translators: %1$s: Google support doc link. %2$s WPMUDEV support link.
+#. translators: %1$s: Google API project link. %2$s: WPMUDEV support link.
+msgid ""
+"We couldn't authorize your Google account. Please fill in <a href=\"%1$s\" "
+"target=\"_blank\">your API information</a> again, or connect with Google "
+"using the button below in side tab. If you're still stuck, please <a "
+"href=\"%2$s\" target=\"_blank\">contact support</a> for assistance."
+msgstr ""
+
+#: core/views/class-locale.php:113
+#. translators: %1$s: Google support doc link. %2$s WPMUDEV support link.
+msgid ""
+"We couldn't connect your Google account. Please try reconnecting with the "
+"\"Connect\" button below. Alternately, you can set up a <a href=\"%1$s\" "
+"target=\"_blank\">new API project</a> with Google and use that instead. If "
+"you're still stuck you can <a href=\"%2$s\" target=\"_blank\">contact "
+"support</a> for assistance."
+msgstr ""
+
+#: core/views/class-locale.php:115
+#. translators: %s: Link to All Statistics page.
+msgid ""
+"Note: Your account is already configured at the network level. Optionally, "
+"you can set up a different account and profile by adding it below, "
+"otherwise, you can view your analytics via the <a href=\"%s\">Statistics "
+"tab</a>."
+msgstr ""
+
+#: core/views/class-locale.php:118
+#. translators: %s: Google support docs link.
+msgid ""
+"Whoops, looks like that's an invalid tracking ID. Double check you have "
+"your <a href=\"%s\">Google tracking ID</a> and try again."
+msgstr ""
+
+#: core/views/class-locale.php:120
+#. translators: %1$s: < and %2$s: >.
+msgid ""
+"You've selected to automatically detect the tracking ID in the Account "
+"settings. This tracking ID is being output in the %1$shead%2$s section of "
+"your pages."
+msgstr ""
+
+#: core/views/class-locale.php:122 core/views/class-locale.php:317
+#. translators: %s: Link to statistics page.
+msgid ""
+"Your account has been set up successfully. You can view the statistics <a "
+"href=\"%s\">here</a>."
+msgstr ""
+
+#: core/views/class-locale.php:125
+msgid "No website information"
+msgstr ""
+
+#: core/views/class-locale.php:126
+msgid "Select a website"
+msgstr ""
+
+#: core/views/class-locale.php:127
+msgid "E.g: UA-XXXXXXXXX-X"
+msgstr ""
+
+#: core/views/class-locale.php:128
+msgid "Paste Google Client ID here"
+msgstr ""
+
+#: core/views/class-locale.php:129
+msgid "Paste Google Client Secret here"
+msgstr ""
+
+#: core/views/class-locale.php:130
+msgid "Set custom capability"
+msgstr ""
+
+#: core/views/class-locale.php:131
+msgid "Paste access code here"
+msgstr ""
+
+#: core/views/class-locale.php:134
+msgid "Please use a valid Google Analytics Tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:135
+msgid "Please enter Client ID."
+msgstr ""
+
+#: core/views/class-locale.php:136
+msgid "Please enter Client Secret."
+msgstr ""
+
+#: core/views/class-locale.php:137
+msgid "Please enter access code."
+msgstr ""
+
+#: core/views/class-locale.php:140 core/views/class-locale.php:255
+msgid "Tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:141
+msgid "Google Client ID"
+msgstr ""
+
+#: core/views/class-locale.php:142
+msgid "Google Client Secret"
+msgstr ""
+
+#: core/views/class-locale.php:143 core/views/class-locale.php:177
+msgid "Authorize"
+msgstr ""
+
+#: core/views/class-locale.php:144
+msgid "Connect with Google"
+msgstr ""
+
+#: core/views/class-locale.php:145
+msgid "Set up API Project"
+msgstr ""
+
+#: core/views/class-locale.php:146
+msgid "Access Code"
+msgstr ""
+
+#: core/views/class-locale.php:147
+msgid "Roles"
+msgstr ""
+
+#: core/views/class-locale.php:148
+msgid "Capabilities"
+msgstr ""
+
+#: core/views/class-locale.php:149
+msgid "Roles or Capabilities"
+msgstr ""
+
+#: core/views/class-locale.php:150
+msgid "Admin pages tracking"
+msgstr ""
+
+#: core/views/class-locale.php:151
+msgid "Enable Admin pages tracking"
+msgstr ""
+
+#: core/views/class-locale.php:152
+msgid "Display Advertising"
+msgstr ""
+
+#: core/views/class-locale.php:153
+msgid "Enable Display Advertising Support"
+msgstr ""
+
+#: core/views/class-locale.php:154
+msgid "IP Anonymization"
+msgstr ""
+
+#: core/views/class-locale.php:155
+msgid "Enable IP Anonymization"
+msgstr ""
+
+#: core/views/class-locale.php:156 core/views/class-locale.php:158
+msgid "Force on sub-sites tracking"
+msgstr ""
+
+#: core/views/class-locale.php:157
+msgid "Whole network tracking"
+msgstr ""
+
+#: core/views/class-locale.php:159
+msgid "Pro Site Permissions"
+msgstr ""
+
+#: core/views/class-locale.php:160
+msgid "Google Analytics Settings"
+msgstr ""
+
+#: core/views/class-locale.php:161
+msgid "Dashboard Analytics"
+msgstr ""
+
+#: core/views/class-locale.php:162
+msgid "Custom Capability"
+msgstr ""
+
+#: core/views/class-locale.php:163
+msgid "Administrator"
+msgstr ""
+
+#: core/views/class-locale.php:164
+msgid "Network Tracking"
+msgstr ""
+
+#: core/views/class-locale.php:165
+msgid "Tracking Statistics"
+msgstr ""
+
+#: core/views/class-locale.php:166
+msgid "Account"
+msgstr ""
+
+#: core/views/class-locale.php:167
+msgid "Log out"
+msgstr ""
+
+#: core/views/class-locale.php:168
+msgid "Switch profile"
+msgstr ""
+
+#: core/views/class-locale.php:169
+msgid "Choose your view (profile)"
+msgstr ""
+
+#: core/views/class-locale.php:170
+msgid "Automatically detect tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:171
+msgid "Connected Google Account"
+msgstr ""
+
+#: core/views/class-locale.php:172
+msgid "No account information"
+msgstr ""
+
+#: core/views/class-locale.php:173
+msgid "Use a different tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:174
+msgid "Allow site admins to override this settings"
+msgstr ""
+
+#: core/views/class-locale.php:178
+msgid "Authorizing"
+msgstr ""
+
+#: core/views/class-locale.php:179
+msgid "Processing"
+msgstr ""
+
+#: core/views/class-locale.php:180
+msgid "Save Changes"
+msgstr ""
+
+#: core/views/class-locale.php:181
+msgid "Saving Changes"
+msgstr ""
+
+#: core/views/class-locale.php:183
+msgid "Refreshing data"
+msgstr ""
+
+#: core/views/class-locale.php:184
+msgid "Logging out"
+msgstr ""
+
+#: core/views/class-locale.php:185
+msgid "Open options"
+msgstr ""
+
+#: core/views/class-locale.php:188
+msgid "Clear Beehive's local analytics cache and grab the latest data from Google."
+msgstr ""
+
+#: core/views/class-locale.php:189
+msgid "Administrators have access to Beehive and statistics by default."
+msgstr ""
+
+#: core/views/class-locale.php:190
+msgid ""
+"A tracking ID is what connects your website to your Google Analytics "
+"account. Use 'Automatically detect tracking ID,' and Beehive will find and "
+"set up your tracking code automatically."
+msgstr ""
+
+#: core/views/class-locale.php:191
+msgid ""
+"Note: This will only feed data to Google, to view analytics in your "
+"Dashboard you'll need to authenticate your account on the Settings tab."
+msgstr ""
+
+#: core/views/class-locale.php:195
+#. translators: %s: Beehive docs link.
+msgid ""
+"If you're a site admin and experienced with Google's tools, you might want "
+"to set up an API Project, instead. Need help setting this up? Check the "
+"docs <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+
+#: core/views/class-locale.php:196
+msgid ""
+"Authenticate your Google Account by clicking Connect with Google below, "
+"then paste your access code into the input and authorize your account."
+msgstr ""
+
+#: core/views/class-locale.php:197
+msgid ""
+"Easily connect with Google by clicking the “Connect with Google” button and "
+"pasting the access code below. "
+msgstr ""
+
+#: core/views/class-locale.php:198
+msgid ""
+"Choose which user roles or specific capabilities can see analytics in their "
+"WordPress Dashboard. User roles that don't match these won't see your "
+"analytics."
+msgstr ""
+
+#: core/views/class-locale.php:199
+msgid ""
+"Log in to your Google Analytics account to to auto configure tracking code "
+"and improve the statistics accuracy. Alternatively if you don’t wan to log "
+"in, you can add the tracking ID below."
+msgstr ""
+
+#: core/views/class-locale.php:200
+msgid ""
+"To view analytics data in your Dashboard area, you need to connect and "
+"authenticate a Google Analytics account. Alternately, you can add a "
+"tracking ID to start tracking your Google Analytics, you just won't be able "
+"to view the data here."
+msgstr ""
+
+#: core/views/class-locale.php:201
+msgid "When enabled, you will get statistics from all admin pages."
+msgstr ""
+
+#: core/views/class-locale.php:203
+#. translators: %s: Google support docs link.
+msgid ""
+"Enable support for Google's Display Advertising and get additional "
+"demographic and interest reports. You can read more about it <a href=\"%s\" "
+"target=\"_blank\">here</a>."
+msgstr ""
+
+#: core/views/class-locale.php:205
+#. translators: %s: Google support docs link.
+msgid ""
+"When enabled, visitor IP address will be <a href=\"%s\" "
+"target=\"_blank\">anonymized</a>."
+msgstr ""
+
+#: core/views/class-locale.php:206
+msgid ""
+"We see you have Pro Sites active. Choose which levels you want to access "
+"analytics."
+msgstr ""
+
+#: core/views/class-locale.php:207
+msgid "Choose which Pro Site levels can configure analytics settings."
+msgstr ""
+
+#: core/views/class-locale.php:208
+msgid "Choose which Pro Site levels can view analytics in their WP Admin Dashboard."
+msgstr ""
+
+#: core/views/class-locale.php:210
+#. translators: %s: WordPress.org link.
+msgid ""
+"Specify a custom capability that, if a user role matches it, can see "
+"analytics. You can view default capabilities <a href=\"%s\" "
+"target=\"_blank\">here</a>."
+msgstr ""
+
+#: core/views/class-locale.php:211
+msgid ""
+"Copy and paste your Google Analytics tracking ID to add it to your website. "
+"Note: This tracking code will track your whole network. To track subsites, "
+"you need to add the tracking code separately for each one."
+msgstr ""
+
+#: core/views/class-locale.php:212
+msgid "Copy and paste your Google Analytics tracking ID to add it to your website."
+msgstr ""
+
+#: core/views/class-locale.php:213
+msgid ""
+"Connect your Google Analytics account to automatically add your tracking "
+"code network-wide. This will display analytics on all sub sites by default."
+msgstr ""
+
+#: core/views/class-locale.php:214
+msgid ""
+"Connect your Google analytics profile to auto configure tracking code and "
+"improve statistics accuracy."
+msgstr ""
+
+#: core/views/class-locale.php:215
+msgid ""
+"Authenticate with Google to connect your analytics profile and begin "
+"feeding analytics in your WordPress Dashboard."
+msgstr ""
+
+#: core/views/class-locale.php:216
+msgid "Logging out will remove analytics from your Dashboard."
+msgstr ""
+
+#: core/views/class-locale.php:217
+msgid "Are you sure you want to logout?"
+msgstr ""
+
+#: core/views/class-locale.php:218
+msgid ""
+"When you switch your profile, you will be logged out and analytics will be "
+"removed from Dashboard."
+msgstr ""
+
+#: core/views/class-locale.php:219
+msgid "Are you sure you want to switch?"
+msgstr ""
+
+#: core/views/class-locale.php:220
+msgid "Site not here? Try logging into another account above!"
+msgstr ""
+
+#: core/views/class-locale.php:222
+#. translators: %s: Google support docs link.
+msgid ""
+"Having trouble finding your tracking code? You can grab it <a href=\"%s\" "
+"target=\"_blank\">here</a>."
+msgstr ""
+
+#: core/views/class-locale.php:223
+msgid ""
+"Note: Currently your statistics are provided from network wide tracking "
+"code. You can increase stats accuracy by logging in and configuring your "
+"own profile."
+msgstr ""
+
+#: core/views/class-locale.php:241
+#. translators: %1$s: Google API project link. %2$s: WPMUDEV support link.
+msgid ""
+"We couldn't connect your Google account. Please try reconnecting with the "
+"“Connect” button below. Alternately, you can set up a <a href=\"%1$s\" "
+"target=\"_blank\">new API project</a> with Google and use that instead. If "
+"you're still stuck you can <a href=\"%2$s\" target=\"_blank\">contact "
+"support</a> for assistance."
+msgstr ""
+
+#: core/views/class-locale.php:246
+msgid "Finishing Setup..."
+msgstr ""
+
+#: core/views/class-locale.php:247
+msgid "Setup Google Account"
+msgstr ""
+
+#: core/views/class-locale.php:249
+#. translators: %s: Beehive plugin name.
+msgid "Welcome to %s"
+msgstr ""
+
+#: core/views/class-locale.php:250
+msgid "Add Google Analytics tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:251
+msgid "Set up your account"
+msgstr ""
+
+#: core/views/class-locale.php:252
+msgid "Display Analytics statistics to:"
+msgstr ""
+
+#: core/views/class-locale.php:253 core/views/class-locale.php:291
+msgid "Add Tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:254
+msgid "Network-wide Tracking ID"
+msgstr ""
+
+#: core/views/class-locale.php:256
+msgid "Why do I need to connect with Google?"
+msgstr ""
+
+#: core/views/class-locale.php:259
+msgid "Save Code"
+msgstr ""
+
+#: core/views/class-locale.php:262
+msgid ""
+"Please wait a few moments while we set up your account. Note that data can "
+"take up to 24 hours to display."
+msgstr ""
+
+#: core/views/class-locale.php:263
+msgid ""
+"Let's get started by connecting your Google Analytics account to get your "
+"tracking ID. This will enable statistics for your whole network and all "
+"subsites. Alternately, you can choose to enable network-wide tracking by "
+"adding a tracking ID manually below."
+msgstr ""
+
+#: core/views/class-locale.php:264
+msgid ""
+"Let's get started by connecting your Google Analytics account which will "
+"auto-configure your tracking ID to improve your statistics accuracy. "
+"Alternately, if you don't want to log in, you can manually add the tracking "
+"ID below."
+msgstr ""
+
+#: core/views/class-locale.php:265
+msgid ""
+"We have successfully set up your API project. The next step is to choose "
+"your Analytics Profile to get data feeding."
+msgstr ""
+
+#: core/views/class-locale.php:267
+#. translators: %s: Link to get tracking id.
+msgid ""
+"Paste your Google Analytics tracking ID in the field below to enable "
+"analytics tracking for the whole network. You can get your ID <a "
+"href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+
+#: core/views/class-locale.php:268
+msgid ""
+"We need to authenticate your account with Google to ensure you actually own "
+"the analytics data."
+msgstr ""
+
+#: core/views/class-locale.php:287
+msgid "WooCommerce"
+msgstr ""
+
+#: core/views/class-locale.php:290
+msgid "Configure account"
+msgstr ""
+
+#: core/views/class-locale.php:293
+msgid "New Users"
+msgstr ""
+
+#: core/views/class-locale.php:297
+msgid "Never"
+msgstr ""
+
+#: core/views/class-locale.php:299
+msgid "Coming Soon"
+msgstr ""
+
+#: core/views/class-locale.php:303
+msgid "Avg. time"
+msgstr ""
+
+#: core/views/class-locale.php:305
+msgid "View Full Report"
+msgstr ""
+
+#: core/views/class-locale.php:309
+msgid ""
+"View your websites full analytics report with Sessions, Users Pageviews, "
+"Average time and Bounce Rate."
+msgstr ""
+
+#: core/views/class-locale.php:310
+msgid ""
+"WooCommerce analytics are coming to Beehive. You'll soon be able to enable "
+"basic reports for your clients to display revenue reports, order statuses, "
+"top products and more. Hold tight!"
+msgstr ""
+
+#: core/views/class-locale.php:313
+msgid ""
+"You need to authenticate with your Google account to automatically get the "
+"tracking ID for this website and enable access to statistics, or you can "
+"add the tracking ID manually."
+msgstr ""
+
+#: core/views/class-locale.php:314
+msgid ""
+"Authenticate with Google Analytics account to automatically get the "
+"tracking code for this website and enable statistics for whole network. "
+"Alternatively, you can just enable network wide tracking by adding in the "
+"Settings."
+msgstr ""
+
+#: core/views/class-locale.php:315
+msgid "We haven't collected enough data. Please check back soon."
 msgstr ""
 
 #. Plugin URI of the plugin/theme

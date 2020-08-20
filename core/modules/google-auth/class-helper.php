@@ -15,6 +15,7 @@ namespace Beehive\Core\Modules\Google_Auth;
 defined( 'WPINC' ) || die;
 
 use Beehive\Core\Utils\Abstracts\Base;
+use Beehive\Core\Helpers\General;
 
 /**
  * Class Helper
@@ -231,7 +232,22 @@ class Helper extends Base {
 		if ( empty( $url ) ) {
 			// Get the home url.
 			$url = network_site_url();
+
+			// Use the sub-site's url when not networkwide active on multisite.
+			if ( is_multisite() && ! General::is_networkwide() && ! $this->is_network() ) {
+				// Using trailingslashit() for similarity since network_site_url() contains a trailing slash.
+				$url = trailingslashit( site_url() );
+			}
 		}
+
+		/**
+		 * Filter hook to modify the return url
+		 *
+		 * @param string $url The default return url
+		 *
+		 * @since 3.2.5
+		 */
+		$url = apply_filters( 'beehive_google_set_redirect_url', $url );
 
 		// Setup redirect url.
 		Auth::instance()->client()->setRedirectUri( $url );
@@ -318,7 +334,7 @@ class Helper extends Base {
 		if ( empty( $id ) ) {
 			// If already logged in by network admin, get the network client id.
 			if ( ! $network && is_multisite() ) {
-				$network = $this->is_logged_in( true );
+				$network = $this->is_logged_in( true ) || 'network_connect' === $this->login_method();
 			}
 
 			$id = beehive_analytics()->settings->get( 'client_id', 'google', $network );
@@ -349,7 +365,7 @@ class Helper extends Base {
 		if ( empty( $secret ) ) {
 			// If already logged in by network admin, get the network client secret.
 			if ( ! $network && is_multisite() ) {
-				$network = $this->is_logged_in( true );
+				$network = $this->is_logged_in( true ) || 'network_connect' === $this->login_method();
 			}
 
 			$secret = beehive_analytics()->settings->get( 'client_secret', 'google', $network );

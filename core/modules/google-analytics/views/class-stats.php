@@ -183,9 +183,13 @@ class Stats extends View {
 			$network = ! (bool) beehive_analytics()->settings->get( 'overwrite_cap', 'permissions', true );
 		}
 
+		// Get the custom capability.
+		$custom_cap = beehive_analytics()->settings->get( 'custom_cap', 'permissions', $network );
+
 		return array(
-			'dashboard'  => Helpers\Permission::user_report_caps( 'dashboard', $network ),
-			'statistics' => Helpers\Permission::user_report_caps( 'statistics', $network ),
+			'has_custom_cap' => ! empty( $custom_cap ) && current_user_can( $custom_cap ) ? 1 : 0,
+			'dashboard'      => Helpers\Permission::user_report_caps( 'dashboard', $network ),
+			'statistics'     => Helpers\Permission::user_report_caps( 'statistics', $network ),
 		);
 	}
 
@@ -289,7 +293,7 @@ class Stats extends View {
 		// All statistics page.
 		$items['statistics'] = array(
 			'name'     => 'statistics',
-			'title'    => __( 'All Statistics', 'ga_trans' ),
+			'title'    => __( 'Statistics/Google Analytics', 'ga_trans' ),
 			'children' => array(
 				array(
 					'name'  => 'visitors',

@@ -1,0 +1,41 @@
+{
+    "name": "incsub\/google-analytics-async",
+    "version": "3.2.5",
+    "description": "Beehive Analytics",
+    "keywords": [
+        "google",
+        "analytics",
+        "google-analytics",
+        "statistics"
+    ],
+    "homepage": "https:\/\/premium.wpmudev.org\/project\/beehive-analytics-pro\/",
+    "license": "GPL-2.0+",
+    "authors": [
+        {
+            "name": "Incsub",
+            "homepage": "https:\/\/premium.wpmudev.org"
+        }
+    ],
+    "type": "wordpress-plugin",
+    "require": {
+        "php": ">=5.4",
+        "google\/apiclient": "2.4.1",
+        "monolog\/monolog": "^1.17"
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "grunt clean:vendorsUnused",
+            "php misc\/composer\/php-scoper.phar add-prefix --config=misc\/composer\/scoper.inc.php --output-dir=dependencies --force",
+            "cd dependencies && composer dump-autoload",
+            "php misc\/composer\/prefix-fixer.php",
+            "grunt clean:vendors"
+        ],
+        "post-update-cmd": [
+            "grunt clean:vendorsUnused",
+            "php misc\/composer\/php-scoper.phar add-prefix --config=misc\/composer\/scoper.inc.php --output-dir=dependencies --force",
+            "cd dependencies && composer dump-autoload",
+            "php misc\/composer\/prefix-fixer.php",
+            "grunt clean:vendors"
+        ]
+    }
+}

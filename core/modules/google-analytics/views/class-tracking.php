@@ -72,11 +72,13 @@ class Tracking extends View {
 		$single_auto_tracking_code  = beehive_analytics()->settings->get( 'auto_track', 'misc' );
 		$network_auto_tracking_code = beehive_analytics()->settings->get( 'auto_track', 'misc', true );
 
-		// Use auto tracking code if required.
-		if ( empty( $single_code ) && ! empty( $single_auto_tracking ) && ! empty( $single_auto_tracking_code ) ) {
+		// User auto-tracking single code.
+		if ( ! empty( $single_auto_tracking ) && ! empty( $single_auto_tracking_code ) ) {
 			$single_code = $single_auto_tracking_code;
 		}
-		if ( empty( $network_code ) && ! empty( $network_auto_tracking ) && ! empty( $network_auto_tracking_code ) ) {
+
+		// Use auto-tracking network code.
+		if ( ! empty( $network_auto_tracking ) && ! empty( $network_auto_tracking_code ) ) {
 			$network_code = $network_auto_tracking_code;
 		}
 

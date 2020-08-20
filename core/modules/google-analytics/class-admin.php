@@ -163,6 +163,31 @@ class Admin extends Base {
 			return $submenus;
 		}
 
+		// Admin users always have permission to view analytics.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$network = $this->is_network();
+
+			// Check if network options should be considered.
+			if ( General::is_networkwide() && ! $network ) {
+				// Can sub sites override.
+				$network = ! (bool) beehive_analytics()->settings->get( 'overwrite_cap', 'permissions', true );
+			}
+
+			// Get the custom capability.
+			$custom_cap = beehive_analytics()->settings->get( 'custom_cap', 'permissions', $network );
+
+			// Make sure custom cap is not available.
+			if ( empty( $custom_cap ) || ! current_user_can( $custom_cap ) ) {
+				// Get custom caps.
+				$caps = Permission::user_report_caps( 'statistics', $network );
+
+				// If not items allowed or only the statistics parent is added.
+				if ( empty( $caps ) || ( count( $caps ) === 1 && in_array( 'statistics', $caps, true ) ) ) {
+					return $submenus;
+				}
+			}
+		}
+
 		// Add settings page.
 		$submenus['beehive-google-analytics'] = array(
 			'page_title' => __( 'Google Analytics', 'ga_trans' ),

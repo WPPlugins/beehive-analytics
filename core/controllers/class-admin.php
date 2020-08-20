@@ -67,6 +67,9 @@ class Admin extends Base {
 
 		// Add links next to network admin plugin details.
 		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
+
+		// Process plugin actions from url.
+		add_filter( 'admin_init', array( $this, 'process_actions_from_url' ) );
 	}
 
 	/**
@@ -313,5 +316,38 @@ class Admin extends Base {
 		}
 
 		return $links;
+	}
+
+	/**
+	 * Process custom admin actions for the plugin.
+	 *
+	 * All actions added in `beehive-admin-action` param will be
+	 * processed here.
+	 *
+	 * @since 3.2.5
+	 *
+	 * @return void
+	 */
+	public function process_actions_from_url() {
+		// If action not found.
+		if ( ! isset( $_GET['beehive-admin-action'], $_GET['beehive-admin-action-nonce'] ) ) {
+			return;
+		}
+
+		// If nonce verification failed. Bail.
+		// phpcs:ignore
+		if ( ! wp_verify_nonce( $_GET['beehive-admin-action-nonce'], 'beehive_admin_action' ) ) {
+			return;
+		}
+
+		switch ( $_GET['beehive-admin-action'] ) {
+			case 'dismiss-welcome':
+				// Dismiss the welcome modal.
+				beehive_analytics()->settings->update( 'show_welcome', 0, 'misc', $this->is_network() );
+				break;
+
+			default:
+				return;
+		}
 	}
 }

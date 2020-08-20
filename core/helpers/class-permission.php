@@ -187,7 +187,7 @@ class Permission {
 			$capable = true;
 		} else {
 			// If sub sites can't overwrite permissions get network permissions.
-			$network = self::can_overwrite() ? $network : true;
+			$network = self::can_overwrite( 'analytics' ) ? $network : true;
 
 			// Check for custom capability.
 			$custom_cap = beehive_analytics()->settings->get( 'custom_cap', 'permissions', $network );
@@ -220,18 +220,25 @@ class Permission {
 	 *
 	 * This will work only on multisite.
 	 *
+	 * @param string $type Permission type (settings or analytics).
+	 *
 	 * @since 3.2.0
+	 * @since 3.2.5 Added type param.
 	 *
 	 * @return bool
 	 */
-	public static function can_overwrite() {
+	public static function can_overwrite( $type = 'settings' ) {
 		// No if it's not multisite or in network admin.
 		if ( ! is_multisite() || is_network_admin() ) {
 			return true;
 		}
 
 		// Get the flag.
-		$overwrite = beehive_analytics()->settings->get( 'overwrite_cap', 'permissions', true );
+		if ( 'analytics' === $type ) {
+			$overwrite = beehive_analytics()->settings->get( 'overwrite_cap', 'permissions', true );
+		} else {
+			$overwrite = beehive_analytics()->settings->get( 'overwrite_settings_cap', 'permissions', true );
+		}
 
 		/**
 		 * Filter hook to change the ability to overwrite permissions.
@@ -268,7 +275,7 @@ class Permission {
 			$has = false;
 		} else {
 			// If sub sites can't overwrite permissions get network custom capability.
-			$network = self::can_overwrite() ? $network : true;
+			$network = self::can_overwrite( 'analytics' ) ? $network : true;
 
 			// Check for custom capability.
 			$custom_cap = beehive_analytics()->settings->get( 'custom_cap', 'permissions', $network );

@@ -86,6 +86,7 @@ class Core extends Base {
 		// Setup endpoints.
 		Endpoints\Settings::instance();
 		Endpoints\Actions::instance();
+		Endpoints\Data::instance();
 	}
 
 	/**

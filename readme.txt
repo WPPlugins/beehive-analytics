@@ -1,33 +1,34 @@
-=== Beehive Analytics ===
-Plugin Name: Beehive Analytics
-Version: 3.2.4
+=== Beehive Analytics - Google Analytics Dashboard ===
+Plugin Name: Beehive Analytics - Google Analytics Dashboard
+Version: 3.2.6
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
-Tags: google analytics wordpress, website analytics, google analytics report, google analytics dashboard, add google analytics to wordpress, google analytics wordpress plugin, free website analytics, best google analytics wordpress plugin, statistics, reports
+Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
 Author URI: https://premium.wpmudev.org/
 Author: WPMU DEV
-Contributors: WPMUDEV
+Contributors: WPMUDEV, WebFactory
 Requires at least: 4.6
-Tested up to: 5.4
+Tested up to: 5.5
 Requires PHP: 5.4
-Stable tag: 3.2.4
+Stable tag: 3.2.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-Add Google Analytics to WordPress, simple tracking code setup, free website statistics, and customizable reports.
+
+Google Analytics Dashboard, simple analytics tracking code setup, free site statistics & customizable Google Analytics reports
 
 == Description ==
 
-**Trying to find how to add Google Analytics to WordPress or where you put the Google Analytics code? Beehive adds customizable Google Analytics dashboards to WordPress so you can track user behavior right from your single WordPress install or Multisite install**
+**Trying to find out how to add Google Analytics to WordPress or where to put the Google Analytics code? Beehive adds a customizable Google Analytics dashboard to WordPress so you can track user behavior right from both single and Multisite WordPress installations.**
 
 Fill your WordPress dashboard with valuable visitor data with just a click. Install, connect and create dashboards for your users.
 
 ### Add Analytics Information Reports Including:
 * Analytics Overview - Users and Page Views for the current day, yesterday, 7 days, 30 days, 90 days or year.
 * Session Report - Number of interactions with your website that take place within a given time frame.
-* User Report - the total number of users for the requested time period.
-* Pageview Report - Lets you know when a page being tracked by your tracking code is visited.
+* User Report - The total number of users for the requested time period.
+* Pageview Report - Lets you know when a page containing your tracking code is visited.
 * Pages/Sessions Report - Average number of pages visited on your website per session.
-* Average Time on Page Report - See how long a visitor stays on your site.
+* Average Time on Page Report - See how long visitors stay on your site.
 * Bounce Rate Report - Lean how many people leave after just visiting one page on your website.
 * Top Countries Report - See what part of the world your visitors are coming from.
 * Most Visited Page Report - Know what pages are being visited and how long your guests are staying
@@ -117,7 +118,30 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 == Changelog ==
 
-= 3.2.4 (2020-04-13) =
+= 3.2.6 (2020-05-29) =
+**🐛 Bug Fixes:**
+
+- Fixed blank page after the update.
+
+= 3.2.5 (2020-05-27) =
+**📦 New:**
+
+- Ability to control who can manage Beehive settings.
+- Added welcome modal to highlight important changes.
+
+**👌 Improvements:**
+
+- Prefix vendor libraries to avoid composer conflicts.
+- Combine chart tooltips when the comparison is used.
+- Use prefixed vendor libraries to avoid conflict.
+
+**🐛 Bug Fixes:**
+
+- Fixed conflicts with other plugins using Guzzle PHP lib.
+- Fixed using network_site_url only when Beehive is not network-wide active.
+- Fixed wrong Client ID and Client Secret check on subsites.
+
+= 3.2.4 (2020-04-06) =
 **📦 New:**
 
 - Added dashboard page.
@@ -505,6 +529,7 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 - WPMU 2.7 Compatible.
 
+
 == About Us ==
 WPMU DEV is a premium supplier of quality WordPress plugins, services and support. Join us here:
 [https://premium.wpmudev.org/](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmu_dev_link)
@@ -513,3 +538,4 @@ Don't forget to stay up to date on everything WordPress from the Internet's numb
 [WPMU DEV Blog](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmu_dev_blog_link)
 
 Hey, one more thing... we hope you enjoy our [free offerings](http://profiles.wordpress.org/WPMUDEV/) as much as we've loved making them for you!
+

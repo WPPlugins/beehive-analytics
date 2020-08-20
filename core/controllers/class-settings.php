@@ -54,9 +54,13 @@ class Settings extends Base {
 			'code' => '',
 		),
 		'permissions'  => array(
-			'roles'         => array(),
-			'custom_cap'    => '',
-			'overwrite_cap' => false,
+			'roles'                  => array(),
+			'custom_cap'             => '',
+			'overwrite_cap'          => false,
+			'overwrite_settings_cap' => false,
+			'settings_roles'         => array(),
+			'settings_exclude_users' => array(),
+			'settings_include_users' => array(),
 		),
 		'reports'      => array(),
 		'google'       => array(
@@ -77,6 +81,7 @@ class Settings extends Base {
 		'misc'         => array(
 			'onboarding_done' => false,
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
+			'show_welcome'    => false, // To show welcome modal.
 		),
 	);
 

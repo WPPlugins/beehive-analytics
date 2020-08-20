@@ -16,6 +16,7 @@ namespace Beehive\Core\Views;
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
 
+use Beehive\Core\Helpers\Template;
 use Beehive\Core\Utils\Abstracts\Base;
 
 /**
@@ -72,6 +73,11 @@ class Locale extends Base {
 			'labels'     => array(
 				'dismiss' => __( 'Dismiss', 'ga_trans' ),
 			),
+			'buttons'    => array(
+				'close'  => __( 'Dismiss', 'ga_trans' ),
+				'add'    => __( 'Add', 'ga_trans' ),
+				'adding' => __( 'Adding', 'ga_trans' ),
+			),
 		);
 	}
 
@@ -90,6 +96,7 @@ class Locale extends Base {
 				'settings'    => __( 'Settings', 'ga_trans' ),
 				'permissions' => __( 'Permissions', 'ga_trans' ),
 				'tracking'    => __( 'Tracking Settings', 'ga_trans' ),
+				'add_user'    => __( 'Add user', 'ga_trans' ),
 			),
 			'menus'        => array(
 				'general'     => __( 'General', 'ga_trans' ),
@@ -146,7 +153,10 @@ class Locale extends Base {
 				'access_code'                    => __( 'Access Code', 'ga_trans' ),
 				'roles'                          => __( 'Roles', 'ga_trans' ),
 				'capabilities'                   => __( 'Capabilities', 'ga_trans' ),
-				'roles_capabilities'             => __( 'Roles or Capabilities', 'ga_trans' ),
+				'user_role'                      => __( 'User Role', 'ga_trans' ),
+				'custom_users'                   => __( 'Custom Users', 'ga_trans' ),
+				'statistics'                     => __( 'Statistics', 'ga_trans' ),
+				'settings'                       => __( 'Settings', 'ga_trans' ),
 				'admin_tracking'                 => __( 'Admin pages tracking', 'ga_trans' ),
 				'admin_tracking_enable'          => __( 'Enable Admin pages tracking', 'ga_trans' ),
 				'display_ad'                     => __( 'Display Advertising', 'ga_trans' ),
@@ -161,6 +171,7 @@ class Locale extends Base {
 				'dashboard_analytics'            => __( 'Dashboard Analytics', 'ga_trans' ),
 				'custom_capability'              => __( 'Custom Capability', 'ga_trans' ),
 				'administrator'                  => __( 'Administrator', 'ga_trans' ),
+				'network_administrator'          => __( 'Network Administrator', 'ga_trans' ),
 				'network_tracking'               => __( 'Network Tracking', 'ga_trans' ),
 				'tracking_statistics'            => __( 'Tracking Statistics', 'ga_trans' ),
 				'account'                        => __( 'Account', 'ga_trans' ),
@@ -171,7 +182,11 @@ class Locale extends Base {
 				'connected_account'              => __( 'Connected Google Account', 'ga_trans' ),
 				'no_account_info'                => __( 'No account information', 'ga_trans' ),
 				'use_different_tracking'         => __( 'Use a different tracking ID', 'ga_trans' ),
-				'override_permissions'           => __( 'Allow site admins to override this settings', 'ga_trans' ),
+				'override_permissions'           => __( 'Allow sub-site admins to override these permissions.', 'ga_trans' ),
+				'excluded_users'                 => __( 'Users who don’t have access to settings', 'ga_trans' ),
+				'include_users'                  => __( 'Users who have access to settings', 'ga_trans' ),
+				'search_users'                   => __( 'Search users', 'ga_trans' ),
+				'type_user_name'                 => __( 'Type Username', 'ga_trans' ),
 			),
 			'buttons'      => array(
 				'authorize'      => __( 'Authorize', 'ga_trans' ),
@@ -183,19 +198,25 @@ class Locale extends Base {
 				'refreshing'     => __( 'Refreshing data', 'ga_trans' ),
 				'logging_out'    => __( 'Logging out', 'ga_trans' ),
 				'open_options'   => __( 'Open options', 'ga_trans' ),
+				'exclude'        => __( 'Exclude', 'ga_trans' ),
+				'include'        => __( 'Include', 'ga_trans' ),
+				'add_user'       => __( 'Add User', 'ga_trans' ),
 			),
 			'tooltips'     => array(
-				'refresh'       => __( 'Clear Beehive\'s local analytics cache and grab the latest data from Google.', 'ga_trans' ),
-				'administrator' => __( 'Administrators have access to Beehive and statistics by default.', 'ga_trans' ),
-				'tracking_id'   => __( 'A tracking ID is what connects your website to your Google Analytics account. Use \'Automatically detect tracking ID,\' and Beehive will find and set up your tracking code automatically.', 'ga_trans' ),
-				'tracking_only' => __( 'Note: This will only feed data to Google, to view analytics in your Dashboard you\'ll need to authenticate your account on the Settings tab.', 'ga_trans' ),
+				'refresh'               => __( 'Clear Beehive\'s local analytics cache and grab the latest data from Google.', 'ga_trans' ),
+				'administrator'         => __( 'Administrators have access to Beehive statistics by default.', 'ga_trans' ),
+				'network_administrator' => __( 'Network administrators have access to Beehive statistics by default.', 'ga_trans' ),
+				'tracking_id'           => __( 'A tracking ID is what connects your website to your Google Analytics account. Use \'Automatically detect tracking ID,\' and Beehive will find and set up your tracking code automatically.', 'ga_trans' ),
+				'tracking_only'         => __( 'Note: This will only feed data to Google, to view analytics in your Dashboard you\'ll need to authenticate your account on the Settings tab.', 'ga_trans' ),
 			),
 			'descriptions' => array(
 				/* translators: %s: Beehive docs link. */
 				'google_setup'           => __( 'If you\'re a site admin and experienced with Google\'s tools, you might want to set up an API Project, instead. Need help setting this up? Check the docs <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
 				'connect_google_network' => __( 'Authenticate your Google Account by clicking Connect with Google below, then paste your access code into the input and authorize your account.', 'ga_trans' ),
 				'connect_google_single'  => __( 'Easily connect with Google by clicking the “Connect with Google” button and pasting the access code below. ', 'ga_trans' ),
-				'roles_capabilities'     => __( 'Choose which user roles or specific capabilities can see analytics in their WordPress Dashboard. User roles that don\'t match these won\'t see your analytics.', 'ga_trans' ),
+				'statistics'             => __( 'Choose which user roles or capabilities can view statistics in their WordPress Dashboard area. ', 'ga_trans' ),
+				'settings'               => __( 'By default, all administrators have access to Beehive’s settings. You can configure and add permissions for other roles, as well as prevent or grant access to custom users to access Beehive’s settings.', 'ga_trans' ),
+				'settings_network'       => __( 'By default, only network administrators and site admins have access to Beehive’s settings. You can configure and add permissions for other roles, as well as prevent or grant access to custom users to access Beehive’s settings.', 'ga_trans' ),
 				'tracking_subsite'       => __( 'Log in to your Google Analytics account to to auto configure tracking code and improve the statistics accuracy. Alternatively if you don’t wan to log in, you can add the tracking ID below.', 'ga_trans' ),
 				'tracking'               => __( 'To view analytics data in your Dashboard area, you need to connect and authenticate a Google Analytics account. Alternately, you can add a tracking ID to start tracking your Google Analytics, you just won\'t be able to view the data here.', 'ga_trans' ),
 				'admin_tracking'         => __( 'When enabled, you will get statistics from all admin pages.', 'ga_trans' ),
@@ -221,6 +242,12 @@ class Locale extends Base {
 				/* translators: %s: Google support docs link. */
 				'tracking_id_help'       => __( 'Having trouble finding your tracking code? You can grab it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
 				'tracking_id_inherited'  => __( 'Note: Currently your statistics are provided from network wide tracking code. You can increase stats accuracy by logging in and configuring your own profile.', 'ga_trans' ),
+				'user_role'              => __( 'Choose which user roles can have access and configure Beehive’s settings.', 'ga_trans' ),
+				'user_role_second'       => __( 'Note: By default, all Administrators have access to Beehive. You can exclude custom users with the Administrator role in the Custom Users / Exclude tab.', 'ga_trans' ),
+				'custom_users'           => __( 'In addition to the enabled user roles you can include or exclude individual users.', 'ga_trans' ),
+				'include_users'          => __( 'Include users who don’t match the user roles you specified in the User Role tab, but that you want to allow access.', 'ga_trans' ),
+				'exclude_users'          => __( 'Exclude users who match the user roles you specified in the User Role tab, but don\'t want to allow access. Note: You can also exclude users with the Administrator role if necessary.', 'ga_trans' ),
+				'add_user'               => __( 'Type the username in the searchbox to add. You can add as many users as you like.', 'ga_trans' ),
 			),
 		);
 	}
@@ -254,9 +281,12 @@ class Locale extends Base {
 				'network_tracking_id'  => __( 'Network-wide Tracking ID', 'ga_trans' ),
 				'tracking_id'          => __( 'Tracking ID', 'ga_trans' ),
 				'why_connect'          => __( 'Why do I need to connect with Google?', 'ga_trans' ),
+				'give_settings_access' => __( 'New: Configure Access to Beehive Settings', 'ga_trans' ),
+				'config_by_role'       => __( 'Configure by user and user role', 'ga_trans' ),
 			),
 			'buttons'      => array(
 				'save_code' => __( 'Save Code', 'ga_trans' ),
+				'got_it'    => __( 'Got it', 'ga_trans' ),
 			),
 			'descriptions' => array(
 				'finishing_setup'        => __( 'Please wait a few moments while we set up your account. Note that data can take up to 24 hours to display.', 'ga_trans' ),
@@ -266,6 +296,12 @@ class Locale extends Base {
 				/* translators: %s: Link to get tracking id. */
 				'tracking_id'            => __( 'Paste your Google Analytics tracking ID in the field below to enable analytics tracking for the whole network. You can get your ID <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
 				'why_connect'            => __( 'We need to authenticate your account with Google to ensure you actually own the analytics data.', 'ga_trans' ),
+				'give_settings_access'   => __( 'In Beehive 3.2.5 you can specify which roles or custom users have access to Beehive’s settings.', 'ga_trans' ),
+				'config_by_role'         => sprintf(
+					/* translators: %s: Link to permissions settings. */
+					__( 'With Beehive, you can give access to the <a href="%s">Settings page</a> for anyone with a particular user role, and you can also include or exclude individual users.', 'ga_trans' ),
+					wp_nonce_url( add_query_arg( 'beehive-admin-action', 'dismiss-welcome', Template::settings_page( 'permissions', $this->is_network() ) ), 'beehive_admin_action', 'beehive-admin-action-nonce' )
+				),
 			),
 		);
 	}

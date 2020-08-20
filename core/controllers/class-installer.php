@@ -15,6 +15,7 @@ namespace Beehive\Core\Controllers;
 defined( 'WPINC' ) || die;
 
 use Beehive\Core\Helpers\Cache;
+use Beehive\Core\Helpers\General;
 use Beehive\Core\Utils\Abstracts\Base;
 
 /**
@@ -90,6 +91,11 @@ class Installer extends Base {
 		// Upgrade to 3.2.4.
 		if ( version_compare( $version, '3.2.4', '<' ) ) {
 			$this->upgrade_3_2_4();
+		}
+
+		// Upgrade to 3.2.5.
+		if ( version_compare( $version, '3.2.5', '<' ) ) {
+			$this->upgrade_3_2_5();
 		}
 
 		// If new installation or older versions.
@@ -230,6 +236,32 @@ class Installer extends Base {
 		// Clear stats cache.
 		Cache::refresh_cache();
 		Cache::refresh_transient( $this->is_network() );
+	}
+
+	/**
+	 * Upgrade to 3.2.5 version.
+	 *
+	 * Added new option to show welcome modal.
+	 *
+	 * @since 3.2.5
+	 *
+	 * @return void
+	 */
+	private function upgrade_3_2_5() {
+		// Get the settings.
+		if ( $this->is_network() ) {
+			$settings = get_site_option( 'beehive_settings', array() );
+		} else {
+			$settings = get_option( 'beehive_settings', array() );
+		}
+
+		// Upgrade is not required because old settings does not exist.
+		if ( empty( $settings ) ) {
+			return;
+		}
+
+		// Set welcome modal.
+		beehive_analytics()->settings->update( 'show_welcome', 1, 'misc', General::is_networkwide() );
 	}
 
 	/**

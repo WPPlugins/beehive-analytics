@@ -85,7 +85,7 @@ class Assets extends Base {
 				$handle,
 				BEEHIVE_URL . 'app/assets/css/' . $data['src'],
 				empty( $data['deps'] ) ? array() : $data['deps'],
-				empty( $data['version'] ) ? null : $data['version'],
+				empty( $data['version'] ) ? BEEHIVE_VERSION : $data['version'],
 				empty( $data['media'] ) ? false : true
 			);
 		}
@@ -114,7 +114,7 @@ class Assets extends Base {
 				$handle,
 				BEEHIVE_URL . 'app/assets/js/' . $data['src'],
 				empty( $data['deps'] ) ? array() : $data['deps'],
-				empty( $data['version'] ) ? null : $data['version'],
+				empty( $data['version'] ) ? BEEHIVE_VERSION : $data['version'],
 				isset( $data['footer'] ) ? $data['footer'] : true
 			);
 		}

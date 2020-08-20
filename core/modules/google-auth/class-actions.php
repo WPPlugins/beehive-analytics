@@ -172,13 +172,24 @@ class Actions extends Base {
 					unset( $token['scope'] );
 				}
 
+				// When we are re-using the network API creds.
+				if ( ! $network &&
+					General::is_networkwide() &&
+					Helper::instance()->is_logged_in( true ) &&
+					'api' === Helper::instance()->login_method( true )
+				) {
+					$method = 'network_connect';
+				} else {
+					$method = 'api';
+				}
+
 				// Update the login data.
 				$this->save_settings(
 					'google_login',
 					array(
 						'access_token' => wp_json_encode( $token ), // For backward compatibility.
 						'logged_in'    => 2, // Logged in flag.
-						'method'       => 'api', // Login method.
+						'method'       => $method, // Login method.
 						'name'         => '', // Clear old name.
 						'email'        => '', // Clear old email.
 						'photo'        => '', // Clear old photo.

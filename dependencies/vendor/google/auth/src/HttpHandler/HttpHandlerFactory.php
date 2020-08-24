@@ -25,18 +25,25 @@ class HttpHandlerFactory
      * Builds out a default http handler for the installed version of guzzle.
      *
      * @param ClientInterface $client
-     * @return Guzzle5HttpHandler|Guzzle6HttpHandler
+     * @return Guzzle5HttpHandler|Guzzle6HttpHandler|Guzzle7HttpHandler
      * @throws \Exception
      */
     public static function build(\Beehive\GuzzleHttp\ClientInterface $client = null)
     {
-        $version = \Beehive\GuzzleHttp\ClientInterface::VERSION;
         $client = $client ?: new \Beehive\GuzzleHttp\Client();
-        switch ($version[0]) {
-            case '5':
+        $version = null;
+        if (\defined('Beehive\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+            $version = \Beehive\GuzzleHttp\ClientInterface::MAJOR_VERSION;
+        } elseif (\defined('Beehive\GuzzleHttp\ClientInterface::VERSION')) {
+            $version = (int) \substr(\Beehive\GuzzleHttp\ClientInterface::VERSION, 0, 1);
+        }
+        switch ($version) {
+            case 5:
                 return new \Beehive\Google\Auth\HttpHandler\Guzzle5HttpHandler($client);
-            case '6':
+            case 6:
                 return new \Beehive\Google\Auth\HttpHandler\Guzzle6HttpHandler($client);
+            case 7:
+                return new \Beehive\Google\Auth\HttpHandler\Guzzle7HttpHandler($client);
             default:
                 throw new \Exception('Version not supported');
         }

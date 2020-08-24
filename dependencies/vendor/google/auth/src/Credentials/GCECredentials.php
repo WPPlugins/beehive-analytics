@@ -25,6 +25,7 @@ use Beehive\Google\Auth\Iam;
 use Beehive\Google\Auth\ProjectIdProviderInterface;
 use Beehive\Google\Auth\SignBlobInterface;
 use Beehive\GuzzleHttp\Exception\ClientException;
+use Beehive\GuzzleHttp\Exception\ConnectException;
 use Beehive\GuzzleHttp\Exception\RequestException;
 use Beehive\GuzzleHttp\Exception\ServerException;
 use Beehive\GuzzleHttp\Psr7\Request;
@@ -232,6 +233,7 @@ class GCECredentials extends \Beehive\Google\Auth\CredentialsLoader implements \
             } catch (\Beehive\GuzzleHttp\Exception\ClientException $e) {
             } catch (\Beehive\GuzzleHttp\Exception\ServerException $e) {
             } catch (\Beehive\GuzzleHttp\Exception\RequestException $e) {
+            } catch (\Beehive\GuzzleHttp\Exception\ConnectException $e) {
             }
         }
         return \false;

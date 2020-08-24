@@ -1,6 +1,6 @@
 {
     "name": "incsub\/google-analytics-async",
-    "version": "3.2.5",
+    "version": "3.2.7",
     "description": "Beehive Analytics",
     "keywords": [
         "google",
@@ -19,8 +19,12 @@
     "type": "wordpress-plugin",
     "require": {
         "php": ">=5.4",
-        "google\/apiclient": "2.4.1",
-        "monolog\/monolog": "^1.17"
+        "google\/apiclient": "2.7.0"
+    },
+    "config": {
+        "platform": {
+            "php": "5.4"
+        }
     },
     "scripts": {
         "post-install-cmd": [

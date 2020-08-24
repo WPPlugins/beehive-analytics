@@ -449,6 +449,9 @@ class OAuth2 implements \Beehive\Google\Auth\FetchAuthTokenInterface
         if (\is_array($this->scope)) {
             return \implode(':', $this->scope);
         }
+        if ($this->audience) {
+            return $this->audience;
+        }
         // If scope has not set, return null to indicate no caching.
         return null;
     }

@@ -4,35 +4,27 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
+class ComposerStaticInit59f8fc8d47f8b3c1d4e20bdbd897b39e
 {
     public static $files = array (
+        'aad155f8f1cf0d418fe49e248db8c661b' => __DIR__ . '/..' . '/react/promise/src/functions_include.php',
         'a7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
         'aa0edc8309cc5e1d60e3047b5df6b7052' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/functions_include.php',
-        'ac964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
-        'a25072dd6e2470089de65ae7bf11d3109' => __DIR__ . '/..' . '/symfony/polyfill-php72/bootstrap.php',
-        'a0e6d7bf4a5811bfa5cf40c5ccd6fae6a' => __DIR__ . '/..' . '/symfony/polyfill-mbstring/bootstrap.php',
-        'af598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
         'adecc78cc4436b1292c6c0d151b19445c' => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib/bootstrap.php',
-        'a37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
     );
 
     public static $prefixLengthsPsr4 = array (
-        'S' => 
-        array (
-            'Symfony\\Polyfill\\Php72\\' => 23,
-            'Symfony\\Polyfill\\Mbstring\\' => 26,
-            'Symfony\\Polyfill\\Intl\\Idn\\' => 26,
-        ),
         'B' => 
         array (
             'Beehive\\phpseclib\\' => 18,
+            'Beehive\\React\\Promise\\' => 22,
             'Beehive\\Psr\\Log\\' => 16,
             'Beehive\\Psr\\Http\\Message\\' => 25,
             'Beehive\\Psr\\Cache\\' => 18,
             'Beehive\\Monolog\\' => 16,
+            'Beehive\\GuzzleHttp\\Stream\\' => 26,
+            'Beehive\\GuzzleHttp\\Ring\\' => 24,
             'Beehive\\GuzzleHttp\\Psr7\\' => 24,
-            'Beehive\\GuzzleHttp\\Promise\\' => 27,
             'Beehive\\GuzzleHttp\\' => 19,
             'Beehive\\Google\\Auth\\' => 20,
             'Beehive\\Firebase\\JWT\\' => 21,
@@ -40,21 +32,13 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
     );
 
     public static $prefixDirsPsr4 = array (
-        'Symfony\\Polyfill\\Php72\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/polyfill-php72',
-        ),
-        'Symfony\\Polyfill\\Mbstring\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
-        ),
-        'Symfony\\Polyfill\\Intl\\Idn\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/symfony/polyfill-intl-idn',
-        ),
         'Beehive\\phpseclib\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpseclib/phpseclib/phpseclib',
+        ),
+        'Beehive\\React\\Promise\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/react/promise/src',
         ),
         'Beehive\\Psr\\Log\\' => 
         array (
@@ -72,13 +56,17 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
+        'Beehive\\GuzzleHttp\\Stream\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/guzzlehttp/streams/src',
+        ),
+        'Beehive\\GuzzleHttp\\Ring\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/guzzlehttp/ringphp/src',
+        ),
         'Beehive\\GuzzleHttp\\Psr7\\' => 
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
-        ),
-        'Beehive\\GuzzleHttp\\Promise\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
         'Beehive\\GuzzleHttp\\' => 
         array (
@@ -100,6 +88,7 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
         'Beehive\\Google_AuthHandler_AuthHandlerFactory' => __DIR__ . '/..' . '/google/apiclient/src/Google/AuthHandler/AuthHandlerFactory.php',
         'Beehive\\Google_AuthHandler_Guzzle5AuthHandler' => __DIR__ . '/..' . '/google/apiclient/src/Google/AuthHandler/Guzzle5AuthHandler.php',
         'Beehive\\Google_AuthHandler_Guzzle6AuthHandler' => __DIR__ . '/..' . '/google/apiclient/src/Google/AuthHandler/Guzzle6AuthHandler.php',
+        'Beehive\\Google_AuthHandler_Guzzle7AuthHandler' => __DIR__ . '/..' . '/google/apiclient/src/Google/AuthHandler/Guzzle7AuthHandler.php',
         'Beehive\\Google_Client' => __DIR__ . '/..' . '/google/apiclient/src/Google/Client.php',
         'Beehive\\Google_Collection' => __DIR__ . '/..' . '/google/apiclient/src/Google/Collection.php',
         'Beehive\\Google_Exception' => __DIR__ . '/..' . '/google/apiclient/src/Google/Exception.php',
@@ -313,10 +302,13 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
         'Beehive\\Google_Service_PeopleService_Biography' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Biography.php',
         'Beehive\\Google_Service_PeopleService_Birthday' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Birthday.php',
         'Beehive\\Google_Service_PeopleService_BraggingRights' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BraggingRights.php',
+        'Beehive\\Google_Service_PeopleService_CalendarUrl' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CalendarUrl.php',
+        'Beehive\\Google_Service_PeopleService_ClientData' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ClientData.php',
         'Beehive\\Google_Service_PeopleService_ContactGroup' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroup.php',
         'Beehive\\Google_Service_PeopleService_ContactGroupMembership' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroupMembership.php',
         'Beehive\\Google_Service_PeopleService_ContactGroupMetadata' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroupMetadata.php',
         'Beehive\\Google_Service_PeopleService_ContactGroupResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroupResponse.php',
+        'Beehive\\Google_Service_PeopleService_CopyOtherContactToMyContactsGroupRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CopyOtherContactToMyContactsGroupRequest.php',
         'Beehive\\Google_Service_PeopleService_CoverPhoto' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CoverPhoto.php',
         'Beehive\\Google_Service_PeopleService_CreateContactGroupRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CreateContactGroupRequest.php',
         'Beehive\\Google_Service_PeopleService_Date' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Date.php',
@@ -324,15 +316,21 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
         'Beehive\\Google_Service_PeopleService_DomainMembership' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/DomainMembership.php',
         'Beehive\\Google_Service_PeopleService_EmailAddress' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/EmailAddress.php',
         'Beehive\\Google_Service_PeopleService_Event' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Event.php',
+        'Beehive\\Google_Service_PeopleService_ExternalId' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ExternalId.php',
         'Beehive\\Google_Service_PeopleService_FieldMetadata' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/FieldMetadata.php',
+        'Beehive\\Google_Service_PeopleService_FileAs' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/FileAs.php',
         'Beehive\\Google_Service_PeopleService_Gender' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Gender.php',
         'Beehive\\Google_Service_PeopleService_GetPeopleResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/GetPeopleResponse.php',
         'Beehive\\Google_Service_PeopleService_ImClient' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ImClient.php',
         'Beehive\\Google_Service_PeopleService_Interest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Interest.php',
         'Beehive\\Google_Service_PeopleService_ListConnectionsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ListConnectionsResponse.php',
         'Beehive\\Google_Service_PeopleService_ListContactGroupsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ListContactGroupsResponse.php',
+        'Beehive\\Google_Service_PeopleService_ListDirectoryPeopleResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ListDirectoryPeopleResponse.php',
+        'Beehive\\Google_Service_PeopleService_ListOtherContactsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ListOtherContactsResponse.php',
         'Beehive\\Google_Service_PeopleService_Locale' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Locale.php',
+        'Beehive\\Google_Service_PeopleService_Location' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Location.php',
         'Beehive\\Google_Service_PeopleService_Membership' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Membership.php',
+        'Beehive\\Google_Service_PeopleService_MiscKeyword' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/MiscKeyword.php',
         'Beehive\\Google_Service_PeopleService_ModifyContactGroupMembersRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ModifyContactGroupMembersRequest.php',
         'Beehive\\Google_Service_PeopleService_ModifyContactGroupMembersResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ModifyContactGroupMembersResponse.php',
         'Beehive\\Google_Service_PeopleService_Name' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Name.php',
@@ -352,8 +350,10 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
         'Beehive\\Google_Service_PeopleService_Residence' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Residence.php',
         'Beehive\\Google_Service_PeopleService_Resource_ContactGroups' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/ContactGroups.php',
         'Beehive\\Google_Service_PeopleService_Resource_ContactGroupsMembers' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/ContactGroupsMembers.php',
+        'Beehive\\Google_Service_PeopleService_Resource_OtherContacts' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/OtherContacts.php',
         'Beehive\\Google_Service_PeopleService_Resource_People' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/People.php',
         'Beehive\\Google_Service_PeopleService_Resource_PeopleConnections' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/PeopleConnections.php',
+        'Beehive\\Google_Service_PeopleService_SearchDirectoryPeopleResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/SearchDirectoryPeopleResponse.php',
         'Beehive\\Google_Service_PeopleService_SipAddress' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/SipAddress.php',
         'Beehive\\Google_Service_PeopleService_Skill' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Skill.php',
         'Beehive\\Google_Service_PeopleService_Source' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Source.php',
@@ -365,78 +365,7 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
         'Beehive\\Google_Service_PeopleService_Url' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Url.php',
         'Beehive\\Google_Service_PeopleService_UserDefined' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/UserDefined.php',
         'Beehive\\Google_Service_Resource' => __DIR__ . '/..' . '/google/apiclient/src/Google/Service/Resource.php',
-        'Beehive\\Google_Service_TagManager' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager.php',
-        'Beehive\\Google_Service_TagManager_Account' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Account.php',
-        'Beehive\\Google_Service_TagManager_AccountAccess' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/AccountAccess.php',
-        'Beehive\\Google_Service_TagManager_BuiltInVariable' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/BuiltInVariable.php',
-        'Beehive\\Google_Service_TagManager_Client' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Client.php',
-        'Beehive\\Google_Service_TagManager_Condition' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Condition.php',
-        'Beehive\\Google_Service_TagManager_Container' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Container.php',
-        'Beehive\\Google_Service_TagManager_ContainerAccess' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ContainerAccess.php',
-        'Beehive\\Google_Service_TagManager_ContainerVersion' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ContainerVersion.php',
-        'Beehive\\Google_Service_TagManager_ContainerVersionHeader' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ContainerVersionHeader.php',
-        'Beehive\\Google_Service_TagManager_CreateBuiltInVariableResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/CreateBuiltInVariableResponse.php',
-        'Beehive\\Google_Service_TagManager_CreateContainerVersionRequestVersionOptions' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/CreateContainerVersionRequestVersionOptions.php',
-        'Beehive\\Google_Service_TagManager_CreateContainerVersionResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/CreateContainerVersionResponse.php',
-        'Beehive\\Google_Service_TagManager_CustomTemplate' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/CustomTemplate.php',
-        'Beehive\\Google_Service_TagManager_Entity' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Entity.php',
-        'Beehive\\Google_Service_TagManager_Environment' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Environment.php',
-        'Beehive\\Google_Service_TagManager_Folder' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Folder.php',
-        'Beehive\\Google_Service_TagManager_FolderEntities' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/FolderEntities.php',
-        'Beehive\\Google_Service_TagManager_GalleryReference' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/GalleryReference.php',
-        'Beehive\\Google_Service_TagManager_GetWorkspaceStatusResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/GetWorkspaceStatusResponse.php',
-        'Beehive\\Google_Service_TagManager_ListAccountsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListAccountsResponse.php',
-        'Beehive\\Google_Service_TagManager_ListContainerVersionsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListContainerVersionsResponse.php',
-        'Beehive\\Google_Service_TagManager_ListContainersResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListContainersResponse.php',
-        'Beehive\\Google_Service_TagManager_ListEnabledBuiltInVariablesResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListEnabledBuiltInVariablesResponse.php',
-        'Beehive\\Google_Service_TagManager_ListEnvironmentsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListEnvironmentsResponse.php',
-        'Beehive\\Google_Service_TagManager_ListFoldersResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListFoldersResponse.php',
-        'Beehive\\Google_Service_TagManager_ListTagsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListTagsResponse.php',
-        'Beehive\\Google_Service_TagManager_ListTemplatesResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListTemplatesResponse.php',
-        'Beehive\\Google_Service_TagManager_ListTriggersResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListTriggersResponse.php',
-        'Beehive\\Google_Service_TagManager_ListUserPermissionsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListUserPermissionsResponse.php',
-        'Beehive\\Google_Service_TagManager_ListVariablesResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListVariablesResponse.php',
-        'Beehive\\Google_Service_TagManager_ListWorkspacesResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListWorkspacesResponse.php',
-        'Beehive\\Google_Service_TagManager_ListZonesResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ListZonesResponse.php',
-        'Beehive\\Google_Service_TagManager_MergeConflict' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/MergeConflict.php',
-        'Beehive\\Google_Service_TagManager_Parameter' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Parameter.php',
-        'Beehive\\Google_Service_TagManager_PublishContainerVersionResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/PublishContainerVersionResponse.php',
-        'Beehive\\Google_Service_TagManager_QuickPreviewResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/QuickPreviewResponse.php',
-        'Beehive\\Google_Service_TagManager_Resource_Accounts' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/Accounts.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainers' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainers.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersEnvironments' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersEnvironments.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersVersionHeaders' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersVersionHeaders.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersVersions' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersVersions.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspaces' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspaces.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesBuiltInVariables' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesBuiltInVariables.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesFolders' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesFolders.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesTags' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesTags.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesTemplates' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesTemplates.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesTriggers' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesTriggers.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesVariables' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesVariables.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsContainersWorkspacesZones' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsContainersWorkspacesZones.php',
-        'Beehive\\Google_Service_TagManager_Resource_AccountsUserPermissions' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Resource/AccountsUserPermissions.php',
-        'Beehive\\Google_Service_TagManager_RevertBuiltInVariableResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertBuiltInVariableResponse.php',
-        'Beehive\\Google_Service_TagManager_RevertFolderResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertFolderResponse.php',
-        'Beehive\\Google_Service_TagManager_RevertTagResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertTagResponse.php',
-        'Beehive\\Google_Service_TagManager_RevertTemplateResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertTemplateResponse.php',
-        'Beehive\\Google_Service_TagManager_RevertTriggerResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertTriggerResponse.php',
-        'Beehive\\Google_Service_TagManager_RevertVariableResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertVariableResponse.php',
-        'Beehive\\Google_Service_TagManager_RevertZoneResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/RevertZoneResponse.php',
-        'Beehive\\Google_Service_TagManager_SetupTag' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/SetupTag.php',
-        'Beehive\\Google_Service_TagManager_SyncStatus' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/SyncStatus.php',
-        'Beehive\\Google_Service_TagManager_SyncWorkspaceResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/SyncWorkspaceResponse.php',
-        'Beehive\\Google_Service_TagManager_Tag' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Tag.php',
-        'Beehive\\Google_Service_TagManager_TeardownTag' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/TeardownTag.php',
-        'Beehive\\Google_Service_TagManager_Trigger' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Trigger.php',
-        'Beehive\\Google_Service_TagManager_UserPermission' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/UserPermission.php',
-        'Beehive\\Google_Service_TagManager_Variable' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Variable.php',
-        'Beehive\\Google_Service_TagManager_VariableFormatValue' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/VariableFormatValue.php',
-        'Beehive\\Google_Service_TagManager_Workspace' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Workspace.php',
-        'Beehive\\Google_Service_TagManager_Zone' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/Zone.php',
-        'Beehive\\Google_Service_TagManager_ZoneBoundary' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ZoneBoundary.php',
-        'Beehive\\Google_Service_TagManager_ZoneChildContainer' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ZoneChildContainer.php',
-        'Beehive\\Google_Service_TagManager_ZoneTypeRestriction' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/TagManager/ZoneTypeRestriction.php',
+        'Beehive\\Google_Task_Composer' => __DIR__ . '/..' . '/google/apiclient/src/Google/Task/Composer.php',
         'Beehive\\Google_Task_Exception' => __DIR__ . '/..' . '/google/apiclient/src/Google/Task/Exception.php',
         'Beehive\\Google_Task_Retryable' => __DIR__ . '/..' . '/google/apiclient/src/Google/Task/Retryable.php',
         'Beehive\\Google_Task_Runner' => __DIR__ . '/..' . '/google/apiclient/src/Google/Task/Runner.php',
@@ -446,9 +375,9 @@ class ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit71dad2a15f5ae85c14fc1e0c4e1ab136::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit59f8fc8d47f8b3c1d4e20bdbd897b39e::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit59f8fc8d47f8b3c1d4e20bdbd897b39e::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit59f8fc8d47f8b3c1d4e20bdbd897b39e::$classMap;
 
         }, null, ClassLoader::class);
     }

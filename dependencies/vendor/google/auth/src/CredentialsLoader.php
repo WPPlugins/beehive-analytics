@@ -20,6 +20,7 @@ namespace Beehive\Google\Auth;
 use Beehive\Google\Auth\Credentials\InsecureCredentials;
 use Beehive\Google\Auth\Credentials\ServiceAccountCredentials;
 use Beehive\Google\Auth\Credentials\UserRefreshCredentials;
+use Beehive\GuzzleHttp\ClientInterface;
 /**
  * CredentialsLoader contains the behaviour used to locate and find default
  * credentials files on the file system.
@@ -48,6 +49,21 @@ abstract class CredentialsLoader implements \Beehive\Google\Auth\FetchAuthTokenI
     private static function isOnWindows()
     {
         return \strtoupper(\substr(\PHP_OS, 0, 3)) === 'WIN';
+    }
+    /**
+     * Returns the currently available major Guzzle version.
+     *
+     * @return int
+     */
+    private static function getGuzzleMajorVersion()
+    {
+        if (\defined('Beehive\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
+            return \Beehive\GuzzleHttp\ClientInterface::MAJOR_VERSION;
+        }
+        if (\defined('Beehive\GuzzleHttp\ClientInterface::VERSION')) {
+            return (int) \substr(\Beehive\GuzzleHttp\ClientInterface::VERSION, 0, 1);
+        }
+        throw new \Exception('Version not supported');
     }
     /**
      * Load a JSON key from the path specified in the environment.
@@ -130,22 +146,17 @@ abstract class CredentialsLoader implements \Beehive\Google\Auth\FetchAuthTokenI
      */
     public static function makeHttpClient(\Beehive\Google\Auth\FetchAuthTokenInterface $fetcher, array $httpClientOptions = [], callable $httpHandler = null, callable $tokenCallback = null)
     {
-        $version = \Beehive\GuzzleHttp\ClientInterface::VERSION;
-        switch ($version[0]) {
-            case '5':
-                $client = new \Beehive\GuzzleHttp\Client($httpClientOptions);
-                $client->setDefaultOption('auth', 'google_auth');
-                $subscriber = new \Beehive\Google\Auth\Subscriber\AuthTokenSubscriber($fetcher, $httpHandler, $tokenCallback);
-                $client->getEmitter()->attach($subscriber);
-                return $client;
-            case '6':
-                $middleware = new \Beehive\Google\Auth\Middleware\AuthTokenMiddleware($fetcher, $httpHandler, $tokenCallback);
-                $stack = \Beehive\GuzzleHttp\HandlerStack::create();
-                $stack->push($middleware);
-                return new \Beehive\GuzzleHttp\Client(['handler' => $stack, 'auth' => 'google_auth'] + $httpClientOptions);
-            default:
-                throw new \Exception('Version not supported');
+        if (self::getGuzzleMajorVersion() === 5) {
+            $client = new \Beehive\GuzzleHttp\Client($httpClientOptions);
+            $client->setDefaultOption('auth', 'google_auth');
+            $subscriber = new \Beehive\Google\Auth\Subscriber\AuthTokenSubscriber($fetcher, $httpHandler, $tokenCallback);
+            $client->getEmitter()->attach($subscriber);
+            return $client;
         }
+        $middleware = new \Beehive\Google\Auth\Middleware\AuthTokenMiddleware($fetcher, $httpHandler, $tokenCallback);
+        $stack = \Beehive\GuzzleHttp\HandlerStack::create();
+        $stack->push($middleware);
+        return new \Beehive\GuzzleHttp\Client(['handler' => $stack, 'auth' => 'google_auth'] + $httpClientOptions);
     }
     /**
      * Create a new instance of InsecureCredentials.

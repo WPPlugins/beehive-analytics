@@ -164,7 +164,7 @@ class Helper extends Base {
 		// Get current screen id.
 		$current_screen = get_current_screen();
 
-		// Check if current page is our plugin stats page.
-		return isset( $current_screen->id ) && in_array( $current_screen->id, self::$stats_pages, true );
+		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
+		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-google-analytics' );
 	}
 }

@@ -26,9 +26,9 @@ class General {
 	/**
 	 * List of plugin dashboard pages.
 	 *
+	 * @since 3.2.4
 	 * @var array $pages
 	 *
-	 * @since 3.2.4
 	 */
 	public static $dashboard_pages = array(
 		'toplevel_page_beehive',
@@ -38,9 +38,9 @@ class General {
 	/**
 	 * List of plugin settings pages.
 	 *
+	 * @since 3.2.4
 	 * @var array $pages
 	 *
-	 * @since 3.2.4
 	 */
 	public static $settings_pages = array(
 		'dashboard_page_beehive-settings',
@@ -130,8 +130,8 @@ class General {
 		// Get current screen id.
 		$current_screen = get_current_screen();
 
-		// Check if current page is our plugin page.
-		return isset( $current_screen->id ) && in_array( $current_screen->id, self::$settings_pages, true );
+		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
+		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-settings' );
 	}
 
 	/**
@@ -151,6 +151,9 @@ class General {
 
 	/**
 	 * Get list of page ids of plugin admin pages.
+	 *
+	 * PLEASE NOTE: Settings subpages may not be correct when you
+	 * run a different locale.
 	 *
 	 * @since 3.2.4
 	 *

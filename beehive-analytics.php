@@ -9,7 +9,7 @@
  * Description: Enables Google Analytics for your site with statistics inside WordPress admin panel. Single and multi site compatible!
  * Author:      WPMU DEV
  * Author URI:  http://premium.wpmudev.org
- * Version:     3.2.6
+ * Version:     3.2.7
  * License:     GNU General Public License (Version 2 - GPLv2)
  * Text Domain: ga_trans
  * Domain Path: /languages
@@ -46,7 +46,7 @@ if ( ! defined( 'BEEHIVE_PLUGIN_FILE' ) ) {
 
 // Plugin version.
 if ( ! defined( 'BEEHIVE_VERSION' ) ) {
-	define( 'BEEHIVE_VERSION', '3.2.6' );
+	define( 'BEEHIVE_VERSION', '3.2.7' );
 }
 
 // Auto load classes.

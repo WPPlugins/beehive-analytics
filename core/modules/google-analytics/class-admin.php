@@ -243,17 +243,17 @@ class Admin extends Base {
 			// Post statistics.
 			$scripts['beehive-post-statistics'] = array(
 				'src'  => 'post-statistics.min.js',
-				'deps' => array( 'jquery', 'beehive-vendors' ),
+				'deps' => array( 'beehive-vendors', 'beehive-common' ),
 			);
 			// Dashboard widget.
 			$scripts['beehive-dashboard-widget'] = array(
 				'src'  => 'dashboard-widget.min.js',
-				'deps' => array( 'jquery', 'beehive-sui-dashboard-widget', 'beehive-vendors' ),
+				'deps' => array( 'beehive-sui-dashboard-widget', 'beehive-vendors', 'beehive-common' ),
 			);
 			// All statistics page.
 			$scripts['beehive-statistics-page'] = array(
 				'src'  => 'statistics-page.min.js',
-				'deps' => array( 'jquery', 'beehive-sui-common', 'beehive-vendors' ),
+				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
 			);
 			// Dashboard widget SUI.
 			$scripts['beehive-sui-dashboard-widget'] = array(

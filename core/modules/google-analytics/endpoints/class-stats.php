@@ -216,19 +216,34 @@ class Stats extends Endpoint {
 	public function post( $request ) {
 		// Get the post id.
 		$post_id = $this->get_param( $request, 'id', 0, 'intval' );
+		// Date from.
+		$from = gmdate( 'Y-m-d', strtotime( '-30 days' ) );
+		// Date to.
+		$to = gmdate( 'Y-m-d', strtotime( '-1 days' ) );
 
 		// Get the stats.
 		$stats = Google_Analytics\Stats::instance()->post_stats(
 			$post_id,
-			gmdate( 'Y-m-d', strtotime( '-30 days' ) ),
-			gmdate( 'Y-m-d', strtotime( '-1 days' ) ),
+			$from,
+			$to,
 			false,
 			false,
 			$exception
 		);
 
 		// Send response.
-		return $this->get_stats_response( $stats, $exception );
+		return $this->get_stats_response(
+			array(
+				'stats'   => $stats,
+				'periods' => array(
+					'current' => array(
+						'from' => $from,
+						'to'   => $to,
+					),
+				),
+			),
+			$exception
+		);
 	}
 
 	/**
@@ -252,8 +267,26 @@ class Stats extends Endpoint {
 		// Get stats.
 		$stats = $stats->stats( $from, $to, 'summary', $network, false, false, $exception );
 
+		// Get previous period.
+		$prev_period = Google_Analytics\Helper::get_previous_period( $from, $to );
+
 		// Send response.
-		return $this->get_stats_response( $stats, $exception );
+		return $this->get_stats_response(
+			array(
+				'stats'   => $stats,
+				'periods' => array(
+					'current'  => array(
+						'from' => $from,
+						'to'   => $to,
+					),
+					'previous' => array(
+						'from' => $prev_period['from'],
+						'to'   => $prev_period['to'],
+					),
+				),
+			),
+			$exception
+		);
 	}
 
 	/**
@@ -277,8 +310,26 @@ class Stats extends Endpoint {
 		// Get stats.
 		$stats = $stats->stats( $from, $to, 'dashboard', $network, false, false, $exception );
 
+		// Get previous period.
+		$prev_period = Google_Analytics\Helper::get_previous_period( $from, $to );
+
 		// Send response.
-		return $this->get_stats_response( $stats, $exception );
+		return $this->get_stats_response(
+			array(
+				'stats'   => $stats,
+				'periods' => array(
+					'current'  => array(
+						'from' => $from,
+						'to'   => $to,
+					),
+					'previous' => array(
+						'from' => $prev_period['from'],
+						'to'   => $prev_period['to'],
+					),
+				),
+			),
+			$exception
+		);
 	}
 
 	/**
@@ -302,8 +353,26 @@ class Stats extends Endpoint {
 		// Get stats.
 		$stats = $stats->stats( $from, $to, 'stats', $network, false, false, $exception );
 
+		// Get previous period.
+		$prev_period = Google_Analytics\Helper::get_previous_period( $from, $to );
+
 		// Send response.
-		return $this->get_stats_response( $stats, $exception );
+		return $this->get_stats_response(
+			array(
+				'stats'   => $stats,
+				'periods' => array(
+					'current'  => array(
+						'from' => $from,
+						'to'   => $to,
+					),
+					'previous' => array(
+						'from' => $prev_period['from'],
+						'to'   => $prev_period['to'],
+					),
+				),
+			),
+			$exception
+		);
 	}
 
 	/**

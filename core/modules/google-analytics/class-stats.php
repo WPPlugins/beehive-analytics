@@ -15,7 +15,6 @@ namespace Beehive\Core\Modules\Google_Analytics;
 defined( 'WPINC' ) || die;
 
 use Beehive\Core\Helpers\Cache;
-use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Utils\Abstracts\Google_API;
 use Beehive\Core\Modules\Google_Analytics\Stats\API;
 use Beehive\Core\Modules\Google_Analytics\Stats\Format;
@@ -198,57 +197,6 @@ class Stats extends Google_API {
 		 * @since 3.3.3 Added network param.
 		 */
 		return apply_filters( 'beehive_google_stats_formatted', $stats, $type, $network );
-	}
-
-	/**
-	 * Restrict the stats items based on the permissions set.
-	 *
-	 * @param array  $stats   Stats data array.
-	 * @param string $type    Stats type.
-	 * @param bool   $network Network flag.
-	 *
-	 * @since 3.2.0
-	 *
-	 * @return array
-	 */
-	private function restrict_stats( $stats, $type = 'stats', $network = false ) {
-		// Check only supported stats.
-		if ( ! in_array( $type, array( 'dashboard' ), true ) ) {
-			return $stats;
-		}
-
-		// Network super admin have all access.
-		if ( is_multisite() && Permission::is_admin_user( true ) ) {
-			return $stats;
-		}
-
-		// Single site admin have all access.
-		if ( ! is_multisite() && Permission::is_admin_user() ) {
-			return $stats;
-		}
-
-		// Get available capabilities of user.
-		$caps = Permission::user_report_caps( 'dashboard', $network );
-
-		$stats_final = array();
-
-		// Make each section in stats data are accessible.
-		foreach ( (array) $stats as $section => $stat ) {
-			if ( isset( $caps['general'][ $section ] ) || isset( $caps['audience'][ $section ] ) || isset( $caps['traffic'][ $section ] ) || isset( $caps['top_pages'][ $section ] ) ) {
-				$stats_final[ $section ] = $stat;
-			}
-		}
-
-		/**
-		 * Alter the restricted data based on permission.
-		 *
-		 * @param array $stats   Stats data.
-		 * @param array $caps    Capabilities.
-		 * @param bool  $network Network flag.
-		 *
-		 * @since 3.2.0
-		 */
-		return apply_filters( 'beehive_google_restricted_stats', $stats_final, $caps, $network );
 	}
 
 	/**

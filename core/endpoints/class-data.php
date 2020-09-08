@@ -17,6 +17,7 @@ defined( 'WPINC' ) || die;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_REST_Response;
+use Beehive\Core\Helpers\General;
 use Beehive\Core\Utils\Abstracts\Endpoint;
 
 /**
@@ -152,6 +153,13 @@ class Data extends Endpoint {
 		// Search all sites in network.
 		if ( $network ) {
 			$args['blog_id'] = 0;
+		}
+
+		// Get the original user who activated the plugin.
+		$owner = General::is_networkwide() ? get_site_option( 'beehive_owner_user' ) : get_option( 'beehive_owner_user' );
+		// Exclude the original user.
+		if ( ! empty( $owner ) ) {
+			$args['exclude'][] = $owner;
 		}
 
 		/**

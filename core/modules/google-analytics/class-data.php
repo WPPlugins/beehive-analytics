@@ -17,6 +17,7 @@ defined( 'WPINC' ) || die;
 use Exception;
 use Google_Service_Exception;
 use Beehive\Core\Helpers\Cache;
+use Beehive\Core\Helpers\General;
 use Google_Service_Analytics_Profile;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Google_API;
@@ -120,6 +121,9 @@ class Data extends Google_API {
 	 */
 	public function profiles_list( $network = false ) {
 		$list = array();
+
+		// Make sure the autoloader is ready.
+		General::vendor_autoload();
 
 		// Get available profiles.
 		$profiles = $this->profiles( $network );

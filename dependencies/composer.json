@@ -1,6 +1,6 @@
 {
     "name": "incsub\/google-analytics-async",
-    "version": "3.2.7",
+    "version": "3.2.8",
     "description": "Beehive Analytics",
     "keywords": [
         "google",
@@ -26,20 +26,28 @@
             "php": "5.4"
         }
     },
+    "extra": {
+        "google\/apiclient-services": [
+            "Oauth2",
+            "Analytics",
+            "PeopleService",
+            "AnalyticsReporting"
+        ]
+    },
     "scripts": {
         "post-install-cmd": [
-            "grunt clean:vendorsUnused",
+            "Google_Task_Composer::cleanup",
             "php misc\/composer\/php-scoper.phar add-prefix --config=misc\/composer\/scoper.inc.php --output-dir=dependencies --force",
             "cd dependencies && composer dump-autoload",
             "php misc\/composer\/prefix-fixer.php",
-            "grunt clean:vendors"
+            "rm -rf vendor"
         ],
         "post-update-cmd": [
-            "grunt clean:vendorsUnused",
+            "Google_Task_Composer::cleanup",
             "php misc\/composer\/php-scoper.phar add-prefix --config=misc\/composer\/scoper.inc.php --output-dir=dependencies --force",
             "cd dependencies && composer dump-autoload",
             "php misc\/composer\/prefix-fixer.php",
-            "grunt clean:vendors"
+            "rm -rf vendor"
         ]
     }
 }

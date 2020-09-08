@@ -27,6 +27,41 @@ use Google_Service_PeopleService as Google_People;
 class Data extends Google_API {
 
 	/**
+	 * Get the default credentials for the Beehive app.
+	 *
+	 * In order to load-balance the API request limit, we need
+	 * to use multiple API projects in Beehive.
+	 * Weight is required to priortize the selection. Higher weighted
+	 * key pair gets higher priority.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return array
+	 */
+	public function credentials() {
+		// Default credentials.
+		$creds = array(
+			'640050123521-r5bp4142nh6dkh8bn0e6sn3pv852v3fm.apps.googleusercontent.com' => array(
+				'secret' => 'wWEelqN4DvE2DJjUPp-4KSka',
+				'weight' => 1,
+			),
+			'600314239770-5huksonskhpspttt9euamsd2vfv3m0gr.apps.googleusercontent.com' => array(
+				'secret' => 'z02i4rsfhTLNC0hYjLJgn5P_',
+				'weight' => 5,
+			),
+		);
+
+		/**
+		 * Filter to add/remove default API credentials.
+		 *
+		 * @param array $creds Credentials.
+		 *
+		 * @since 3.3.0
+		 */
+		return apply_filters( 'beehive_google_default_credentials', $creds );
+	}
+
+	/**
 	 * Get authenticated user's name and email address.
 	 *
 	 * @param bool $network Is network wide?.

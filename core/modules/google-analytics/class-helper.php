@@ -28,10 +28,10 @@ class Helper extends Base {
 	/**
 	 * List of plugin stats pages.
 	 *
-	 * @var array $plugin_pages
-	 *
 	 * @since 3.2.0
 	 * @since 3.2.4 Moved to module.
+	 *
+	 * @var array $plugin_pages
 	 */
 	public static $stats_pages = array(
 		'statistics_page_beehive-google-analytics',
@@ -164,7 +164,50 @@ class Helper extends Base {
 		// Get current screen id.
 		$current_screen = get_current_screen();
 
+		// Check if current page is our plugin stats page.
 		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
 		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-google-analytics' );
+	}
+
+	/**
+	 * Get the previous date data from the current period.
+	 *
+	 * @param string $from   From date.
+	 * @param string $to     To date.
+	 * @param string $format Date format.
+	 *
+	 * @since 3.2.7 Moved to helper.
+	 *
+	 * @since 3.2.0
+	 * @return array
+	 */
+	public static function get_previous_period( $from, $to, $format = 'Y-m-d' ) {
+		try {
+			// Make sure the dates are in proper format.
+			$from = gmdate( $format, strtotime( $from ) );
+			$to   = gmdate( $format, strtotime( $to ) );
+
+			// Create date objects from the periods.
+			$date_from = date_create( $from );
+			$date_to   = date_create( $to );
+			// Get the difference between periods.
+			$days = (int) date_diff( $date_from, $date_to )->days;
+
+			if ( $days > 0 ) {
+				$previous_from = gmdate( $format, strtotime( $from . ' -' . ( $days + 1 ) . ' days' ) );
+				$previous_to   = gmdate( $format, strtotime( $from . ' -1 days' ) );
+			} else {
+				$previous_from = gmdate( $format, strtotime( $from . ' -1 days' ) );
+				$previous_to   = $previous_from;
+			}
+		} catch ( \Exception $e ) {
+			$previous_from = false;
+			$previous_to   = false;
+		}
+
+		return array(
+			'from' => $previous_from,
+			'to'   => $previous_to,
+		);
 	}
 }

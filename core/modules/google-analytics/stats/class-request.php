@@ -15,6 +15,7 @@ namespace Beehive\Core\Modules\Google_Analytics\Stats;
 defined( 'WPINC' ) || die;
 
 use Exception;
+use Beehive\Core\Helpers\General;
 use Beehive\Core\Utils\Abstracts\Base;
 use Google_Service_AnalyticsReporting_Metric;
 use Google_Service_AnalyticsReporting_OrderBy;
@@ -94,6 +95,9 @@ class Request extends Base {
 	 * @since 3.2.0
 	 */
 	public function __construct() {
+		// Make sure the autoloader is ready.
+		General::vendor_autoload();
+
 		// Setup API object.
 		$this->api = API::instance();
 	}
@@ -895,36 +899,16 @@ class Request extends Base {
 	public function get_previous_period( $from, $to ) {
 		$date = false;
 
-		try {
-			// Make sure the dates are in proper format.
-			$from = gmdate( 'Y-m-d', strtotime( $from ) );
-			$to   = gmdate( 'Y-m-d', strtotime( $to ) );
-
-			// Create date objects from the periods.
-			$date_from = date_create( $from );
-			$date_to   = date_create( $to );
-			// Get the difference between periods.
-			$days = (int) date_diff( $date_from, $date_to )->days;
-
-			if ( $days > 0 ) {
-				$previous_from = gmdate( 'Y-m-d', strtotime( $from . ' -' . ( $days + 1 ) . ' days' ) );
-				$previous_to   = gmdate( 'Y-m-d', strtotime( $from . ' -1 days' ) );
-			} else {
-				$previous_from = gmdate( 'Y-m-d', strtotime( $from . ' -1 days' ) );
-				$previous_to   = $previous_from;
-			}
-		} catch ( Exception $e ) {
-			$previous_from = false;
-			$previous_to   = false;
-		}
+		// Get previous period.
+		$period = Helper::get_previous_period( $from, $to );
 
 		// Create the DateRange object.
-		if ( ! empty( $previous_from ) ) {
+		if ( ! empty( $period['from'] ) ) {
 			$date = new Google_Service_AnalyticsReporting_DateRange();
 			// Set start date.
-			$date->setStartDate( $previous_from );
+			$date->setStartDate( $period['from'] );
 			// Set end date.
-			$date->setEndDate( $previous_to );
+			$date->setEndDate( $period['to'] );
 		}
 
 		return $date;

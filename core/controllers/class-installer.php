@@ -43,6 +43,9 @@ class Installer extends Base {
 			$version = get_option( 'beehive_version', '1.0.0' );
 		}
 
+		// Set plugin owner.
+		$this->set_plugin_owner();
+
 		/**
 		 * Action hook to execute after activation.
 		 *
@@ -464,5 +467,27 @@ class Installer extends Base {
 		$settings['reports'] = $report_settings;
 
 		return $settings;
+	}
+
+	/**
+	 * Set a user meta field to identify who activated the plugin.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @return void
+	 */
+	private function set_plugin_owner() {
+		// Get current user.
+		$user = get_current_user_id();
+
+		if ( ! empty( $user ) ) {
+			// If network activated in multisite.
+			if ( $this->is_network() ) {
+				update_site_option( 'beehive_owner_user', $user );
+			} else {
+				// Single site.
+				update_option( 'beehive_owner_user', $user );
+			}
+		}
 	}
 }

@@ -43,43 +43,45 @@ class Settings extends Base {
 	 */
 	private $default_settings = array(
 		'general'      => array(
-			'track_admin'              => false,
-			'anonymize'                => false,
-			'force_anonymize'          => false,
-			'advertising'              => false,
-			'prosites_settings_level'  => array(),
-			'prosites_analytics_level' => array(),
+			'track_admin'              => false, // Flag to check if admin tracking is enabled.
+			'anonymize'                => false, // Flag to check if IP Anonymization is enabled.
+			'force_anonymize'          => false, // Force IP Anonymization in subsites.
+			'advertising'              => false, // Flag to enable advertising.
+			'prosites_settings_level'  => array(), // Pro Sites level for accessing settings.
+			'prosites_analytics_level' => array(), // Pro Sites level to accessing analytics.
 		),
 		'tracking'     => array(
-			'code' => '',
+			'code' => '', // Tracking code.
 		),
 		'permissions'  => array(
-			'roles'                  => array(),
-			'custom_cap'             => '',
-			'overwrite_cap'          => false,
-			'overwrite_settings_cap' => false,
-			'settings_roles'         => array(),
-			'settings_exclude_users' => array(),
-			'settings_include_users' => array(),
+			'roles'                  => array(), // Roles enabled for statistics.
+			'custom_cap'             => '', // Custom capability enabled for statistics.
+			'overwrite_cap'          => false, // Flag to check if subsites can override stats cap.
+			'overwrite_settings_cap' => false, // Flag to check if subsites can override settings cap.
+			'settings_roles'         => array(), // Enabled roles for settings permission.
+			'settings_exclude_users' => array(), // Excluded users for settings permission.
+			'settings_include_users' => array(), // Included users for settings permission.
 		),
-		'reports'      => array(),
+		'reports'      => array(), // Selected report permissions.
 		'google'       => array(
-			'client_id'     => '',
-			'client_secret' => '',
-			'api_key'       => '',
-			'account_id'    => '',
-			'auto_track'    => true,
+			'client_id'     => '', // Google client id entered by user.
+			'client_secret' => '', // Google client secret entered by user.
+			'api_key'       => '', // Google API key (unused).
+			'account_id'    => '', // Selected profile id.
+			'auto_track'    => true, // Check if automatic tracking code detection is enabled.
 		),
 		'google_login' => array(
-			'access_token' => '',
-			'logged_in'    => '',
-			'method'       => 'connect', // connect or api.
-			'name'         => '',
-			'email'        => '',
-			'photo'        => '',
+			'client_id'     => '', // The client id used to login.
+			'client_secret' => '', // The client secret used to login.
+			'access_token'  => '', // The access token for the auth.
+			'logged_in'     => '', // Login flag.
+			'method'        => 'connect', // connect or api.
+			'name'          => '', // Logged in user's name.
+			'email'         => '', // Logged in user's email.
+			'photo'         => '', // Logged in user's photo.
 		),
 		'misc'         => array(
-			'onboarding_done' => false,
+			'onboarding_done' => false, // Flag to check if onboarding is dismissed/done.
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
 		),

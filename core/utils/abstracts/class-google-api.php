@@ -70,7 +70,7 @@ abstract class Google_API extends Base {
 		// Log the error to php error log.
 		if ( apply_filters( 'beehive_google_api_error_log', false ) ) {
 			// phpcs:ignore
-			error_log( $error->getMessage() );
+			error_log( print_r( $error->getMessage(), true ) );
 		}
 
 		// Process the error code.

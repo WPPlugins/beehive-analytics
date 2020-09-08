@@ -212,6 +212,8 @@ class Cache {
 			// Return only data.
 			if ( isset( $data['version'] ) && $version === $data['version'] && ! empty( $data['data'] ) ) {
 				return $data['data'];
+			} elseif ( isset( $data['version'] ) && $version !== $data['version'] ) {
+				$found = false;
 			}
 		}
 

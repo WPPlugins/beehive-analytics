@@ -27,8 +27,8 @@ class General {
 	 * List of plugin dashboard pages.
 	 *
 	 * @since 3.2.4
-	 * @var array $pages
 	 *
+	 * @var array $pages
 	 */
 	public static $dashboard_pages = array(
 		'toplevel_page_beehive',
@@ -39,8 +39,8 @@ class General {
 	 * List of plugin settings pages.
 	 *
 	 * @since 3.2.4
-	 * @var array $pages
 	 *
+	 * @var array $pages
 	 */
 	public static $settings_pages = array(
 		'dashboard_page_beehive-settings',
@@ -130,6 +130,7 @@ class General {
 		// Get current screen id.
 		$current_screen = get_current_screen();
 
+		// Check if current page is our plugin page.
 		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
 		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-settings' );
 	}
@@ -152,7 +153,7 @@ class General {
 	/**
 	 * Get list of page ids of plugin admin pages.
 	 *
-	 * PLEASE NOTE: Settings subpages may not be correct when you
+	 * PLEASE NOTE: Settings subpages maynot be correct when you
 	 * run a different locale.
 	 *
 	 * @since 3.2.4
@@ -266,5 +267,32 @@ class General {
 		$created = \DateTime::createFromFormat( $format, $date );
 
 		return $created && $created->format( $format ) === $date;
+	}
+
+	/**
+	 * Autoload vendor autoload class if required.
+	 *
+	 * This was introduced to avoid loading the composer autloader
+	 * in all pages. We need to load the autoloader only when it's
+	 * really required. Otherwise other plugins/themes using composer
+	 * will load our prefixed Google lib and throw fatal error.
+	 *
+	 * @since 3.2.7
+	 *
+	 * @return void
+	 */
+	public static function vendor_autoload() {
+		static $loaded = null;
+
+		if ( ! $loaded ) {
+			if ( file_exists( plugin_dir_path( BEEHIVE_PLUGIN_FILE ) . '/dependencies/vendor/scoper-autoload.php' ) ) {
+				require_once plugin_dir_path( BEEHIVE_PLUGIN_FILE ) . '/dependencies/vendor/scoper-autoload.php';
+			} elseif ( BEEHIVE_VERSION && version_compare( BEEHIVE_VERSION, '3.2.4', '>' ) ) {
+				// We need autoload.
+				wp_die( esc_html__( 'Autoloader is missing. Please run composer install if you are on development version.', 'ga_trans' ) );
+			}
+
+			$loaded = true;
+		}
 	}
 }

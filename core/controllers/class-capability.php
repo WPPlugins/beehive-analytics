@@ -246,10 +246,8 @@ class Capability extends Base {
 		// Get enabled roles.
 		$roles = (array) beehive_analytics()->settings->get( 'settings_roles', 'permissions', ! $override, array() );
 
-		// Make sure admin user has the capability in single installations.
-		if ( ! is_multisite() ) {
-			$roles = array_merge( array( 'administrator' ), $roles );
-		}
+		// Make sure admin user has the capability in single installations and subsites.
+		$roles = array_merge( array( 'administrator' ), $roles );
 
 		// Get user object.
 		$user = get_userdata( $args[1] );

@@ -127,6 +127,12 @@ class Locale extends Base {
 				'automatic_tracking_enabled' => __( 'You\'ve selected to automatically detect the tracking ID in the Account settings. This tracking ID is being output in the %1$shead%2$s section of your pages.', 'ga_trans' ),
 				/* translators: %s: Link to statistics page. */
 				'account_setup'              => __( 'Your account has been set up successfully. You can view the statistics <a href="%s">here</a>.', 'ga_trans' ),
+				/* translators: %s: Link to statistics page. */
+				'account_setup_both'         => __( 'Your Google account is now connected and analytics are being tracked. You can view this site\'s analytics on the <a href="%s">Statistics page</a>.', 'ga_trans' ),
+				/* translators: %s: Link to statistics page. */
+				'account_setup_login'        => __( 'Your Google account is now connected and you can view this site\'s analytics on the <a href="%s">Statistics page</a>. If you want to track analytics using Beehive, add your Tracking ID below to set up tracking.', 'ga_trans' ),
+				/* translators: %s: Link to statistics page. */
+				'account_setup_tracking'     => __( 'Your Tracking ID is set up and being output in the %1$s section of your site\'s code. To view analytics in your <a href="%2$s">WordPress Dashboard</a>, connect the Google account you\'re tracking analytics for.', 'ga_trans' ),
 			),
 			'placeholders' => array(
 				'no_website'        => __( 'No website information', 'ga_trans' ),
@@ -318,9 +324,9 @@ class Locale extends Base {
 	public function dashboard() {
 		return array(
 			'titles'       => array(
-				'dashboard'   => __( 'Dashboard', 'ga_trans' ),
-				'statistics'  => __( 'Statistics', 'ga_trans' ),
-				'woocommerce' => __( 'WooCommerce', 'ga_trans' ),
+				'dashboard'  => __( 'Dashboard', 'ga_trans' ),
+				'statistics' => __( 'Statistics', 'ga_trans' ),
+				'gtm'        => __( 'Google Tag Manager', 'ga_trans' ),
 			),
 			'labels'       => array(
 				'configure_account' => __( 'Configure account', 'ga_trans' ),
@@ -342,8 +348,8 @@ class Locale extends Base {
 				'fetching_data'     => __( 'Fetching latest data...', 'ga_trans' ),
 			),
 			'descriptions' => array(
-				'statistics'  => __( 'View your websites full analytics report with Sessions, Users Pageviews, Average time and Bounce Rate.', 'ga_trans' ),
-				'woocommerce' => __( 'WooCommerce analytics are coming to Beehive. You\'ll soon be able to enable basic reports for your clients to display revenue reports, order statuses, top products and more. Hold tight!', 'ga_trans' ),
+				'statistics' => __( 'View your websites full analytics report with Sessions, Users Pageviews, Average time and Bounce Rate.', 'ga_trans' ),
+				'gtm'        => __( 'Google Tag Manager is coming to Beehive. You\'ll soon be able to deliver reliable and easily integrated tag management solutions for better measurements and marketing optimization. Hold tight!', 'ga_trans' ),
 			),
 			'notices'      => array(
 				'auth_required'         => __( 'You need to authenticate with your Google account to automatically get the tracking ID for this website and enable access to statistics, or you can add the tracking ID manually.', 'ga_trans' ),

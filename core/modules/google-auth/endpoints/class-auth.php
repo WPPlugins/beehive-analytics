@@ -127,6 +127,11 @@ class Auth extends Endpoint {
 							'description' => __( 'The access code obtained from Google.', 'ga_trans' ),
 							'type'        => 'string',
 						),
+						'client_id'   => array(
+							'required'    => true,
+							'description' => __( 'The client ID used to connect with Google.', 'ga_trans' ),
+							'type'        => 'string',
+						),
 						'network'     => array(
 							'required'    => false,
 							'description' => __( 'Network flag', 'ga_trans' ),
@@ -240,9 +245,11 @@ class Auth extends Endpoint {
 		$network = (bool) $request->get_param( 'network' );
 		// Access code.
 		$access_code = $request->get_param( 'access_code' );
+		// Client ID.
+		$client_id = $request->get_param( 'client_id' );
 
 		// Setup client instance.
-		Google_Auth\Auth::instance()->setup_default( $network );
+		Google_Auth\Auth::instance()->setup_default( $network, $client_id );
 
 		// Access code.
 		$access_code = sanitize_text_field( $access_code );
@@ -257,16 +264,21 @@ class Auth extends Endpoint {
 					unset( $token['scope'] );
 				}
 
+				// Get default credentials.
+				$default_credentials = Google_Auth\Data::instance()->credentials();
+
 				// Save the token.
 				Google_Auth\Actions::instance()->save_settings(
 					'google_login',
 					array(
-						'access_token' => wp_json_encode( $token ), // For backward compatibility.
-						'logged_in'    => 2, // Logged in flag.
-						'method'       => 'connect', // Login method.
-						'name'         => '', // Clear old name.
-						'email'        => '', // Clear old email.
-						'photo'        => '', // Clear old photo.
+						'access_token'  => wp_json_encode( $token ), // For backward compatibility.
+						'logged_in'     => 2, // Logged in flag.
+						'method'        => 'connect', // Login method.
+						'name'          => '', // Clear old name.
+						'email'         => '', // Clear old email.
+						'photo'         => '', // Clear old photo.
+						'client_id'     => $client_id,
+						'client_secret' => isset( $default_credentials[ $client_id ]['secret'] ) ? $default_credentials[ $client_id ]['secret'] : '',
 					),
 					$network
 				);

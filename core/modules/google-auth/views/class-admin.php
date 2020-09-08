@@ -96,8 +96,11 @@ class Admin extends View {
 		if ( is_multisite() ) {
 			// Network admin.
 			if ( $this->is_network() ) {
+				// Get credentials used for login.
+				$creds = Google_Auth\Auth::instance()->get_default_credential( true );
 				// Render API settings template for network admin.
 				$vars['google']['login_url'] = $google_helper->auth_url( true, true );
+				$vars['google']['client_id'] = $creds['client_id'];
 			} else {
 				// Logged in network admin.
 				$network_logged_in = $google_helper->is_logged_in( true );
@@ -105,12 +108,16 @@ class Admin extends View {
 				$networkwide = General::is_networkwide();
 				// API creds setup in network admin.
 				$network_setup = $google_helper->is_setup( true );
+				// Network login method.
+				$login_method = $google_helper->login_method( true );
 
 				// Get login url.
-				if ( $network_logged_in && $networkwide && $network_setup ) {
+				if ( $network_logged_in && $networkwide && $network_setup && 'api' === $login_method ) {
 					$login_url = $google_helper->auth_url( true, false, true );
 				} else {
-					$login_url = $google_helper->auth_url( false, true );
+					$login_url                   = $google_helper->auth_url( false, true );
+					$creds                       = Google_Auth\Auth::instance()->get_default_credential();
+					$vars['google']['client_id'] = $creds['client_id'];
 				}
 
 				$vars['google']['login_url']            = $login_url;
@@ -121,6 +128,10 @@ class Admin extends View {
 		} else {
 			// Render API settings template for single site admin.
 			$vars['google']['login_url'] = $google_helper->auth_url( false, true );
+			// Get credentials used for login.
+			$creds = Google_Auth\Auth::instance()->get_default_credential();
+			// Client ID.
+			$vars['google']['client_id'] = $creds['client_id'];
 		}
 
 		return $vars;

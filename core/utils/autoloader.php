@@ -9,14 +9,6 @@
  * @package Beehive
  */
 
-// Include composer autoload.
-if ( file_exists( plugin_dir_path( BEEHIVE_PLUGIN_FILE ) . '/dependencies/vendor/scoper-autoload.php' ) ) {
-	require_once plugin_dir_path( BEEHIVE_PLUGIN_FILE ) . '/dependencies/vendor/scoper-autoload.php';
-} elseif ( BEEHIVE_VERSION && version_compare( BEEHIVE_VERSION, '3.2.4', '>' ) ) {
-	// We need autoload.
-	wp_die( esc_html__( 'Autoloader is missing. Please run composer install if you are on development version.', 'ga_trans' ) );
-}
-
 // Only if required.
 if ( ! function_exists( 'beehive_auto_loader' ) ) {
 	/**

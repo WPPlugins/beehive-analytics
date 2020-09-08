@@ -203,15 +203,19 @@ class Assets extends Base {
 					'deps' => array( 'jquery' ),
 				),
 				'beehive-dashboard'  => array(
-					'src'  => 'dashboard-page.min.js',
-					'deps' => array( 'jquery', 'beehive-sui-common', 'beehive-vendors' ),
+					'src'  => 'dashboard.min.js',
+					'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
 				),
 				'beehive-settings'   => array(
 					'src'  => 'settings.min.js',
-					'deps' => array( 'jquery', 'beehive-sui-common', 'beehive-vendors' ),
+					'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
+				),
+				'beehive-common'     => array(
+					'src'  => 'chunk-common.min.js',
+					'deps' => array( 'jquery' ),
 				),
 				'beehive-vendors'    => array(
-					'src'  => 'vendors.min.js',
+					'src'  => 'chunk-vendors.min.js',
 					'deps' => array( 'jquery' ),
 				),
 			);
@@ -246,7 +250,7 @@ class Assets extends Base {
 		if ( $admin ) {
 			$styles = array(
 				'beehive-dashboard' => array(
-					'src' => 'dashboard-page.min.css',
+					'src' => 'dashboard.min.css',
 				),
 				'beehive-settings'  => array(
 					'src' => 'settings.min.css',

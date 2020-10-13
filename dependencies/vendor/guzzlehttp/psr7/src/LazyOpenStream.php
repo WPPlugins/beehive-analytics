@@ -30,6 +30,6 @@ class LazyOpenStream implements \Beehive\Psr\Http\Message\StreamInterface
      */
     protected function createStream()
     {
-        return stream_for(try_fopen($this->filename, $this->mode));
+        return \Beehive\GuzzleHttp\Psr7\Utils::streamFor(\Beehive\GuzzleHttp\Psr7\Utils::tryFopen($this->filename, $this->mode));
     }
 }

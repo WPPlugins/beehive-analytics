@@ -115,17 +115,17 @@
     },
     {
         "name": "google\/apiclient-services",
-        "version": "v0.148",
-        "version_normalized": "0.148.0.0",
+        "version": "v0.150",
+        "version_normalized": "0.150.0.0",
         "source": {
             "type": "git",
             "url": "https:\/\/github.com\/googleapis\/google-api-php-client-services.git",
-            "reference": "692a8d4c6a89458570e0d804624c50120cdd6388"
+            "reference": "765bfb40c7a00e8fd891ff1969bade6e3c0889fc"
         },
         "dist": {
             "type": "zip",
-            "url": "https:\/\/api.github.com\/repos\/googleapis\/google-api-php-client-services\/zipball\/692a8d4c6a89458570e0d804624c50120cdd6388",
-            "reference": "692a8d4c6a89458570e0d804624c50120cdd6388",
+            "url": "https:\/\/api.github.com\/repos\/googleapis\/google-api-php-client-services\/zipball\/765bfb40c7a00e8fd891ff1969bade6e3c0889fc",
+            "reference": "765bfb40c7a00e8fd891ff1969bade6e3c0889fc",
             "shasum": ""
         },
         "require": {
@@ -134,7 +134,7 @@
         "require-dev": {
             "phpunit\/phpunit": "^4.8|^5"
         },
-        "time": "2020-09-26T00:26:16+00:00",
+        "time": "2020-10-11T00:26:14+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {
@@ -154,17 +154,17 @@
     },
     {
         "name": "google\/auth",
-        "version": "v1.13.0",
-        "version_normalized": "1.13.0.0",
+        "version": "v1.14.1",
+        "version_normalized": "1.14.1.0",
         "source": {
             "type": "git",
             "url": "https:\/\/github.com\/googleapis\/google-auth-library-php.git",
-            "reference": "173191f5defd1d9ae8bdfc28da31b63eb73dd34e"
+            "reference": "2df57c61c2fd739a15a81f792b1ccedc3e06d2b6"
         },
         "dist": {
             "type": "zip",
-            "url": "https:\/\/api.github.com\/repos\/googleapis\/google-auth-library-php\/zipball\/173191f5defd1d9ae8bdfc28da31b63eb73dd34e",
-            "reference": "173191f5defd1d9ae8bdfc28da31b63eb73dd34e",
+            "url": "https:\/\/api.github.com\/repos\/googleapis\/google-auth-library-php\/zipball\/2df57c61c2fd739a15a81f792b1ccedc3e06d2b6",
+            "reference": "2df57c61c2fd739a15a81f792b1ccedc3e06d2b6",
             "shasum": ""
         },
         "require": {
@@ -186,7 +186,7 @@
         "suggest": {
             "phpseclib\/phpseclib": "May be used in place of OpenSSL for signing strings or for token management. Please require version ^2."
         },
-        "time": "2020-09-18T20:03:05+00:00",
+        "time": "2020-10-06T18:10:43+00:00",
         "type": "library",
         "installation-source": "dist",
         "autoload": {
@@ -263,17 +263,17 @@
     },
     {
         "name": "guzzlehttp\/psr7",
-        "version": "1.6.1",
-        "version_normalized": "1.6.1.0",
+        "version": "1.7.0",
+        "version_normalized": "1.7.0.0",
         "source": {
             "type": "git",
             "url": "https:\/\/github.com\/guzzle\/psr7.git",
-            "reference": "239400de7a173fe9901b9ac7c06497751f00727a"
+            "reference": "53330f47520498c0ae1f61f7e2c90f55690c06a3"
         },
         "dist": {
             "type": "zip",
-            "url": "https:\/\/api.github.com\/repos\/guzzle\/psr7\/zipball\/239400de7a173fe9901b9ac7c06497751f00727a",
-            "reference": "239400de7a173fe9901b9ac7c06497751f00727a",
+            "url": "https:\/\/api.github.com\/repos\/guzzle\/psr7\/zipball\/53330f47520498c0ae1f61f7e2c90f55690c06a3",
+            "reference": "53330f47520498c0ae1f61f7e2c90f55690c06a3",
             "shasum": ""
         },
         "require": {
@@ -286,16 +286,16 @@
         },
         "require-dev": {
             "ext-zlib": "*",
-            "phpunit\/phpunit": "~4.8.36 || ^5.7.27 || ^6.5.8"
+            "phpunit\/phpunit": "~4.8.36 || ^5.7.27 || ^6.5.14 || ^7.5.20 || ^8.5.8 || ^9.3.10"
         },
         "suggest": {
-            "zendframework\/zend-httphandlerrunner": "Emit PSR-7 responses"
+            "laminas\/laminas-httphandlerrunner": "Emit PSR-7 responses"
         },
-        "time": "2019-07-01T23:21:34+00:00",
+        "time": "2020-09-30T07:37:11+00:00",
         "type": "library",
         "extra": {
             "branch-alias": {
-                "dev-master": "1.6-dev"
+                "dev-master": "1.7-dev"
             }
         },
         "installation-source": "dist",

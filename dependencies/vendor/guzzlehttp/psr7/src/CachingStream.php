@@ -109,7 +109,7 @@ class CachingStream implements \Beehive\Psr\Http\Message\StreamInterface
     private function cacheEntireStream()
     {
         $target = new \Beehive\GuzzleHttp\Psr7\FnStream(['write' => 'strlen']);
-        copy_to_stream($this, $target);
+        \Beehive\GuzzleHttp\Psr7\Utils::copyToStream($this, $target);
         return $this->tell();
     }
 }

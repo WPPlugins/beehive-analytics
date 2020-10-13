@@ -276,7 +276,6 @@ class Helper extends Base {
 			'origin'        => $network ? 'network' : get_current_blog_id(),
 			'default'       => $default ? 1 : 0,
 			// To identify if it is from modal.
-			// phpcs:ignore
 			'modal'         => empty( $data['is_modal'] ) ? 0 : 1,
 			'page'          => empty( $data['page'] ) ? 'settings' : $data['page'],
 		);

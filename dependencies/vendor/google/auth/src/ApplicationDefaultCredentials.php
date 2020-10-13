@@ -119,7 +119,7 @@ class ApplicationDefaultCredentials
      * If supplied, $scope is used to in creating the credentials instance if
      * this does not fallback to the Compute Engine defaults.
      *
-     * @param string|array scope the scope of the access request, expressed
+     * @param string|array $scope the scope of the access request, expressed
      *        either as an Array or as a space-delimited String.
      * @param callable $httpHandler callback which delivers psr7 request
      * @param array $cacheConfig configuration for the cache when it's present
@@ -127,14 +127,18 @@ class ApplicationDefaultCredentials
      *        provided if you have one already available for use.
      * @param string $quotaProject specifies a project to bill for access
      *   charges associated with the request.
+     * @param string|array $defaultScope The default scope to use if no
+     *   user-defined scopes exist, expressed either as an Array or as a
+     *   space-delimited string.
      *
      * @return CredentialsLoader
      * @throws DomainException if no implementation can be obtained.
      */
-    public static function getCredentials($scope = null, callable $httpHandler = null, array $cacheConfig = null, \Beehive\Psr\Cache\CacheItemPoolInterface $cache = null, $quotaProject = null)
+    public static function getCredentials($scope = null, callable $httpHandler = null, array $cacheConfig = null, \Beehive\Psr\Cache\CacheItemPoolInterface $cache = null, $quotaProject = null, $defaultScope = null)
     {
         $creds = null;
         $jsonKey = \Beehive\Google\Auth\CredentialsLoader::fromEnv() ?: \Beehive\Google\Auth\CredentialsLoader::fromWellKnownFile();
+        $anyScope = $scope ?: $defaultScope;
         if (!$httpHandler) {
             if (!($client = \Beehive\Google\Auth\HttpHandler\HttpClientCache::getHttpClient())) {
                 $client = new \Beehive\GuzzleHttp\Client();
@@ -146,11 +150,11 @@ class ApplicationDefaultCredentials
             if ($quotaProject) {
                 $jsonKey['quota_project_id'] = $quotaProject;
             }
-            $creds = \Beehive\Google\Auth\CredentialsLoader::makeCredentials($scope, $jsonKey);
+            $creds = \Beehive\Google\Auth\CredentialsLoader::makeCredentials($scope, $jsonKey, $defaultScope);
         } elseif (\Beehive\Google\Auth\Credentials\AppIdentityCredentials::onAppEngine() && !\Beehive\Google\Auth\Credentials\GCECredentials::onAppEngineFlexible()) {
-            $creds = new \Beehive\Google\Auth\Credentials\AppIdentityCredentials($scope);
+            $creds = new \Beehive\Google\Auth\Credentials\AppIdentityCredentials($anyScope);
         } elseif (self::onGce($httpHandler, $cacheConfig, $cache)) {
-            $creds = new \Beehive\Google\Auth\Credentials\GCECredentials(null, $scope, null, $quotaProject);
+            $creds = new \Beehive\Google\Auth\Credentials\GCECredentials(null, $anyScope, null, $quotaProject);
         }
         if (\is_null($creds)) {
             throw new \DomainException(self::notFound());

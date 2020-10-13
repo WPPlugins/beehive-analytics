@@ -329,7 +329,6 @@ class Popular extends Widget {
 				$url = $this->process_url( $url );
 
 				// Now try to get the post id.
-				// phpcs:ignore
 				$post_id = url_to_postid( ( is_ssl() ? 'https://' : 'http://' ) . $url );
 
 				// This page is not from this site.

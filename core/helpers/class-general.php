@@ -241,9 +241,15 @@ class General {
 			// Dashboard is active.
 			if ( class_exists( 'WPMUDEV_Dashboard' ) ) {
 				// Get membership type.
-				$status = WPMUDEV_Dashboard::$api->get_membership_type( $project_id );
-				// Check if API key is available.
-				if ( 'free' === $status && WPMUDEV_Dashboard::$api->has_key() ) {
+				$status = WPMUDEV_Dashboard::$api->get_membership_type();
+				// Get available projects.
+				$projects = WPMUDEV_Dashboard::$api->get_membership_projects();
+
+				// Beehive single plan.
+				if ( ( 'unit' === $status && ! in_array( 51, $projects, true ) ) || ( 'single' === $status && 51 !== $projects ) ) {
+					$status = 'upgrade';
+				} elseif ( 'free' === $status && WPMUDEV_Dashboard::$api->has_key() ) {
+					// Check if API key is available but status is free, then it's expired.
 					$status = 'expired';
 				}
 			} else {

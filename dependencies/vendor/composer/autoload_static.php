@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInita5f58f6cc5a3258d08185c573da6521a
+class ComposerStaticInit6bfcc058ad2cb304b2766dab64e0e523
 {
     public static $files = array (
         'aad155f8f1cf0d418fe49e248db8c661b' => __DIR__ . '/..' . '/react/promise/src/functions_include.php',
@@ -375,9 +375,9 @@ class ComposerStaticInita5f58f6cc5a3258d08185c573da6521a
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInita5f58f6cc5a3258d08185c573da6521a::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInita5f58f6cc5a3258d08185c573da6521a::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInita5f58f6cc5a3258d08185c573da6521a::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit6bfcc058ad2cb304b2766dab64e0e523::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit6bfcc058ad2cb304b2766dab64e0e523::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit6bfcc058ad2cb304b2766dab64e0e523::$classMap;
 
         }, null, ClassLoader::class);
     }

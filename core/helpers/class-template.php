@@ -147,4 +147,19 @@ class Template {
 	public static function asset_url( $url = '' ) {
 		return BEEHIVE_URL . 'app/assets/' . $url;
 	}
+
+	/**
+	 * Settings page url helper.
+	 *
+	 * Keeping this to avoid fatal error when JetPack is active
+	 * and we upgrade from 2.8.3
+	 * This will be removed soon.
+	 *
+	 * @deprecated 3.3.0
+	 *
+	 * @return string
+	 */
+	public static function settings_page() {
+		return '';
+	}
 }

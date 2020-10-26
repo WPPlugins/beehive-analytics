@@ -240,7 +240,7 @@ class Locale {
 				'tracking_only' => __( 'Note: This will only feed data to Google, to view analytics in your Dashboard you\'ll need to authenticate your account on the Settings tab.', 'ga_trans' ),
 			),
 			'desc'    => array(
-				'admin_tracking'        => __( 'When enabled, you will get statistics from all admin pages.', 'ga_trans' ),
+				'admin_tracking'        => __( 'When enabled, the activity in the wp-admin area will be tracked and included in statistics. By default, only the activity on the front-end pages of your site are tracked.', 'ga_trans' ),
 				/* translators: %s: Google support docs link. */
 				'display_ad'            => __( 'Enable support for Google\'s Display Advertising and get additional demographic and interest reports. You can read more about it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
 				/* translators: %s: Google support docs link. */

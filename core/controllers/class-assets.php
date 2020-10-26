@@ -32,6 +32,9 @@ class Assets extends Base {
 	public function init() {
 		add_action( 'wp_enqueue_scripts', array( $this, 'public_assets' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'admin_assets' ) );
+
+		// Include clipboard JS.
+		add_filter( 'beehive_assets_get_scripts', array( $this, 'register_clipboard' ) );
 	}
 
 	/**
@@ -219,7 +222,7 @@ class Assets extends Base {
 				),
 				'beehive-accounts'   => array(
 					'src'  => 'accounts.min.js',
-					'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
+					'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common', 'clipboard' ),
 				),
 				'beehive-common'     => array(
 					'src'  => 'chunk-common.min.js',
@@ -285,5 +288,28 @@ class Assets extends Base {
 		 * @since 3.2.4
 		 */
 		return apply_filters( 'beehive_assets_get_styles', $styles, $admin );
+	}
+
+	/**
+	 * Add clipboard JS to the scripts list if required.
+	 *
+	 * @param array $scripts Scripts list.
+	 *
+	 * @since 3.3.1
+	 *
+	 * @return array
+	 */
+	public function register_clipboard( $scripts ) {
+		global $wp_version;
+
+		// We need to include the lib manually for WP below 5.2.
+		if ( version_compare( $wp_version, '5.2', '<' ) ) {
+			$scripts['clipboard'] = array(
+				'src'  => 'clipboard.min.js',
+				'deps' => array( 'jquery' ),
+			);
+		}
+
+		return $scripts;
 	}
 }

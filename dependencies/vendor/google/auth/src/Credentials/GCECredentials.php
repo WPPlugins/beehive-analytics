@@ -311,9 +311,9 @@ class GCECredentials extends \Beehive\Google\Auth\CredentialsLoader implements \
         if (null === ($json = \json_decode($response, \true))) {
             throw new \Exception('Invalid JSON response');
         }
+        $json['expires_at'] = \time() + $json['expires_in'];
         // store this so we can retrieve it later
         $this->lastReceivedToken = $json;
-        $this->lastReceivedToken['expires_at'] = \time() + $json['expires_in'];
         return $json;
     }
     /**

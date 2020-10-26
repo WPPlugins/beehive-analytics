@@ -90,6 +90,7 @@ class Locale {
 				'authorize'      => __( 'Authorize', 'ga_trans' ),
 				'authorizing'    => __( 'Authorizing', 'ga_trans' ),
 				'got_it'         => __( 'Got it', 'ga_trans' ),
+				'copy'           => __( 'Copy', 'ga_trans' ),
 			),
 			'tooltip'     => array(
 				'refresh' => __( 'Clear Beehive\'s local analytics cache and grab the latest data from Google.', 'ga_trans' ),
@@ -184,13 +185,16 @@ class Locale {
 				'accounts' => __( 'Accounts', 'ga_trans' ),
 			),
 			'label'       => array(
-				'google_account'  => __( 'Google Account', 'ga_trans' ),
-				'client_id'       => __( 'Google Client ID', 'ga_trans' ),
-				'client_secret'   => __( 'Google Client Secret', 'ga_trans' ),
-				'authorize'       => __( 'Authorize', 'ga_trans' ),
-				'google_api'      => __( 'Set up API Project', 'ga_trans' ),
-				'logout'          => __( 'Log out', 'ga_trans' ),
-				'no_account_info' => __( 'No account information', 'ga_trans' ),
+				'google_account'      => __( 'Google Account', 'ga_trans' ),
+				'client_id'           => __( 'Google Client ID', 'ga_trans' ),
+				'client_secret'       => __( 'Google Client Secret', 'ga_trans' ),
+				'authorize'           => __( 'Authorize', 'ga_trans' ),
+				'google_api'          => __( 'Set up API Project', 'ga_trans' ),
+				'logout'              => __( 'Log out', 'ga_trans' ),
+				'no_account_info'     => __( 'No account information', 'ga_trans' ),
+				'start_auth_redirect' => __( 'Start of authorized redirect URIs section', 'ga_trans' ),
+				'end_auth_redirect'   => __( 'End of authorized redirect URIs section', 'ga_trans' ),
+				'uri_redirects'       => __( 'URI Redirects', 'ga_trans' ),
 			),
 			'button'      => array(
 				'logging_out' => __( 'Logging out', 'ga_trans' ),
@@ -212,6 +216,7 @@ class Locale {
 				'google_account_single'  => __( 'Authenticate with Google to easily connect Google Services to your website and display statistics in your WordPress Dashboard.', 'ga_trans' ),
 				'logout_first'           => __( 'Logging out will remove analytics from your Dashboard.', 'ga_trans' ),
 				'logout_second'          => __( 'Are you sure you want to logout?', 'ga_trans' ),
+				'uri_redirects'          => __( 'Copy the below URIs and enter them into the “Authorized redirect URIs” list when you create the API project in the Google Developers Console.', 'ga_trans' ),
 			),
 			'notice'      => array(
 				/* translators: %s: Link to All Statistics page. */
@@ -224,6 +229,7 @@ class Locale {
 				'auth_failed'              => __( 'We couldn\'t authorize your Google account. Please fill in your API information again, or connect with Google using the button in the side tab. If you\'re still stuck, please <a href="%s" target="_blank">contact support</a> for assistance.', 'ga_trans' ),
 				'logged_out'               => __( 'You have been successfully logged out.', 'ga_trans' ),
 				'account_setup'            => __( 'Your Google account is connected. You can now view analytics in your WordPress Dashboard.', 'ga_trans' ),
+				'uri_copied'               => __( 'URI redirect copied to clipboard.', 'ga_trans' ),
 			),
 		);
 	}

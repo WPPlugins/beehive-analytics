@@ -1,6 +1,6 @@
 === Beehive Analytics - Google Analytics Dashboard ===
 Plugin Name: Beehive Analytics - Google Analytics Dashboard
-Version: 3.3.1
+Version: 3.3.2
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
 Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
 Author URI: https://premium.wpmudev.org/
@@ -9,7 +9,7 @@ Contributors: WPMUDEV, WebFactory
 Requires at least: 4.6
 Tested up to: 5.5
 Requires PHP: 5.4
-Stable tag: 3.3.1
+Stable tag: 3.3.2
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -124,6 +124,17 @@ Beehive includes tools that make it easy for you to comply with data protection 
 6. Give capabilities based on user role
 
 == Changelog ==
+
+= 3.3.2 ( 2020-10-22 ) =
+
+- New: Show redirect URIs for Google API project.
+- Enhance: Improvements in permissions UI.
+- Enhance: Show notice when subsites can view statistics without authentication.
+- Enhance: Show notice when duplicate GTM Container ID is being used network.
+- Fix: Mobile navigation is hidden.
+- Fix: Fatal error when upgrading from v3.2.8.
+- Fix: Analytics reports are not visible to the shop manager role when enabled.
+- Fix: Placeholder text is not visible.
 
 = 3.3.1 ( 2020-10-12 ) =
 

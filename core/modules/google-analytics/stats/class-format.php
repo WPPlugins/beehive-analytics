@@ -116,7 +116,7 @@ class Format extends Base {
 		$data_count = count( $data );
 
 		// Loop through each item and get the data.
-		for ( $i = 0; $i < $data_count; $i++ ) {
+		for ( $i = 0; $i < $data_count; $i ++ ) {
 			// Single item.
 			$row = $data[ $i ];
 			// Dimensions of current item.
@@ -127,20 +127,20 @@ class Format extends Base {
 			$dheaders_count   = count( $dheaders );
 			$dimensions_count = count( $dimensions );
 			// Setup dimensions.
-			for ( $j = 0; $j < $dheaders_count && $j < $dimensions_count; $j++ ) {
+			for ( $j = 0; $j < $dheaders_count && $j < $dimensions_count; $j ++ ) {
 				$dimension_data[ $dheaders[ $j ] ] = $this->format_value( $dheaders[ $j ], $dimensions[ $j ] );
 			}
 
 			$metrics_count = count( $metrics );
 
 			// Setup metrics.
-			for ( $k = 0; $k < $metrics_count; $k++ ) {
+			for ( $k = 0; $k < $metrics_count; $k ++ ) {
 				// Metric values.
 				$values = $metrics[ $k ]->getValues();
 				// No. of values.
 				$value_count = count( $values );
 				// Setup the values to array.
-				for ( $l = 0; $l < $value_count; $l++ ) {
+				for ( $l = 0; $l < $value_count; $l ++ ) {
 					// Single item.
 					$entry = $mheaders[ $l ];
 					// Names.
@@ -314,7 +314,7 @@ class Format extends Base {
 						$trend = 100;
 					} elseif ( ! empty( $previous ) && empty( $current ) ) {
 						// When current value is 0 and previous value is not, trend is -100.
-						$trend = -100;
+						$trend = - 100;
 					} else {
 						if ( $current === $previous ) {
 							$trend = 0;
@@ -462,7 +462,7 @@ class Format extends Base {
 						);
 					}
 
-					$country_count++;
+					$country_count ++;
 				}
 			}
 
@@ -482,7 +482,7 @@ class Format extends Base {
 						);
 					}
 
-					$medium_count++;
+					$medium_count ++;
 				}
 			}
 
@@ -505,7 +505,7 @@ class Format extends Base {
 						);
 					}
 
-					$search_engine_count++;
+					$search_engine_count ++;
 				}
 			}
 
@@ -525,7 +525,7 @@ class Format extends Base {
 						);
 					}
 
-					$social_network_count++;
+					$social_network_count ++;
 				}
 			}
 
@@ -555,7 +555,7 @@ class Format extends Base {
 						);
 					}
 
-					$page_count++;
+					$page_count ++;
 				}
 			}
 
@@ -785,7 +785,7 @@ class Format extends Base {
 						);
 					}
 
-					$country_count++;
+					$country_count ++;
 				}
 			}
 
@@ -805,7 +805,7 @@ class Format extends Base {
 						);
 					}
 
-					$medium_count++;
+					$medium_count ++;
 				}
 			}
 
@@ -825,7 +825,7 @@ class Format extends Base {
 						);
 					}
 
-					$search_engine_count++;
+					$search_engine_count ++;
 				}
 			}
 
@@ -845,7 +845,7 @@ class Format extends Base {
 						);
 					}
 
-					$social_network_count++;
+					$social_network_count ++;
 				}
 			}
 
@@ -856,7 +856,7 @@ class Format extends Base {
 				foreach ( $data['multiple']['pages'] as $page ) {
 					// Top countries full details.
 					$stats['pages'][] = array(
-						$this->get_anchor( $page['ga:hostname'], $page['ga:pagePath'], $page['ga:pageTitle'] ),
+						$this->get_anchor( $page['ga:hostname'], $page['ga:pagePath'], $page['ga:pageTitle'], true ),
 						$this->get_time( $page['avgSessionDuration'][0], 'string' ),
 						$page['pageviews'][0],
 						$this->trend_value(
@@ -875,7 +875,7 @@ class Format extends Base {
 						);
 					}
 
-					$page_count++;
+					$page_count ++;
 				}
 			}
 
@@ -935,7 +935,7 @@ class Format extends Base {
 		$total_count = count( $current );
 
 		// Loop through all items.
-		for ( $i = 0; $i < $total_count; $i++ ) {
+		for ( $i = 0; $i < $total_count; $i ++ ) {
 			// Setup the period values.
 			$current_date = $this->get_period_value( $current[ $i ] );
 

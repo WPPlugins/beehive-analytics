@@ -5,7 +5,13 @@
 			<div class="sui-box-settings-row">
 				<div class="sui-box-settings-col-2">
 					<p>{{ $i18n.desc.account_desc }}</p>
-					<sui-notice type="info" v-if="showNotice">
+					<sui-notice
+						type="info"
+						v-if="showNotice && duplicateContainer"
+					>
+						<p>{{ $i18n.notice.duplicate_connected }}</p>
+					</sui-notice>
+					<sui-notice type="info" v-else-if="showNotice">
 						<p>{{ $i18n.notice.account_connected }}</p>
 					</sui-notice>
 				</div>
@@ -81,6 +87,25 @@ export default {
 		 */
 		showNotice() {
 			return this.isValid && !!this.getOption('container', 'gtm', '')
+		},
+
+		/**
+		 * Check if container ID is duplicate with network.
+		 *
+		 * @since 3.3.0
+		 *
+		 * @return {boolean}
+		 */
+		duplicateContainer() {
+			// Only when subsite.
+			if (this.isSubsite()) {
+				let subsite = this.getOption('container', 'gtm', '')
+				let network = this.getOption('container', 'gtm', '', true)
+
+				return subsite === network
+			} else {
+				return false
+			}
 		},
 
 		/**

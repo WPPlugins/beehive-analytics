@@ -97,11 +97,6 @@ class Auth extends Endpoint {
 								'dashboard',
 							),
 						),
-						'modal'         => array(
-							'required'    => false,
-							'description' => __( 'Are you using it in a modal.', 'ga_trans' ),
-							'type'        => 'boolean',
-						),
 						'network'       => array(
 							'required'    => false,
 							'description' => __( 'Network flag', 'ga_trans' ),
@@ -206,8 +201,7 @@ class Auth extends Endpoint {
 
 			// Custom data.
 			$data = array(
-				'is_modal' => $this->get_param( $request, 'modal', false ),
-				'page'     => $this->get_param( $request, 'context', 'settings' ),
+				'page' => $this->get_param( $request, 'context', 'settings' ),
 			);
 
 			// Auth url.

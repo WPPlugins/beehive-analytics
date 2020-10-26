@@ -6,8 +6,8 @@ $loader = require_once __DIR__.'/autoload.php';
 
 // Aliases for the whitelisted classes. For more information see:
 // https://github.com/humbug/php-scoper/blob/master/README.md#class-whitelisting
-if (!class_exists('ComposerAutoloaderInit6bfcc058ad2cb304b2766dab64e0e523', false)) {
-    class_exists('Beehive\ComposerAutoloaderInit6bfcc058ad2cb304b2766dab64e0e523');
+if (!class_exists('ComposerAutoloaderInit12e838980baeded401a2abbee112f316', false)) {
+    class_exists('Beehive\ComposerAutoloaderInit12e838980baeded401a2abbee112f316');
 }
 if (!class_exists('Google_Service_AnalyticsReporting_PageviewData', false)) {
     class_exists('Beehive\Google_Service_AnalyticsReporting_PageviewData');
@@ -883,9 +883,9 @@ if (!function_exists('phpseclib_safe_serialize')) {
         return \Beehive\phpseclib_safe_serialize(...func_get_args());
     }
 }
-if (!function_exists('composerRequire6bfcc058ad2cb304b2766dab64e0e523')) {
-    function composerRequire6bfcc058ad2cb304b2766dab64e0e523() {
-        return \Beehive\composerRequire6bfcc058ad2cb304b2766dab64e0e523(...func_get_args());
+if (!function_exists('composerRequire12e838980baeded401a2abbee112f316')) {
+    function composerRequire12e838980baeded401a2abbee112f316() {
+        return \Beehive\composerRequire12e838980baeded401a2abbee112f316(...func_get_args());
     }
 }
 if (!function_exists('zend_monitor_custom_event')) {

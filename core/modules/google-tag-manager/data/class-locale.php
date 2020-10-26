@@ -74,9 +74,10 @@ class Locale {
 				'gtm_id_output' => __( 'This tracking ID is being output in the %s section of your pages.', 'ga_trans' ),
 			),
 			'notice' => array(
-				'account_connected' => __( 'Google Tag Manager has been successfully added to your website.', 'ga_trans' ),
+				'account_connected'   => __( 'Google Tag Manager has been successfully added to your website.', 'ga_trans' ),
+				'duplicate_connected' => __( 'Google Tag Manager has been successfully added to your website. Note: Your network container ID will be ignored since duplicated Container IDs are not supported by Google Tag Manager.', 'ga_trans' ),
 				/* translators: %s: Link to GTM docs. */
-				'gtm_invalid_id'    => __( 'Whoops, looks like that\'s an invalid container ID. Double-check you have your <a href="%s" target="_blank">Google Tag Manager ID</a> and try again.', 'ga_trans' ),
+				'gtm_invalid_id'      => __( 'Whoops, looks like that\'s an invalid container ID. Double-check you have your <a href="%s" target="_blank">Google Tag Manager ID</a> and try again.', 'ga_trans' ),
 			),
 		);
 	}

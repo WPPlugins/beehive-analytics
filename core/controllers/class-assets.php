@@ -133,6 +133,8 @@ class Assets extends Base {
 	 * @return void
 	 */
 	public function enqueue_script( $script ) {
+		static $vars_printed = false;
+
 		// Only if not enqueued already.
 		if ( ! wp_script_is( $script ) ) {
 			// Extra vars.
@@ -147,24 +149,29 @@ class Assets extends Base {
 				apply_filters( "beehive_assets_scripts_localize_vars_{$script}", array() )
 			);
 
-			wp_localize_script(
-				$script,
-				'beehiveVars',
-				/**
-				 * Filter to add/remove vars in script.
-				 *
-				 * @param array $common_vars Common vars.
-				 * @param array $handle      Script handle name.
-				 *
-				 * @since 3.2.4
-				 */
-				apply_filters( 'beehive_assets_scripts_common_localize_vars', array(), $script )
-			);
+			if ( ! $vars_printed ) {
+				wp_localize_script(
+					$script,
+					'beehiveVars',
+					/**
+					 * Filter to add/remove vars in script.
+					 *
+					 * @param array $common_vars Common vars.
+					 * @param array $handle      Script handle name.
+					 *
+					 * @since 3.2.4
+					 */
+					apply_filters( 'beehive_assets_scripts_common_localize_vars', array(), $script )
+				);
 
-			// Localized vars for the locale.
-			wp_localize_script( $script, 'beehiveI18n', I18n::instance()->get_strings( $script ) );
+				// Localized vars for the locale.
+				wp_localize_script( $script, 'beehiveI18n', I18n::instance()->get_strings( $script ) );
+			}
 
+			// Enqueue.
 			wp_enqueue_script( $script );
+
+			$vars_printed = true;
 		}
 	}
 
@@ -208,6 +215,10 @@ class Assets extends Base {
 				),
 				'beehive-settings'   => array(
 					'src'  => 'settings.min.js',
+					'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
+				),
+				'beehive-accounts'   => array(
+					'src'  => 'accounts.min.js',
 					'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
 				),
 				'beehive-common'     => array(
@@ -254,6 +265,9 @@ class Assets extends Base {
 				),
 				'beehive-settings'  => array(
 					'src' => 'settings.min.css',
+				),
+				'beehive-accounts'  => array(
+					'src' => 'accounts.min.css',
 				),
 			);
 		} else {

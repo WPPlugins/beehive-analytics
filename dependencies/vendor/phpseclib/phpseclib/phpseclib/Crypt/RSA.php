@@ -1247,6 +1247,7 @@ class RSA
                 $components['exponents'][] = $components['publicExponent']->modInverse($temp);
                 return $components;
         }
+        return \false;
     }
     /**
      * Returns the key size

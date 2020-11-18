@@ -27,7 +27,7 @@ final class Beehive extends Base {
 	/**
 	 * Settings helper class instance.
 	 *
-	 * @var Settings
+	 * @var settings
 	 *
 	 * @since  3.2.0
 	 */

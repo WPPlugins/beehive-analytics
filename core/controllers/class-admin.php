@@ -35,12 +35,6 @@ class Admin extends Base {
 	 * @return void
 	 */
 	public function init() {
-		// Setup plugin menu.
-		add_action( 'admin_menu', array( $this, 'admin_menu' ) );
-
-		// Setup network admin menu.
-		add_action( 'network_admin_menu', array( $this, 'admin_menu' ) );
-
 		// Add body class to admin pages.
 		add_filter( 'admin_body_class', array( $this, 'admin_body_classes' ) );
 
@@ -91,7 +85,7 @@ class Admin extends Base {
 		$classes .= ' sui-beehive-admin ';
 
 		// Check if plugin admin.
-		$is_plugin_admin = General::is_plugin_settings() || General::is_plugin_dashboard();
+		$is_plugin_admin = General::is_plugin_settings() || General::is_plugin_dashboard() || General::is_plugin_accounts();
 
 		/**
 		 * Filter to include current page for Beehive admin class.
@@ -115,135 +109,6 @@ class Admin extends Base {
 	}
 
 	/**
-	 * Register admin menu for the settings.
-	 *
-	 * We will register a dummy menu and then overwrite it with
-	 * another sub menu items.
-	 *
-	 * @since 3.2.0
-	 * @since 3.2.4 Modified to add Dashboard menu.
-	 *
-	 * @return void
-	 */
-	public function admin_menu() {
-		// Do not add network menu if not active network wide.
-		if ( $this->is_network() && ! General::is_networkwide() ) {
-			return;
-		}
-
-		// Add the dashboard page.
-		$settings_hook = add_menu_page(
-			__( 'Beehive Dashboard', 'ga_trans' ),
-			__( 'Dashboard', 'ga_trans' ),
-			Capability::SETTINGS_CAP,
-			'beehive',
-			array( Admin_View::instance(), 'dashboard_page' ),
-			Admin_View::instance()->get_settings_icon()
-		);
-
-		// Add settings page.
-		add_submenu_page(
-			'beehive',
-			__( 'Beehive Settings', 'ga_trans' ),
-			__( 'Settings', 'ga_trans' ),
-			Capability::SETTINGS_CAP,
-			'beehive-settings',
-			array( Admin_View::instance(), 'settings_page' ),
-			999 // Settings should be the last one.
-		);
-
-		global $menu;
-
-		foreach ( $menu as $position => $data ) {
-			// Only when it's Beehive menu.
-			if ( isset( $data[2] ) && 'beehive' === $data[2] ) {
-				// Rename the plugin main menu title to Beehive.
-				// phpcs:ignore
-				$menu[ $position ][0] = General::plugin_name();
-			}
-		}
-
-		// Statistics menu.
-		$this->statistics_menu();
-
-		/**
-		 * Register additional menus for Beehive.
-		 *
-		 * @param string $settings_hook Hook suffix for settings menu.
-		 *
-		 * @since 3.2.4
-		 */
-		do_action( 'beehive_admin_menu', $settings_hook );
-	}
-
-	/**
-	 * Register admin menu for the statistics reports.
-	 *
-	 * Modules can use `beehive_statistics_menu_items` filter to add
-	 * new items to the menu. Menu will appear only if at least one
-	 * submenu item is added to the hook.
-	 *
-	 * @since 3.2.4
-	 *
-	 * @return void
-	 */
-	private function statistics_menu() {
-		// Get the list of registered sub menus.
-		$submenus = apply_filters( 'beehive_statistics_menu_items', array() );
-
-		// No need to continue if empty.
-		if ( empty( $submenus ) ) {
-			return;
-		}
-
-		// The main menu slug.
-		$main_slug = 'beehive-statistics';
-
-		// Add the statistics main menu.
-		add_menu_page(
-			__( 'Statistics', 'ga_trans' ),
-			__( 'Statistics', 'ga_trans' ),
-			Capability::ANALYTICS_CAP,
-			$main_slug,
-			null,
-			Admin_View::instance()->get_statistics_icon(),
-			3
-		);
-
-		// Add a fake page and we will remove it later.
-		add_submenu_page(
-			$main_slug,
-			'',
-			'',
-			Capability::ANALYTICS_CAP,
-			$main_slug,
-			null
-		);
-
-		// Remove the fake submenu.
-		remove_submenu_page( 'beehive-statistics', 'beehive-statistics' );
-
-		// Add settings page.
-		foreach ( $submenus as $slug => $submenu ) {
-			add_submenu_page(
-				$main_slug,
-				$submenu['page_title'],
-				$submenu['menu_title'],
-				$submenu['cap'],
-				$slug,
-				$submenu['callback']
-			);
-		}
-
-		/**
-		 * Action hook to run after statistics menu setup.
-		 *
-		 * @since 3.2.4
-		 */
-		do_action( 'beehive_statistics_menu' );
-	}
-
-	/**
 	 * Action links for plugins listing page.
 	 *
 	 * Add quick links to plugin settings page, docs page, upgrade page
@@ -261,7 +126,7 @@ class Admin extends Base {
 
 		// Common links.
 		$custom = array(
-			'settings' => '<a href="' . Template::settings_page( 'tracking', $this->is_network() ) . '" aria-label="' . esc_attr( __( 'Settings', 'ga_trans' ) ) . '">' . __( 'Settings', 'ga_trans' ) . '</a>',
+			'settings' => '<a href="' . Template::settings_url( 'permissions', $this->is_network() ) . '" aria-label="' . esc_attr( __( 'Settings', 'ga_trans' ) ) . '">' . __( 'Settings', 'ga_trans' ) . '</a>',
 			'docs'     => '<a href="https://premium.wpmudev.org/docs/wpmu-dev-plugins/beehive/?utm_source=beehive&utm_medium=plugin&utm_campaign=beehive_pluginlist_docs" aria-label="' . esc_attr( __( 'Documentation', 'ga_trans' ) ) . '" target="_blank">' . __( 'Docs', 'ga_trans' ) . '</a>',
 		);
 
@@ -302,6 +167,11 @@ class Admin extends Base {
 
 		// Only for our plugin.
 		if ( plugin_basename( BEEHIVE_PLUGIN_FILE ) === $file ) {
+			// Replace view plugin site link.
+			if ( isset( $links[2] ) ) {
+				$links[2] = '<a href="https://premium.wpmudev.org/project/beehive-analytics-pro/" target="_blank">' . esc_html__( 'View Details', 'ga_trans' ) . '</a>';
+			}
+
 			if ( beehive_analytics()->is_pro() ) {
 				$custom['support'] = '<a href="https://premium.wpmudev.org/get-support/" aria-label="' . esc_html__( 'Get Premium Support', 'ga_trans' ) . '" target="_blank">' . esc_html__( 'Premium Support', 'ga_trans' ) . '</a>';
 			} else {

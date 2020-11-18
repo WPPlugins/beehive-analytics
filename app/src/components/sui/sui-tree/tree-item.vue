@@ -1,17 +1,26 @@
 <template>
 	<li role="treeitem" :aria-selected="isSelected" :aria-disabled="isDisabled">
 		<div class="sui-tree-node">
-			<label :for="`${tree}-${parent}-${child}`" class="sui-node-checkbox">
-				<input type="checkbox" :id="`${tree}-${parent}-${child}`" v-model="checked" />
+			<label
+				:for="`${tree}-${parent}-${child}`"
+				class="sui-node-checkbox"
+			>
+				<input
+					type="checkbox"
+					:id="`${tree}-${parent}-${child}`"
+					v-model="checked"
+				/>
 				<span aria-hidden="true"></span>
-				<span>{{ $i18n.trees.select }}</span>
+				<span>{{ $i18n.tree.select }}</span>
 			</label>
 
 			<span class="sui-node-text">{{ title }}</span>
 
 			<button v-if="hasChildren" data-button="expander">
 				<span aria-hidden="true"></span>
-				<span class="sui-screen-reader-text">{{ $i18n.trees.open_close }}</span>
+				<span class="sui-screen-reader-text">
+					{{ $i18n.tree.open_close }}
+				</span>
 			</button>
 		</div>
 
@@ -42,72 +51,115 @@ export default {
 		child: String,
 		parent: {
 			type: String,
-			default: ''
+			default: '',
 		},
 		tree: {
 			type: String,
-			required: true
+			required: true,
 		},
 		title: {
 			type: String,
-			required: true
+			required: true,
 		},
 		data: {
 			type: Object,
-			default: {}
+			default: {},
 		},
 		disabledItems: {
-			type: Array
+			type: Array,
 		},
 		selectedItems: {
-			type: Array
-		}
+			type: Array,
+		},
 	},
 
 	data() {
 		return {
-			checked: this.isSelected
+			checked: this.isSelected,
 		}
 	},
 
 	watch: {
+		/**
+		 * Perform the change event when checked status changed.
+		 *
+		 * @param {boolean} checked
+		 *
+		 * @since 3.2.3
+		 */
 		checked(checked) {
 			// Emit checked event.
 			this.emitChange(
 				{
 					name: this.child,
-					children: this.hasChildren ? this.children : []
+					children: this.hasChildren ? this.children : [],
 				},
 				checked
 			)
-		}
+		},
 	},
 
 	computed: {
+		/**
+		 * Check if current tree has children.
+		 *
+		 * @since 3.2.3
+		 *
+		 * @returns {boolean}
+		 */
 		hasChildren() {
 			return this.children.length > 0
 		},
 
+		/**
+		 * Check if current item is selected.
+		 *
+		 * @since 3.2.3
+		 *
+		 * @returns {boolean}
+		 */
 		isSelected() {
 			return this.selectedItems && this.selectedItems.includes(this.child)
 		},
 
+		/**
+		 * Check if current item is disabled.
+		 *
+		 * @since 3.2.3
+		 *
+		 * @returns {boolean}
+		 */
 		isDisabled() {
 			return this.disabledItems && this.disabledItems.includes(this.child)
-		}
+		},
 	},
 
 	methods: {
+		/**
+		 * Get children of of current tree item.
+		 *
+		 * @since 3.2.3
+		 *
+		 * @returns {array}
+		 */
 		getChildren(data) {
 			return data.children || []
 		},
 
+		/**
+		 * Emit the single item change event.
+		 *
+		 * @param {object} child Child.
+		 * @param {boolean} checked Is checked?
+		 *
+		 * @since 3.2.3
+		 */
 		emitChange(child, checked) {
 			const self = this
 
 			// Recursive checks.
 			if (child.children && child.children.length > 0) {
-				child.children.forEach(function(child) {
+				child.children.forEach(function (child) {
 					self.emitChange(child, checked)
 				})
 			}
@@ -117,14 +169,21 @@ export default {
 				tree: this.tree,
 				item: child.name,
 				checked: checked,
-				data: this.data
+				data: this.data,
 			})
 		},
 
+		/**
+		 * Emit a single item select event.
+		 *
+		 * @param {object} data
+		 *
+		 * @since 3.2.3
+		 */
 		itemSelect(data) {
 			// Emit the current child click.
 			this.$emit('itemSelect', data)
-		}
-	}
+		},
+	},
 }
 </script>

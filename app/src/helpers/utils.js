@@ -34,22 +34,22 @@ import store from '@/store/store'
  * @return {string|boolean}
  */
 export function getOption(key, group, value = false, network = null) {
-	let settings;
+	let settings
 
-	network = network == null ? isNetwork() : network;
+	network = network == null ? isNetwork() : network
 
 	if (network) {
-		settings = store.state.settings.network;
+		settings = store.state.settings.network
 	} else {
-		settings = store.state.settings.site;
+		settings = store.state.settings.site
 	}
 
 	// Only if set.
 	if (settings[group] && settings[group][key]) {
-		value = settings[group][key];
+		value = settings[group][key]
 	}
 
-	return value;
+	return value
 }
 
 /**
@@ -68,14 +68,14 @@ export function getOption(key, group, value = false, network = null) {
  * @return {string|boolean}
  */
 export function setOption(key, group, value, network = null) {
-	network = network == null ? isNetwork() : network;
+	network = network == null ? isNetwork() : network
 
 	store.dispatch('settings/setOption', {
 		key: key,
 		group: group,
 		value: value,
 		network: network,
-	});
+	})
 }
 
 /**
@@ -91,11 +91,11 @@ export function setOption(key, group, value, network = null) {
  * @return {string | string}
  */
 export async function saveOptions(network = null) {
-	network = network == null ? isNetwork() : network;
+	network = network == null ? isNetwork() : network
 
 	return await store.dispatch('settings/saveOptions', {
-		network: network
-	});
+		network: network,
+	})
 }
 
 /**
@@ -186,9 +186,22 @@ export function isAdmin() {
  * @return {string | string}
  */
 export function imageUrl(path) {
-	const beehiveUrl = window.beehiveVars.urls.base;
+	const beehiveUrl = window.beehiveVars.urls.base
 
-	return beehiveUrl + 'app/assets/img/' + path;
+	return beehiveUrl + 'app/assets/img/' + path
+}
+
+/**
+ * Check if the tracking ID is in valid format.
+ *
+ * @param {string} id Tracking ID.
+ *
+ * @since 3.2.4
+ *
+ * @return {boolean}
+ */
+export function isValidGAID(id) {
+	return /^ua-\d{4,9}-\d{1,4}$/i.test(id)
 }
 
 /**
@@ -216,7 +229,7 @@ export function canViewStats(section, type) {
 	}
 
 	// Get available permissions.
-	let permissions = store.state.helpers.permissions;
+	let permissions = store.state.helpers.permissions
 
 	// User has the custom capability.
 	if (permissions.has_custom_cap && permissions.has_custom_cap > 0) {

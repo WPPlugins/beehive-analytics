@@ -45,6 +45,8 @@ class Installer extends Base {
 
 		// Set plugin owner.
 		$this->set_plugin_owner();
+		// Assign capabilities.
+		$this->assign_caps();
 
 		/**
 		 * Action hook to execute after activation.
@@ -96,9 +98,9 @@ class Installer extends Base {
 			$this->upgrade_3_2_4();
 		}
 
-		// Upgrade to 3.2.5.
-		if ( version_compare( $version, '3.2.5', '<' ) ) {
-			$this->upgrade_3_2_5();
+		// Upgrade to 3.3.0.
+		if ( version_compare( $version, '3.3.0', '<' ) ) {
+			$this->upgrade_3_3();
 		}
 
 		// If new installation or older versions.
@@ -109,6 +111,9 @@ class Installer extends Base {
 			} else {
 				update_option( 'beehive_version', BEEHIVE_VERSION );
 			}
+
+			// Assign capabilities.
+			$this->assign_caps();
 
 			/**
 			 * Action hook to execute after upgrade.
@@ -242,15 +247,15 @@ class Installer extends Base {
 	}
 
 	/**
-	 * Upgrade to 3.2.5 version.
+	 * Upgrade to 3.3.0 version.
 	 *
 	 * Added new option to show welcome modal.
 	 *
-	 * @since 3.2.5
+	 * @since 3.3.0
 	 *
 	 * @return void
 	 */
-	private function upgrade_3_2_5() {
+	private function upgrade_3_3() {
 		// Get the settings.
 		if ( $this->is_network() ) {
 			$settings = get_site_option( 'beehive_settings', array() );
@@ -356,7 +361,7 @@ class Installer extends Base {
 			$role_names = array_values( $roles );
 
 			// Add all higher roles to the roles array.
-			for ( $i = 0; $i <= $position; $i++ ) {
+			for ( $i = 0; $i <= $position; $i ++ ) {
 				$value[] = $role_names[ $i ];
 			}
 		}
@@ -487,6 +492,29 @@ class Installer extends Base {
 			} else {
 				// Single site.
 				update_option( 'beehive_owner_user', $user );
+			}
+		}
+	}
+
+	/**
+	 * Set our custom capability to admin user by default.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return void
+	 */
+	private function assign_caps() {
+		// Not needed in network admin.
+		if ( ! $this->is_network() ) {
+			global $wp_roles;
+
+			// Get the role object.
+			$role_object = $wp_roles->get_role( 'administrator' );
+
+			// Assign settings and analytics caps.
+			if ( ! empty( $role_object ) ) {
+				$role_object->add_cap( Capability::SETTINGS_CAP );
+				$role_object->add_cap( Capability::ANALYTICS_CAP );
 			}
 		}
 	}

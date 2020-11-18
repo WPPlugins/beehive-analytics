@@ -15,13 +15,13 @@ namespace Beehive\Core\Modules\Google_Analytics;
 defined( 'WPINC' ) || die;
 
 use Exception;
-use Google_Service_Exception;
 use Beehive\Core\Helpers\Cache;
 use Beehive\Core\Helpers\General;
-use Google_Service_Analytics_Profile;
+use Beehive\Google_Service_Exception;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Google_API;
-use Google_Service_Analytics as Google_Analytics;
+use Beehive\Google_Service_Analytics_Profile;
+use Beehive\Google_Service_Analytics as Google_Analytics;
 
 /**
  * Class Data
@@ -109,27 +109,29 @@ class Data extends Google_API {
 	/**
 	 * Get available profiles from current GA account.
 	 *
-	 * This is a wrapper function to display dropowns in plugin
+	 * This is a wrapper function to display dropdowns in plugin
 	 * admin pages.
 	 *
 	 * @param bool $network Is network wide?.
+	 * @param bool $force   Should skip cache?.
 	 *
 	 * @since 3.2.0
 	 * @since 3.2.4 Moved to this class.
 	 *
 	 * @return array
 	 */
-	public function profiles_list( $network = false ) {
-		$list = array();
+	public function profiles_list( $network = false, $force = false ) {
+		$list   = array();
+		$update = false;
 
 		// Make sure the autoloader is ready.
 		General::vendor_autoload();
 
 		// Get available profiles.
-		$profiles = $this->profiles( $network );
+		$profiles = $this->profiles( $network, $force );
 
 		// Get settings.
-		$settings = beehive_analytics()->settings->get_options( false, $network );
+		$settings = beehive_analytics()->settings->get_options( false, $network, $force );
 
 		// Current website url.
 		$current_url = untrailingslashit( get_site_url() );
@@ -154,7 +156,20 @@ class Data extends Google_API {
 					$settings['google']['account_id'] = $profile->getId();
 				}
 
-				// Update settings.
+				// Should update settings.
+				$update = true;
+			}
+
+			// If no account is matched, select first one.
+			if ( empty( $settings['google']['account_id'] ) ) {
+				$settings['google']['account_id'] = $profiles[0]->getId();
+
+				// Should update settings.
+				$update = true;
+			}
+
+			// Update settings.
+			if ( $update ) {
 				beehive_analytics()->settings->update_options( $settings, $network );
 			}
 

@@ -1,9 +1,18 @@
 <template>
 	<!-- This component will be hidden for screenreader until we work on its accessibility. -->
-	<div role="button" :id="id" class="beehive-range-picker" aria-hidden="true" ref="selector">
+	<div
+		role="button"
+		class="beehive-range-picker"
+		aria-hidden="true"
+		ref="selector"
+		:id="id"
+	>
 		<i class="sui-icon-calendar sui-md" aria-hidden="true"></i>
 		<span class="beehive-range-picker-value">{{ label }}</span>
-		<i class="sui-icon-chevron-down sui-sm beehive-range-picker-button" aria-hidden="true"></i>
+		<i
+			class="sui-icon-chevron-down sui-sm beehive-range-picker-button"
+			aria-hidden="true"
+		></i>
 	</div>
 </template>
 
@@ -17,29 +26,29 @@ export default {
 	props: {
 		id: {
 			type: String,
-			default: null
+			default: null,
 		},
 		periods: {
 			type: Object,
-			required: true
+			required: true,
 		},
 		startDate: {
 			type: String,
-			required: true
+			required: true,
 		},
 		endDate: {
 			type: String,
-			required: true
+			required: true,
 		},
 		selectedLabel: {
 			type: String,
-			required: true
-		}
+			required: true,
+		},
 	},
 
 	data() {
 		return {
-			label: this.selectedLabel
+			label: this.selectedLabel,
 		}
 	},
 
@@ -59,8 +68,8 @@ export default {
 					opens: 'left',
 					drops: 'down',
 					locale: {
-						format: 'YYYY-MM-DD'
-					}
+						format: 'YYYY-MM-DD',
+					},
 				},
 				(start, end, label) => {
 					// If already found in periods.
@@ -87,7 +96,7 @@ export default {
 				picker.container
 					.addClass('beehive-range-calendar')
 					.css({
-						'min-width': picker.element.outerWidth()
+						'min-width': picker.element.outerWidth(),
 					})
 					.attr('aria-hidden', true)
 			})
@@ -95,7 +104,7 @@ export default {
 				picker.container
 					.removeClass('beehive-range-calendar')
 					.css({
-						'min-width': ''
+						'min-width': '',
 					})
 					.attr('aria-hidden', true)
 			})
@@ -104,11 +113,9 @@ export default {
 				vm.$emit('periodChange', {
 					startDate: picker.startDate.format('YYYY-MM-DD'),
 					endDate: picker.endDate.format('YYYY-MM-DD'),
-					selected: picker.chosenLabel
+					selected: picker.chosenLabel,
 				})
 			})
 	},
-
-	computed: {}
 }
 </script>

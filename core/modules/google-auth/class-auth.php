@@ -17,9 +17,9 @@ defined( 'WPINC' ) || die;
 use Beehive\Google_Client;
 use Beehive\Core\Helpers\Cache;
 use Beehive\Core\Helpers\General;
-use Google_Service_PeopleService;
 use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Utils\Abstracts\Base;
+use Beehive\Google_Service_PeopleService;
 
 /**
  * Class Auth

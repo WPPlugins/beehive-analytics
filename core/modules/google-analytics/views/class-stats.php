@@ -37,6 +37,9 @@ class Stats extends View {
 		// Setup vars for the all stats page.
 		add_filter( 'beehive_google_stats_page_localize_vars', array( $this, 'all_stats_vars' ) );
 
+		// Common vars.
+		add_filter( 'beehive_assets_scripts_common_localize_vars', array( $this, 'common_vars' ) );
+
 		// Setup vars for the scripts.
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-post-statistics', array( $this, 'post_vars' ) );
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-post-statistics', array( $this, 'stats_vars' ) );
@@ -121,6 +124,21 @@ class Stats extends View {
 	}
 
 	/**
+	 * Render settings page content for the Analytics.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return void
+	 */
+	public function settings_page() {
+		echo '<div id="beehive-ga-settings-app"></div>';
+
+		// Enqueue assets.
+		Assets::instance()->enqueue_style( 'beehive-ga-settings' );
+		Assets::instance()->enqueue_script( 'beehive-ga-settings' );
+	}
+
+	/**
 	 * Setup script vars for the post stats script.
 	 *
 	 * @param array $vars Localized vars.
@@ -191,6 +209,24 @@ class Stats extends View {
 			'dashboard'      => Helpers\Permission::user_report_caps( 'dashboard', $network ),
 			'statistics'     => Helpers\Permission::user_report_caps( 'statistics', $network ),
 		);
+	}
+
+	/**
+	 * Commons vars added from GA modules.
+	 *
+	 * @param array $vars Existing vars.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return array
+	 */
+	public function common_vars( $vars ) {
+		// Setup URLs.
+		$vars['urls']['statistics']  = Google_Analytics\Helper::statistics_url( $this->is_network() );
+		$vars['urls']['ga_account']  = Google_Analytics\Helper::settings_url( 'account', $this->is_network() );
+		$vars['urls']['ga_settings'] = Google_Analytics\Helper::settings_url( 'settings', $this->is_network() );
+
+		return $vars;
 	}
 
 	/**

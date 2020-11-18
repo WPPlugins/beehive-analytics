@@ -1,20 +1,23 @@
 <template>
 	<select
 		:id="id"
-		:class="getSelectClass"
+		:class="selectClass"
 		:aria-labelledby="id + '-label'"
-		:disabled="disabled"
-		ref="selector"
+		ref="select"
+		v-model="selected"
 	>
-		<fragment v-for="(name, value, index) in options" :key="index">
-			<option :value="value">{{ name }}</option>
-		</fragment>
+		<option
+			v-for="(label, key) in options"
+			:value="key"
+			:key="key"
+			@change="handleChange"
+		>
+			{{ label }}
+		</option>
 	</select>
 </template>
 
 <script>
-import { Fragment } from 'vue-fragment'
-
 export default {
 	name: 'SuiSelect',
 
@@ -23,46 +26,66 @@ export default {
 			type: String,
 			required: true,
 		},
-
-		wrapper: {
-			type: Boolean,
-			default: true
+		value: {
+			type: String | Number,
+			default: null,
 		},
-
-		selectClass: {
-			validator: function( value ) {
-				return [ 'small' ].indexOf( value ) !== -1
-			},
-			default: null
-		},
-
 		options: {
 			type: Object,
-			default: () => ({})
+			required: true,
+		},
+		isSmall: {
+			type: Boolean,
+			default: false,
 		},
 	},
 
-	components: {
-		Fragment
+	mounted() {
+		// Initialize select.
+		this.select = jQuery(this.$refs.select)
+
+		// Sui Select.
+		SUI.suiSelect(this.select)
+
+		// Handle change event.
+		this.select.on('change', this.handleChange)
+	},
+
+	data() {
+		return {
+			select: null,
+			selected: this.value,
+		}
 	},
 
 	computed: {
 		/**
 		 * Get select class based on the props.
 		 *
-		 * @return {string}
+		 * @since 1.8.0
+		 *
+		 * @returns {object}
 		 */
-		getSelectClass: function() {
+		selectClass() {
 			return {
-				'sui-select-sm': this.selectClass === 'small',
+				//'sui-select-inline': false,
+				'sui-select-sm': this.isSmall,
 			}
 		},
 	},
 
-	methods: {},
-
-	mounted() {
-		SUI.suiSelect( jQuery( this.$refs.selector ) );
+	methods: {
+		/**
+		 * Handle change event of select element.
+		 *
+		 * @since 1.8.0
+		 */
+		handleChange() {
+			// Update model.
+			this.selected = this.select.val()
+			// Emit input event.
+			this.$emit('input', this.select.val())
+		},
 	},
 }
 </script>

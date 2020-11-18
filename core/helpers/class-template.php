@@ -34,7 +34,7 @@ class Template {
 	 *
 	 * @return string
 	 */
-	public static function settings_page( $tab = 'tracking', $network = false, $blog_id = false, $page = 'beehive-settings' ) {
+	public static function settings_url( $tab = 'permissions', $network = false, $blog_id = false, $page = 'beehive-settings' ) {
 		// Get current blog id if empty.
 		if ( ! $blog_id ) {
 			$blog_id = get_current_blog_id();
@@ -42,15 +42,6 @@ class Template {
 
 		// Get base url.
 		$url = $network ? network_admin_url( 'admin.php' ) : get_admin_url( $blog_id, 'admin.php' );
-
-		/**
-		 * Filter to modify main url used to build settings url
-		 *
-		 * @param bool $network Network flag.
-		 *
-		 * @since 3.2.2
-		 */
-		$url = apply_filters( 'beehive_settings_main_url', $url, $network, $blog_id );
 
 		// Get page.
 		$url = add_query_arg(
@@ -60,32 +51,62 @@ class Template {
 			$url
 		);
 
-		return $url . '#/' . $tab;
+		// Append tab.
+		$url = $url . '#/' . $tab;
+
+		/**
+		 * Filter to modify main url used to build settings url
+		 *
+		 * @param bool $network Network flag.
+		 *
+		 * @since 3.2.2
+		 */
+		return apply_filters( 'beehive_settings_main_url', $url, $network, $blog_id );
 	}
 
 	/**
-	 * Get the all statistics page url.
+	 * Get the accounts page url.
 	 *
-	 * @param bool $network Network flag.
+	 * @param string   $tab     Tab.
+	 * @param bool     $network Network flag.
+	 * @param int|bool $blog_id Blog ID.
 	 *
-	 * @since 3.2.0
+	 * @since 3.3.0
 	 *
 	 * @return string
 	 */
-	public static function statistics_page( $network = false ) {
-		// Get base url.
-		$url = $network ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' );
+	public static function accounts_url( $tab = 'google', $network = false, $blog_id = false ) {
+		// Get current blog id if empty.
+		if ( ! $blog_id ) {
+			$blog_id = get_current_blog_id();
+		}
 
-		return add_query_arg(
+		// Get base url.
+		$url = $network ? network_admin_url( 'admin.php' ) : get_admin_url( $blog_id, 'admin.php' );
+
+		// Get page.
+		$url = add_query_arg(
 			array(
-				'page' => 'beehive-google-analytics',
+				'page' => 'beehive-accounts',
 			),
 			$url
 		);
+
+		// Append tab.
+		$url = $url . '#/' . $tab;
+
+		/**
+		 * Filter to modify main url used to build accounts url
+		 *
+		 * @param bool $network Network flag.
+		 *
+		 * @since 3.3.0
+		 */
+		return apply_filters( 'beehive_accounts_main_url', $url, $network, $blog_id );
 	}
 
 	/**
-	 * Get the dashbord page url.
+	 * Get the dashboard page url.
 	 *
 	 * @param bool $network Network flag.
 	 *
@@ -93,16 +114,25 @@ class Template {
 	 *
 	 * @return string
 	 */
-	public static function dashboard_page( $network = false ) {
+	public static function dashboard_url( $network = false ) {
 		// Get base url.
 		$url = $network ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' );
 
-		return add_query_arg(
+		$url = add_query_arg(
 			array(
 				'page' => 'beehive',
 			),
 			$url
 		);
+
+		/**
+		 * Filter to modify dashboard url
+		 *
+		 * @param bool $network Network flag.
+		 *
+		 * @since 3.3.0
+		 */
+		return apply_filters( 'beehive_dashboard_url', $url, $network );
 	}
 
 	/**

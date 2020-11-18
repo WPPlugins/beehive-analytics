@@ -1,5 +1,10 @@
 <template>
-	<img :src="get1X" :srcset="`${get1X} 1x, ${get2X} 2x`" :alt="alt" aria-hidden="true" />
+	<img
+		:src="get1X"
+		:srcset="`${get1X} 1x, ${get2X} 2x`"
+		:alt="alt"
+		aria-hidden="true"
+	/>
 </template>
 
 <script>
@@ -11,16 +16,16 @@ export default {
 	props: {
 		src: {
 			type: String,
-			required: true
+			required: true,
 		},
 		srcset: {
 			type: Boolean,
-			default: true
+			default: true,
 		},
 		alt: {
 			type: String,
-			default: ''
-		}
+			default: '',
+		},
 	},
 
 	computed: {
@@ -40,7 +45,7 @@ export default {
 		 *
 		 * @since 1.8.0
 		 *
-		 * @returns {string}
+		 * @returns {string|boolean}
 		 */
 		get2X() {
 			if (this.srcset) {
@@ -48,7 +53,7 @@ export default {
 			} else {
 				return false
 			}
-		}
-	}
+		},
+	},
 }
 </script>

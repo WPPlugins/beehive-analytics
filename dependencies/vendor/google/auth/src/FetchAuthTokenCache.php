@@ -22,7 +22,7 @@ use Beehive\Psr\Cache\CacheItemPoolInterface;
  * A class to implement caching for any object implementing
  * FetchAuthTokenInterface
  */
-class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterface, \Beehive\Google\Auth\GetQuotaProjectInterface, \Beehive\Google\Auth\SignBlobInterface, \Beehive\Google\Auth\ProjectIdProviderInterface
+class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterface, \Beehive\Google\Auth\GetQuotaProjectInterface, \Beehive\Google\Auth\SignBlobInterface, \Beehive\Google\Auth\ProjectIdProviderInterface, \Beehive\Google\Auth\UpdateMetadataInterface
 {
     use CacheTrait;
     /**
@@ -153,5 +153,28 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
             throw new \RuntimeException('Credentials fetcher does not implement ' . 'Google\\Auth\\ProvidesProjectIdInterface');
         }
         return $this->fetcher->getProjectId($httpHandler);
+    }
+    /**
+     * Updates metadata with the authorization token.
+     *
+     * @param array $metadata metadata hashmap
+     * @param string $authUri optional auth uri
+     * @param callable $httpHandler callback which delivers psr7 request
+     * @return array updated metadata hashmap
+     * @throws \RuntimeException If the fetcher does not implement
+     *     `Google\Auth\UpdateMetadataInterface`.
+     */
+    public function updateMetadata($metadata, $authUri = null, callable $httpHandler = null)
+    {
+        if (!$this->fetcher instanceof \Beehive\Google\Auth\UpdateMetadataInterface) {
+            throw new \RuntimeException('Credentials fetcher does not implement ' . 'Google\\Auth\\UpdateMetadataInterface');
+        }
+        // Set the `Authentication` header from the cache, so it is not set
+        // again by the fetcher
+        $result = $this->fetchAuthToken($httpHandler);
+        if (isset($result['access_token'])) {
+            $metadata[self::AUTH_METADATA_KEY] = ['Bearer ' . $result['access_token']];
+        }
+        return $this->fetcher->updateMetadata($metadata, $authUri, $httpHandler);
     }
 }

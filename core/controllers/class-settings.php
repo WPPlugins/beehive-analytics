@@ -85,6 +85,9 @@ class Settings extends Base {
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
 		),
+		'integrations' => array(
+			'active' => array(),
+		),
 	);
 
 	/**
@@ -137,9 +140,6 @@ class Settings extends Base {
 	public function init( $network = false ) {
 		// Get network options.
 		$options = $this->get_options( false, $network, true );
-
-		// Initialize default settings array.
-		$this->default_settings( $network );
 
 		// Set setting value.
 		$network ? $this->network_settings = $options : $this->settings = $options;

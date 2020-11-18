@@ -8,11 +8,11 @@ export default {
 	props: {
 		width: {
 			type: Number,
-			default: 60
+			default: 60,
 		},
 		height: {
 			type: Number,
-			default: 60
+			default: 60,
 		},
 		chartData: {
 			type: Object,
@@ -25,6 +25,7 @@ export default {
 	},
 
 	mounted() {
+		// Render chart.
 		this.renderChart(this.chartData, this.options)
-	}
+	},
 }

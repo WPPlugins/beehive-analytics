@@ -14,12 +14,13 @@ namespace Beehive\Core\Modules\Google_Analytics;
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
 
+use Beehive\Core\Data\Locale;
 use Beehive\Core\Helpers\General;
+use Beehive\Core\Controllers\Menu;
 use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Base;
 use Beehive\Core\Controllers\Capability;
-use Beehive\Core\Modules\Google_Analytics\Views;
 
 /**
  * Class Admin
@@ -55,6 +56,9 @@ class Admin extends Base {
 			// Stats metabox for Post/Page edit screen.
 			add_action( 'add_meta_boxes', array( $this, 'post_widget' ) );
 		}
+
+		// Settings menu in dashboard.
+		add_action( 'beehive_admin_menu', array( $this, 'settings_menu' ) );
 
 		// Stats menu in dashboard.
 		add_filter( 'beehive_statistics_menu_items', array( $this, 'statistics_menu' ) );
@@ -144,6 +148,25 @@ class Admin extends Base {
 	}
 
 	/**
+	 * Register admin submenu for the settings page.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return void
+	 */
+	public function settings_menu() {
+		// Add accounts page.
+		add_submenu_page(
+			Menu::SLUG,
+			__( 'Google Analytics Settings', 'ga_trans' ),
+			__( 'Google Analytics', 'ga_trans' ),
+			Capability::SETTINGS_CAP,
+			'beehive-ga-settings',
+			array( Views\Stats::instance(), 'settings_page' )
+		);
+	}
+
+	/**
 	 * Register admin submenu for the stats page.
 	 *
 	 * @param array $submenus Submenus.
@@ -211,17 +234,21 @@ class Admin extends Base {
 	 */
 	public function get_styles( $styles, $admin ) {
 		if ( $admin ) {
+			// Settings.
+			$styles['beehive-ga-settings'] = array(
+				'src' => 'ga-settings.min.css',
+			);
 			// Post statistics.
 			$styles['beehive-post-statistics'] = array(
-				'src' => 'post-statistics.min.css',
+				'src' => 'ga-post-statistics.min.css',
 			);
 			// Dashboard widget.
 			$styles['beehive-dashboard-widget'] = array(
-				'src' => 'dashboard-widget.min.css',
+				'src' => 'ga-dashboard-widget.min.css',
 			);
 			// All statistics page.
 			$styles['beehive-statistics-page'] = array(
-				'src' => 'statistics-page.min.css',
+				'src' => 'ga-statistics-page.min.css',
 			);
 		}
 
@@ -240,19 +267,24 @@ class Admin extends Base {
 	 */
 	public function get_scripts( $scripts, $admin ) {
 		if ( $admin ) {
+			// GA settings.
+			$scripts['beehive-ga-settings'] = array(
+				'src'  => 'ga-settings.min.js',
+				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
+			);
 			// Post statistics.
 			$scripts['beehive-post-statistics'] = array(
-				'src'  => 'post-statistics.min.js',
+				'src'  => 'ga-post-statistics.min.js',
 				'deps' => array( 'beehive-vendors', 'beehive-common' ),
 			);
 			// Dashboard widget.
 			$scripts['beehive-dashboard-widget'] = array(
-				'src'  => 'dashboard-widget.min.js',
+				'src'  => 'ga-dashboard-widget.min.js',
 				'deps' => array( 'beehive-sui-dashboard-widget', 'beehive-vendors', 'beehive-common' ),
 			);
 			// All statistics page.
 			$scripts['beehive-statistics-page'] = array(
-				'src'  => 'statistics-page.min.js',
+				'src'  => 'ga-statistics-page.min.js',
 				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
 			);
 			// Dashboard widget SUI.
@@ -276,7 +308,7 @@ class Admin extends Base {
 	 */
 	public function admin_body_class( $include ) {
 		// Enqueue stats widget assets.
-		if ( Helper::is_plugin_stats() ) {
+		if ( Helper::is_plugin_stats() || Helper::is_ga_settings() ) {
 			$include = true;
 		}
 
@@ -295,17 +327,35 @@ class Admin extends Base {
 	 */
 	public function setup_i18n( $strings, $script ) {
 		switch ( $script ) {
+			case 'beehive-ga-settings':
+				// Add settings strings.
+				$strings = array_merge_recursive(
+					$strings,
+					Locale::welcome(),
+					Locale::auth_form(),
+					Data\Locale::settings()
+				);
+				break;
 			case 'beehive-post-statistics':
 				// Add strings.
-				$strings['post'] = Views\Locale::instance()->post();
+				$strings = array_merge_recursive(
+					$strings,
+					Data\Locale::post()
+				);
 				break;
 			case 'beehive-dashboard-widget':
 				// Add strings.
-				$strings['dashboard_widget'] = Views\Locale::instance()->dashboard_widget();
+				$strings = array_merge_recursive(
+					$strings,
+					Data\Locale::dashboard_widget()
+				);
 				break;
 			case 'beehive-statistics-page':
 				// Add strings.
-				$strings['statistics'] = Views\Locale::instance()->statistics();
+				$strings = array_merge_recursive(
+					$strings,
+					Data\Locale::statistics()
+				);
 				break;
 		}
 

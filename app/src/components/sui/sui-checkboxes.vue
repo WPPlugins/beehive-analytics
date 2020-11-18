@@ -5,59 +5,42 @@
 		:topDescription="topDescription"
 		:btmDescription="btmDescription"
 	>
-
 		<sui-checkbox
+			v-for="(option, index) in options"
 			:id="id + '-option-' + index"
 			:label="option"
 			:type="checkClass"
-			v-for="(option, index) in options"
 			:key="index"
 		/>
-
 	</sui-field>
 </template>
 
 <script>
-import { Fragment } from 'vue-fragment'
-
 import SuiField from './sui-field'
 import SuiCheckbox from './sui-checkbox'
 
 export default {
 	name: 'SuiCheckboxes',
 
-	props: {
-		id: {
-			type: String,
-			required: true
-		},
-
-		options: {
-			type: Array,
-			default: null
-		},
-
-		checkClass: {
-			default: null
-		},
-
-		label: {},
-
-		labelClass: {},
-
-		topDescription: {},
-
-		btmDescription: {},
-	},
-
 	components: {
-		Fragment,
 		SuiField,
 		SuiCheckbox,
 	},
 
-	computed: {},
-
-	methods: {},
+	props: {
+		id: {
+			type: String,
+			required: true,
+		},
+		options: {
+			type: Array,
+			default: null,
+		},
+		checkClass: String,
+		label: String,
+		labelClass: String,
+		topDescription: String,
+		btmDescription: String,
+	},
 }
 </script>

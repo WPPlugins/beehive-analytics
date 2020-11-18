@@ -48,6 +48,18 @@ class General {
 	);
 
 	/**
+	 * List of plugin integration pages.
+	 *
+	 * @var array $pages
+	 *
+	 * @since 3.3.0
+	 */
+	public static $integrations_pages = array(
+		'dashboard_page_beehive-integrations',
+		'dashboard_page_beehive-integrations-network',
+	);
+
+	/**
 	 * List of dashboard pages.
 	 *
 	 * @var array $dashboard_pages
@@ -133,6 +145,22 @@ class General {
 		// Check if current page is our plugin page.
 		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
 		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-settings' );
+	}
+
+	/**
+	 * Check if current page is plugin accounts page.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return bool
+	 */
+	public static function is_plugin_accounts() {
+		// Get current screen id.
+		$current_screen = get_current_screen();
+
+		// Check if current page is our plugin page.
+		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
+		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-accounts' );
 	}
 
 	/**

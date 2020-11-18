@@ -68,16 +68,16 @@ class Actions extends Base {
 			if ( 'network' === $state['origin'] ) {
 				// If from dashboard.
 				if ( 'dashboard' === $state['page'] ) {
-					$url = Template::dashboard_page( true );
+					$url = Template::dashboard_url( true );
 				} else {
-					$url = Template::settings_page( 'tracking', true );
+					$url = Template::settings_url( 'permissions', true );
 				}
 			} else {
 				// If from dashboard.
 				if ( 'dashboard' === $state['page'] ) {
-					$url = Template::dashboard_page();
+					$url = Template::dashboard_url();
 				} else {
-					$url = Template::settings_page( 'tracking', false, $state['origin'] );
+					$url = Template::accounts_url( 'google', false, $state['origin'] );
 				}
 			}
 
@@ -88,7 +88,6 @@ class Actions extends Base {
 					'gcode'         => isset( $_GET['code'] ) ? $_GET['code'] : 0,
 					'default'       => $state['default'],
 					'beehive_nonce' => $state['beehive_nonce'], // Nonce retained for verification in subsite.
-					'modal'         => empty( $state['modal'] ) ? 0 : 1,
 				),
 				$url
 			);
@@ -145,16 +144,12 @@ class Actions extends Base {
 		// phpcs:ignore
 		$default = ! empty( $_GET['default'] );
 
-		// Get modal flag.
-		// phpcs:ignore
-		$modal = ! empty( $_GET['modal'] );
+		// Network flag.
+		$network = is_network_admin();
 
 		// Continue only if valid code found.
 		// phpcs:ignore
 		if ( ! empty( $_GET['gcode'] ) ) {
-			// Network flag.
-			$network = is_network_admin();
-
 			// Setup client instance.
 			$default ? $core->setup_default( $network ) : $core->setup( $network );
 
@@ -173,11 +168,7 @@ class Actions extends Base {
 				}
 
 				// When we are re-using the network API creds.
-				if ( ! $network &&
-					General::is_networkwide() &&
-					Helper::instance()->is_logged_in( true ) &&
-					'api' === Helper::instance()->login_method( true )
-				) {
+				if ( ! $network && General::is_networkwide() && Helper::instance()->is_logged_in( true ) && 'api' === Helper::instance()->login_method( true ) ) {
 					$method = 'network_connect';
 				} else {
 					$method = 'api';
@@ -205,7 +196,12 @@ class Actions extends Base {
 			}
 
 			// Flag to show notice.
-			beehive_analytics()->settings->update( 'google_auth_redirect_success', $success, 'misc', $network );
+			beehive_analytics()->settings->update(
+				'google_auth_redirect_success',
+				$success ? 'success' : 'error',
+				'misc',
+				$network
+			);
 		}
 
 		/**
@@ -213,11 +209,11 @@ class Actions extends Base {
 		 *
 		 * @param bool $success Is success or fail?.
 		 * @param bool $default Did we connect using default credentials?.
-		 * @param bool $modal   Is it is from a modal?.
+		 * @param bool $network Network flag.
 		 *
 		 * @since 3.2.0
 		 */
-		do_action( 'beehive_google_auth_completed', $success, $default, $modal );
+		do_action( 'beehive_google_auth_completed', $success, $default, $network );
 	}
 
 	/**

@@ -31,9 +31,9 @@ class Auth extends Endpoint {
 	/**
 	 * API endpoint for the current endpoint.
 	 *
-	 * @var string $endpoint
-	 *
 	 * @since 3.2.4
+	 *
+	 * @var string $endpoint
 	 */
 	private $endpoint = '/auth';
 
@@ -286,10 +286,32 @@ class Auth extends Endpoint {
 				// Setup user data.
 				Google_Auth\Data::instance()->user( $network );
 
+				/**
+				 * Hook to execute after authentication.
+				 *
+				 * @param bool $success Is success or fail?.
+				 * @param bool $default Did we connect using default credentials?.
+				 * @param bool $network Network flag.
+				 *
+				 * @since 3.2.0
+				 */
+				do_action( 'beehive_google_auth_completed', true, true, $network );
+
 				// Send response.
 				return $this->get_response();
 			}
 		} catch ( Exception $e ) {
+			/**
+			 * Hook to execute after authentication failure.
+			 *
+			 * @param bool $success Is success or fail?.
+			 * @param bool $default Did we connect using default credentials?.
+			 * @param bool $network Network flag.
+			 *
+			 * @since 3.2.0
+			 */
+			do_action( 'beehive_google_auth_completed', false, true, $network );
+
 			// Well, failed. Go home.
 			return $this->get_response(
 				array(

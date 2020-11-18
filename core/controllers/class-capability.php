@@ -27,18 +27,18 @@ class Capability extends Base {
 	/**
 	 * Custom capability for settings.
 	 *
-	 * @var string $settings_cap
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var string $settings_cap
 	 */
 	const SETTINGS_CAP = 'beehive_manage_settings';
 
 	/**
 	 * Custom capability for analytics.
 	 *
-	 * @var string $analytics_cap
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var string $analytics_cap
 	 */
 	const ANALYTICS_CAP = 'beehive_view_analytics';
 
@@ -72,9 +72,9 @@ class Capability extends Base {
 	 * @param array $values  New values.
 	 * @param bool  $network Network flag.
 	 *
-	 * @since 3.2.0
-	 *
 	 * @global      $wp_roles
+	 *
+	 * @since 3.2.0
 	 *
 	 * @return void
 	 */
@@ -96,7 +96,7 @@ class Capability extends Base {
 		global $wp_roles;
 
 		// Make sure admin user has the capability in single installations.
-		if ( ! is_multisite() ) {
+		if ( ! in_array( 'administrator', $enabled_roles, true ) ) {
 			$enabled_roles = array_merge( array( 'administrator' ), $enabled_roles );
 		}
 
@@ -133,9 +133,9 @@ class Capability extends Base {
 	 * @param array $values  New values.
 	 * @param bool  $network Network flag.
 	 *
-	 * @since 3.2.5
-	 *
 	 * @global      $wp_roles
+	 *
+	 * @since 3.2.5
 	 *
 	 * @return void
 	 */
@@ -154,7 +154,7 @@ class Capability extends Base {
 		global $wp_roles;
 
 		// Make sure admin user has the capability in single installations.
-		if ( ! is_multisite() ) {
+		if ( ! in_array( 'administrator', $enabled_roles, true ) ) {
 			$enabled_roles = array_merge( array( 'administrator' ), $enabled_roles );
 		}
 

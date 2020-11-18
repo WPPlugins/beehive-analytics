@@ -1,5 +1,5 @@
 import { isNetwork } from '@/helpers/utils'
-import { RestGet, RestPost } from '@/helpers/api'
+import { restGet, restPost } from '@/helpers/api'
 
 /**
  * Centralized management of plugin settings data.
@@ -30,11 +30,11 @@ const settings = {
 		 *
 		 * @return {*}
 		 */
-		get: state => {
+		get: (state) => {
 			if (isNetwork()) {
-				return state.network;
+				return state.network
 			} else {
-				return state.site;
+				return state.site
 			}
 		},
 	},
@@ -51,18 +51,20 @@ const settings = {
 		 * @param {object} data Data to update.
 		 */
 		setValue: (state, data) => {
-			const network = data.hasOwnProperty('network') ? data.network : isNetwork();
+			const network = data.hasOwnProperty('network')
+				? data.network
+				: isNetwork()
 
 			if (network) {
 				if (!state.network.hasOwnProperty(data.group)) {
-					state.network[data.group] = {};
+					state.network[data.group] = {}
 				}
-				state.network[data.group][data.key] = data.value;
+				state.network[data.group][data.key] = data.value
 			} else {
 				if (!state.site.hasOwnProperty(data.group)) {
-					state.site[data.group] = {};
+					state.site[data.group] = {}
 				}
-				state.site[data.group][data.key] = data.value;
+				state.site[data.group][data.key] = data.value
 			}
 		},
 
@@ -76,14 +78,16 @@ const settings = {
 		 * @param {object} data Custom params.
 		 */
 		updateValues: (state, data) => {
-			const network = data.hasOwnProperty('network') ? data.network : isNetwork();
+			const network = data.hasOwnProperty('network')
+				? data.network
+				: isNetwork()
 
 			if (network) {
-				window.beehiveVars.settings.network = data.settings;
-				state.network = data.settings;
+				window.beehiveVars.settings.network = data.settings
+				state.network = data.settings
 			} else {
-				window.beehiveVars.settings.site = data.settings;
-				state.site = data.settings;
+				window.beehiveVars.settings.site = data.settings
+				state.site = data.settings
 			}
 		},
 	},
@@ -101,24 +105,26 @@ const settings = {
 		 * @return {Promise<void>}
 		 */
 		reInit: async ({ commit }, data = {}) => {
-			const network = data.hasOwnProperty('network') ? data.network : isNetwork();
+			const network = data.hasOwnProperty('network')
+				? data.network
+				: isNetwork()
 
-			RestGet({
+			restGet({
 				path: 'settings',
 				params: {
-					network: network ? 1 : 0
-				}
-			}).then(response => {
+					network: network ? 1 : 0,
+				},
+			}).then((response) => {
 				if (response.success && response.data) {
 					commit('updateValues', {
 						network: network,
 						settings: response.data,
-					});
+					})
 					if (data.callback) {
-						data.callback();
+						data.callback()
 					}
 				}
-			});
+			})
 		},
 
 		/**
@@ -131,14 +137,17 @@ const settings = {
 		 * @param {object} data Custom params.
 		 */
 		setOption: ({ commit }, data = {}) => {
-			data.network = data.hasOwnProperty('network') ? data.network : isNetwork();
+			data.network = data.hasOwnProperty('network')
+				? data.network
+				: isNetwork()
 
 			// Only if all required items are found.
-			if (data.hasOwnProperty('key')
-				&& data.hasOwnProperty('group')
-				&& data.hasOwnProperty('value')
+			if (
+				data.hasOwnProperty('key') &&
+				data.hasOwnProperty('group') &&
+				data.hasOwnProperty('value')
 			) {
-				commit('setValue', data);
+				commit('setValue', data)
 			}
 		},
 
@@ -154,32 +163,34 @@ const settings = {
 		 * @return {boolean}
 		 */
 		saveOptions: async ({ commit, state }, data = {}) => {
-			const network = data.hasOwnProperty('network') ? data.network : isNetwork();
-			const value = network ? state.network : state.site;
+			const network = data.hasOwnProperty('network')
+				? data.network
+				: isNetwork()
+			const value = network ? state.network : state.site
 
-			let success = false;
+			let success = false
 
-			await RestPost({
+			await restPost({
 				path: 'settings',
 				data: {
 					value: value,
 					network: network ? 1 : 0,
-				}
-			}).then(response => {
+				},
+			}).then((response) => {
 				if (response.success) {
 					// Update the store with the values from response.
 					commit('updateValues', {
 						network: network,
 						settings: response.data,
-					});
+					})
 
-					success = true;
+					success = true
 				}
-			});
+			})
 
-			return success;
+			return success
 		},
 	},
-};
+}
 
-export default settings;
+export default settings

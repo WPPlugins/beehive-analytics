@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import { RestGet } from '@/helpers/api'
+import { restGet } from '@/helpers/api'
 import { isNetwork } from '@/helpers/utils'
 
 let vars = window.beehiveVars
@@ -23,7 +23,7 @@ const helpers = {
 			message: '',
 		},
 		permissions: moduleVars.stats_permissions || {},
-		users: moduleVars.users || {}
+		users: moduleVars.users || {},
 	},
 
 	getters: {
@@ -37,7 +37,7 @@ const helpers = {
 		 *
 		 * @return {object}
 		 */
-		user: state => id => {
+		user: (state) => (id) => {
 			if (state.users[id]) {
 				return state.users[id]
 			} else {
@@ -133,22 +133,22 @@ const helpers = {
 		 * @return {Promise<void>}
 		 */
 		updateGoogleProfiles: async ({ commit, dispatch }, data) => {
-			RestGet({
+			restGet({
 				path: 'data/analytics-profiles',
 				params: {
 					network: isNetwork() ? 1 : 0,
-				}
-			}).then(response => {
+				},
+			}).then((response) => {
 				if (response.success && response.data) {
 					commit('setGoogleProfiles', response.data)
 					if (data.reInit) {
-						dispatch('settings/reInit', {}, { root: true });
+						dispatch('settings/reInit', {}, { root: true })
 					}
 					if (data.callback) {
 						data.callback()
 					}
 				}
-			});
+			})
 		},
 
 		/**
@@ -161,16 +161,16 @@ const helpers = {
 		 * @return {Promise<void>}
 		 */
 		updateGoogleApi: async ({ commit }) => {
-			RestGet({
+			restGet({
 				path: 'stats/api-status',
 				params: {
 					network: isNetwork() ? 1 : 0,
-				}
-			}).then(response => {
+				},
+			}).then((response) => {
 				if (response.data) {
 					commit('setGoogleApiStatus', response.data)
 				}
-			});
+			})
 		},
 
 		/**
@@ -188,6 +188,6 @@ const helpers = {
 			}
 		},
 	},
-};
+}
 
-export default helpers;
+export default helpers

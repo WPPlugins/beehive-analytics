@@ -14,8 +14,8 @@ namespace Beehive\Core\Modules\Google_Analytics;
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
 
-use Google_Service_Analytics;
 use Beehive\Core\Helpers\Permission;
+use Beehive\Google_Service_Analytics;
 use Beehive\Core\Utils\Abstracts\Base;
 use Beehive\Core\Modules\Google_Analytics\Views\Stats;
 use Beehive\Core\Modules\Google_Analytics\Views\Tracking;
@@ -37,6 +37,9 @@ class Analytics extends Base {
 	public function init() {
 		// Add Google Analytics auth scopes.
 		add_filter( 'beehive_google_auth_scopes', array( $this, 'auth_scopes' ) );
+
+		// Setup profiles after authentication.
+		add_action( 'beehive_google_auth_completed', array( $this, 'setup_profiles' ), 10, 3 );
 
 		// Stats menu is required only when logged in.
 		if ( Helper::instance()->can_get_stats( $this->is_network() ) ) {
@@ -84,6 +87,26 @@ class Analytics extends Base {
 		if ( Permission::user_can( 'analytics' ) || ! is_admin() ) {
 			// Most popular contents.
 			register_widget( Widgets\Popular::instance() );
+		}
+	}
+
+	/**
+	 * Update the available list of GA profiles after the authentication.
+	 *
+	 * We are prefetching this so that the users won't see empty list.
+	 *
+	 * @param bool $success Is success or fail?.
+	 * @param bool $default Did we connect using default credentials?.
+	 * @param bool $network Network flag.
+	 *
+	 * @since 3.2.0
+	 *
+	 * @return void
+	 */
+	public function setup_profiles( $success, $default, $network ) {
+		// Fetch the list of profiles.
+		if ( $success ) {
+			Data::instance()->profiles_list( $network, true );
 		}
 	}
 }

@@ -15,9 +15,9 @@ namespace Beehive\Core\Modules\Google_Auth;
 defined( 'WPINC' ) || die;
 
 use Exception;
-use Google_Service_Exception;
+use Beehive\Google_Service_Exception;
 use Beehive\Core\Utils\Abstracts\Google_API;
-use Google_Service_PeopleService as Google_People;
+use Beehive\Google_Service_PeopleService as Google_People;
 
 /**
  * Class Data

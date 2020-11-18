@@ -19,11 +19,11 @@
  * limitations under the License.
  */
 
-import apiFetch from '@wordpress/api-fetch';
+import apiFetch from '@wordpress/api-fetch'
 
 // Setup middlewares.
-apiFetch.use( apiFetch.createNonceMiddleware( window.beehiveVars.rest.nonce ) );
-apiFetch.use( apiFetch.createRootURLMiddleware( window.beehiveVars.rest.base ) );
+apiFetch.use(apiFetch.createNonceMiddleware(window.beehiveVars.rest.nonce))
+apiFetch.use(apiFetch.createRootURLMiddleware(window.beehiveVars.rest.base))
 
 /**
  * Send API rest GET request using apiFetch.
@@ -37,23 +37,21 @@ apiFetch.use( apiFetch.createRootURLMiddleware( window.beehiveVars.rest.base ) )
  *
  * @return {string}
  **/
-export function RestGet( options ) {
-	options = options || {};
+export function restGet(options) {
+	options = options || {}
 
-	options.method = 'GET';
+	options.method = 'GET'
 
 	// Add param support.
-	if ( options.params ) {
-		const urlParams = new URLSearchParams(
-			Object.entries( options.params )
-		);
+	if (options.params) {
+		const urlParams = new URLSearchParams(Object.entries(options.params))
 
-		options.path = options.path + '?' + urlParams;
+		options.path = options.path + '?' + urlParams
 	}
 
-	return apiFetch( options ).catch( error => {
-		return error;
-	} );
+	return apiFetch(options).catch((error) => {
+		return error
+	})
 }
 
 /**
@@ -65,12 +63,12 @@ export function RestGet( options ) {
  *
  * @return {string}
  **/
-export function RestPost( options ) {
-	options = options || {};
+export function restPost(options) {
+	options = options || {}
 
-	options.method = 'POST';
+	options.method = 'POST'
 
-	return apiFetch( options ).catch( error => {
-		return error;
-	} );
+	return apiFetch(options).catch((error) => {
+		return error
+	})
 }

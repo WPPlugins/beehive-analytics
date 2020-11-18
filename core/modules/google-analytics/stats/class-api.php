@@ -15,12 +15,12 @@ namespace Beehive\Core\Modules\Google_Analytics\Stats;
 defined( 'WPINC' ) || die;
 
 use Exception;
-use Google_Service_Exception;
+use Beehive\Google_Service_Exception;
 use Beehive\Core\Modules\Google_Auth;
-use Google_Service_AnalyticsReporting;
 use Beehive\Core\Utils\Abstracts\Google_API;
+use Beehive\Google_Service_AnalyticsReporting;
 use Beehive\Core\Modules\Google_Analytics\Helper;
-use Google_Service_AnalyticsReporting_GetReportsRequest;
+use Beehive\Google_Service_AnalyticsReporting_GetReportsRequest;
 
 /**
  * Class API

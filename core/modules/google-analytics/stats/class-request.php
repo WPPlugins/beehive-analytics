@@ -17,16 +17,16 @@ defined( 'WPINC' ) || die;
 use Exception;
 use Beehive\Core\Helpers\General;
 use Beehive\Core\Utils\Abstracts\Base;
-use Google_Service_AnalyticsReporting_Metric;
-use Google_Service_AnalyticsReporting_OrderBy;
 use Beehive\Core\Modules\Google_Analytics\Data;
-use Google_Service_AnalyticsReporting_Dimension;
-use Google_Service_AnalyticsReporting_DateRange;
 use Beehive\Core\Modules\Google_Analytics\Helper;
-use Google_Service_AnalyticsReporting_ReportRequest;
-use Google_Service_AnalyticsReporting_DimensionFilter;
-use Google_Service_AnalyticsReporting_MetricFilterClause;
-use Google_Service_AnalyticsReporting_DimensionFilterClause;
+use Beehive\Google_Service_AnalyticsReporting_Metric;
+use Beehive\Google_Service_AnalyticsReporting_OrderBy;
+use Beehive\Google_Service_AnalyticsReporting_Dimension;
+use Beehive\Google_Service_AnalyticsReporting_DateRange;
+use Beehive\Google_Service_AnalyticsReporting_ReportRequest;
+use Beehive\Google_Service_AnalyticsReporting_DimensionFilter;
+use Beehive\Google_Service_AnalyticsReporting_MetricFilterClause;
+use Beehive\Google_Service_AnalyticsReporting_DimensionFilterClause;
 
 /**
  * Class Request
@@ -870,7 +870,7 @@ class Request extends Base {
 		} elseif ( $days > 0 ) {
 			$this->period_dimension = 'date';
 		} else {
-			$this->period_dimension = 'hour';
+			$this->period_dimension = 'dateHour';
 		}
 
 		// Create the DateRange object.
@@ -1098,6 +1098,7 @@ class Request extends Base {
 			if ( ! empty( $profiles ) ) {
 				// Set the first item for now.
 				$account = $profiles[0]->getId();
+				// Update the settings.
 				beehive_analytics()->settings->update( 'account_id', $account, 'google', $network );
 			}
 		}

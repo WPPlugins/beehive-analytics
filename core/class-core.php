@@ -78,6 +78,7 @@ class Core extends Base {
 		Admin_View::instance()->init();
 		Controllers\Capability::instance()->init();
 		Controllers\Admin::instance()->init();
+		Controllers\Menu::instance()->init();
 		Controllers\Assets::instance()->init();
 		Controllers\Common::instance()->init();
 		Controllers\GDPR::instance()->init();
@@ -105,6 +106,9 @@ class Core extends Base {
 
 		// Google Analytics.
 		Modules\Google_Analytics\Analytics::instance()->init();
+
+		// Google Tag Manager.
+		Modules\Google_Tag_Manager\Tag_Manager::instance()->init();
 
 		/**
 		 * Action hook to execute after free modules initialization.

@@ -14,7 +14,7 @@ namespace Beehive\Core\Controllers;
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
 
-use Beehive\Core\Views\Locale;
+use Beehive\Core\Data\Locale;
 use Beehive\Core\Utils\Abstracts\Base;
 
 /**
@@ -66,19 +66,39 @@ class I18n extends Base {
 	 * @return array
 	 */
 	public function get_strings( $type ) {
-		$strings = Locale::instance()->common();
+		// Common strings.
+		$strings = Locale::common();
 
 		switch ( $type ) {
 			case 'beehive-settings':
 				// Add strings.
-				$strings['settings']   = Locale::instance()->settings();
-				$strings['onboarding'] = Locale::instance()->onboarding();
+				$strings = array_merge_recursive(
+					$strings,
+					Locale::settings(),
+					Locale::onboarding(),
+					Locale::auth_form(),
+					Locale::welcome()
+				);
+				break;
+			case 'beehive-accounts':
+				// Add strings.
+				$strings = array_merge_recursive(
+					$strings,
+					Locale::accounts(),
+					Locale::auth_form(),
+					Locale::welcome()
+				);
 				break;
 			case 'beehive-dashboard':
 				// Add strings.
-				$strings['dashboard']  = Locale::instance()->dashboard();
-				$strings['settings']   = Locale::instance()->settings();
-				$strings['onboarding'] = Locale::instance()->onboarding();
+				$strings = array_merge_recursive(
+					$strings,
+					Locale::dashboard(),
+					Locale::settings(),
+					Locale::onboarding(),
+					Locale::auth_form(),
+					Locale::welcome()
+				);
 				break;
 		}
 

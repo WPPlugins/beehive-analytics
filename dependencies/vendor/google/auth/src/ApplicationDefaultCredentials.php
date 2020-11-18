@@ -101,12 +101,14 @@ class ApplicationDefaultCredentials
      * @param array $cacheConfig configuration for the cache when it's present
      * @param CacheItemPoolInterface $cache A cache implementation, may be
      *        provided if you have one already available for use.
+     * @param string $quotaProject specifies a project to bill for access
+     *   charges associated with the request.
      * @return AuthTokenMiddleware
      * @throws DomainException if no implementation can be obtained.
      */
-    public static function getMiddleware($scope = null, callable $httpHandler = null, array $cacheConfig = null, \Beehive\Psr\Cache\CacheItemPoolInterface $cache = null)
+    public static function getMiddleware($scope = null, callable $httpHandler = null, array $cacheConfig = null, \Beehive\Psr\Cache\CacheItemPoolInterface $cache = null, $quotaProject = null)
     {
-        $creds = self::getCredentials($scope, $httpHandler, $cacheConfig, $cache);
+        $creds = self::getCredentials($scope, $httpHandler, $cacheConfig, $cache, $quotaProject);
         return new \Beehive\Google\Auth\Middleware\AuthTokenMiddleware($creds, $httpHandler);
     }
     /**
@@ -141,11 +143,13 @@ class ApplicationDefaultCredentials
             $httpHandler = \Beehive\Google\Auth\HttpHandler\HttpHandlerFactory::build($client);
         }
         if (!\is_null($jsonKey)) {
-            $jsonKey['quota_project'] = $quotaProject;
+            if ($quotaProject) {
+                $jsonKey['quota_project_id'] = $quotaProject;
+            }
             $creds = \Beehive\Google\Auth\CredentialsLoader::makeCredentials($scope, $jsonKey);
         } elseif (\Beehive\Google\Auth\Credentials\AppIdentityCredentials::onAppEngine() && !\Beehive\Google\Auth\Credentials\GCECredentials::onAppEngineFlexible()) {
             $creds = new \Beehive\Google\Auth\Credentials\AppIdentityCredentials($scope);
-        } elseif (\Beehive\Google\Auth\Credentials\GCECredentials::onGce($httpHandler)) {
+        } elseif (self::onGce($httpHandler, $cacheConfig, $cache)) {
             $creds = new \Beehive\Google\Auth\Credentials\GCECredentials(null, $scope, null, $quotaProject);
         }
         if (\is_null($creds)) {
@@ -213,7 +217,7 @@ class ApplicationDefaultCredentials
                 throw new \InvalidArgumentException('invalid value in the type field');
             }
             $creds = new \Beehive\Google\Auth\Credentials\ServiceAccountCredentials(null, $jsonKey, null, $targetAudience);
-        } elseif (\Beehive\Google\Auth\Credentials\GCECredentials::onGce($httpHandler)) {
+        } elseif (self::onGce($httpHandler, $cacheConfig, $cache)) {
             $creds = new \Beehive\Google\Auth\Credentials\GCECredentials(null, null, $targetAudience);
         }
         if (\is_null($creds)) {
@@ -231,5 +235,15 @@ class ApplicationDefaultCredentials
         $msg .= '/accounts/docs/application-default-credentials';
         $msg .= ' for more information';
         return $msg;
+    }
+    private static function onGce(callable $httpHandler = null, array $cacheConfig = null, \Beehive\Psr\Cache\CacheItemPoolInterface $cache = null)
+    {
+        $gceCacheConfig = [];
+        foreach (['lifetime', 'prefix'] as $key) {
+            if (isset($cacheConfig['gce_' . $key])) {
+                $gceCacheConfig[$key] = $cacheConfig['gce_' . $key];
+            }
+        }
+        return (new \Beehive\Google\Auth\GCECache($gceCacheConfig, $cache))->onGce($httpHandler);
     }
 }

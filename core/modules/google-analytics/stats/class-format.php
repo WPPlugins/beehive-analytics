@@ -247,11 +247,11 @@ class Format extends Base {
 				break;
 
 			// Hour.
-			case 'ga:hour':
+			case 'ga:dateHour':
 				// Create a DateTime object from the Ym format.
-				$date = \DateTime::createFromFormat( 'H', $value );
+				$date = \DateTime::createFromFormat( 'YmdH', $value );
 				// Use the d/m/Y format.
-				$value = $date->format( 'h A' );
+				$value = $date->format( 'ga, D, M j, Y' );
 				break;
 
 			// Date format.
@@ -1069,8 +1069,8 @@ class Format extends Base {
 			$dimension = 'ga:yearMonth';
 		} elseif ( isset( $data['ga:yearWeek'] ) ) {
 			$dimension = 'ga:yearWeek';
-		} elseif ( isset( $data['ga:hour'] ) ) {
-			$dimension = 'ga:hour';
+		} elseif ( isset( $data['ga:dateHour'] ) ) {
+			$dimension = 'ga:dateHour';
 		} else {
 			$dimension = 'ga:date';
 		}

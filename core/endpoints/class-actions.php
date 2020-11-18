@@ -18,6 +18,7 @@ use WP_REST_Server;
 use WP_REST_Request;
 use WP_REST_Response;
 use Beehive\Core\Helpers\Cache;
+use Beehive\Core\Controllers\Integrations;
 use Beehive\Core\Utils\Abstracts\Endpoint;
 
 /**
@@ -77,9 +78,9 @@ class Actions extends Endpoint {
 	}
 
 	/**
-	 * Get the action param and peform each actions.
+	 * Get the action param and perform each actions.
 	 *
-	 * If nework flag is set to true, the action will be
+	 * If network flag is set to true, the action will be
 	 * performed in network admin.
 	 *
 	 * @param WP_REST_Request $request Request object.

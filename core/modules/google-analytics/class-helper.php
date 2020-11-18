@@ -39,10 +39,22 @@ class Helper extends Base {
 	);
 
 	/**
+	 * List of ga settings pages.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @var array $settings_pages
+	 */
+	public static $settings_pages = array(
+		'dashboard_page_beehive-google-analytics',
+		'dashboard_page_beehive-google-analytics-network',
+	);
+
+	/**
 	 * Get the post types where we can show analytics meta box.
 	 *
 	 * Use `beehive_google_analytics_post_types` filter to add support
-	 * for anoher custom post type.
+	 * for another custom post type.
 	 *
 	 * @since 3.2.0
 	 *
@@ -81,7 +93,7 @@ class Helper extends Base {
 		$source = $this->login_source( $network );
 
 		// Network flag.
-		$network = ( 'network' === $source ? true : false );
+		$network = 'network' === $source;
 
 		// Try to get the logged in status.
 		$can = Auth_Helper::instance()->is_logged_in( $network );
@@ -170,6 +182,22 @@ class Helper extends Base {
 	}
 
 	/**
+	 * Check if current page is Google Analytics settings page.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return bool
+	 */
+	public static function is_ga_settings() {
+		// Get current screen id.
+		$current_screen = get_current_screen();
+
+		// Check if current page is our plugin ga settings page.
+		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
+		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-ga-settings' );
+	}
+
+	/**
 	 * Get the previous date data from the current period.
 	 *
 	 * @param string $from   From date.
@@ -209,5 +237,72 @@ class Helper extends Base {
 			'from' => $previous_from,
 			'to'   => $previous_to,
 		);
+	}
+
+	/**
+	 * Get the all statistics page url.
+	 *
+	 * @param bool $network Network flag.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return string
+	 */
+	public static function statistics_url( $network = false ) {
+		// Get base url.
+		$url = $network ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' );
+
+		$url = add_query_arg(
+			array(
+				'page' => 'beehive-google-analytics',
+			),
+			$url
+		);
+
+		/**
+		 * Filter to modify GA statistics url
+		 *
+		 * @param string $url     Statistics url.
+		 * @param bool   $network Network flag.
+		 *
+		 * @since 3.3.0
+		 */
+		return apply_filters( 'beehive_ga_statistics_url', $url, $network );
+	}
+
+	/**
+	 * Get the GA settings url.
+	 *
+	 * @param string $tab     Tab.
+	 * @param bool   $network Network flag.
+	 *
+	 * @since 3.3.0
+	 *
+	 * @return string
+	 */
+	public static function settings_url( $tab = 'account', $network = false ) {
+		// Get base url.
+		$url = $network ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' );
+
+		// Get page.
+		$url = add_query_arg(
+			array(
+				'page' => 'beehive-ga-settings',
+			),
+			$url
+		);
+
+		// Append tab.
+		$url = $url . '#/' . $tab;
+
+		/**
+		 * Filter to modify main url used to build GA settings url
+		 *
+		 * @param string $url     Settings URL.
+		 * @param bool   $network Network flag.
+		 *
+		 * @since 3.3.0
+		 */
+		return apply_filters( 'beehive_ga_settings_url', $url, $network );
 	}
 }

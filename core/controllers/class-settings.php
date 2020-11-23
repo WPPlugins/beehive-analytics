@@ -28,18 +28,18 @@ class Settings extends Base {
 	/**
 	 * Settings key name.
 	 *
-	 * @var string
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var string
 	 */
 	private $setting_key = 'beehive_settings';
 
 	/**
 	 * Default network settings array.
 	 *
-	 * @var array
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var array
 	 */
 	private $default_settings = array(
 		'general'      => array(
@@ -51,7 +51,8 @@ class Settings extends Base {
 			'prosites_analytics_level' => array(), // Pro Sites level to accessing analytics.
 		),
 		'tracking'     => array(
-			'code' => '', // Tracking code.
+			'code'        => '', // Tracking code.
+			'measurement' => '', // Measurement ID.
 		),
 		'permissions'  => array(
 			'roles'                  => array(), // Roles enabled for statistics.
@@ -85,33 +86,30 @@ class Settings extends Base {
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
 		),
-		'integrations' => array(
-			'active' => array(),
-		),
 	);
 
 	/**
 	 * Network settings array.
 	 *
-	 * @var array
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var array
 	 */
 	private $network_settings = array();
 
 	/**
 	 * Single site settings array.
 	 *
-	 * @var array
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var array
 	 */
 	private $settings = array();
 
 	/**
 	 * Settings constructor.
 	 *
-	 * Initialize the setttings values.
+	 * Initialize the settings values.
 	 *
 	 * @since 3.2.0
 	 */
@@ -571,7 +569,7 @@ class Settings extends Base {
 			// Now process the parent.
 			if ( isset( $child['name'] ) && in_array( $child['name'], $items, true ) ) {
 				// Increase the selected children count.
-				$selected_count++;
+				$selected_count ++;
 			}
 		}
 

@@ -115,6 +115,9 @@ class Installer extends Base {
 			// Assign capabilities.
 			$this->assign_caps();
 
+			// Show welcome.
+			$this->show_welcome();
+
 			/**
 			 * Action hook to execute after upgrade.
 			 *
@@ -136,6 +139,7 @@ class Installer extends Base {
 	 * This method is specific for multisite admin. For subsites
 	 * and single installations we use upgrade_3_2_0_single().
 	 *
+	 * @deprecated
 	 * @since 3.2.0
 	 *
 	 * @return void
@@ -267,9 +271,6 @@ class Installer extends Base {
 		if ( empty( $settings ) ) {
 			return;
 		}
-
-		// Set welcome modal.
-		beehive_analytics()->settings->update( 'show_welcome', 1, 'misc', General::is_networkwide() );
 	}
 
 	/**
@@ -309,7 +310,9 @@ class Installer extends Base {
 	 * @return string
 	 */
 	private function option_3_2( $key, $group = 'track_settings', $default = '' ) {
-		static $options         = array();
+		// Single/subsite option.
+		static $options = array();
+		// Network options.
 		static $network_options = array();
 
 		// Get old options.
@@ -517,5 +520,22 @@ class Installer extends Base {
 				$role_object->add_cap( Capability::ANALYTICS_CAP );
 			}
 		}
+	}
+
+	/**
+	 * On upgrade call this if you want to show the welcome modal.
+	 *
+	 * @since 3.3.3
+	 *
+	 * @return void
+	 */
+	private function show_welcome() {
+		// Set welcome modal.
+		beehive_analytics()->settings->update(
+			'show_welcome',
+			true,
+			'misc',
+			General::is_networkwide()
+		);
 	}
 }

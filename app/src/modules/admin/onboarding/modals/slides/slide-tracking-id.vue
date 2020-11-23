@@ -105,6 +105,13 @@ export default {
 		WhitelabelBanner,
 	},
 
+	props: {
+		canContinue: {
+			type: Boolean,
+			default: true,
+		},
+	},
+
 	data() {
 		return {
 			error: false,
@@ -158,7 +165,15 @@ export default {
 		 * @since 3.2.4
 		 */
 		slideNext() {
-			SUI.slideModal(this.$parent.modal + '-admin-tracking', null, 'next')
+			// Get next slide ID.
+			let next = this.canContinue ? '-admin-tracking' : '-finishing'
+
+			// Slide to next slide.
+			SUI.slideModal(this.$parent.modal + next, null, 'next')
+
+			if (!this.canContinue) {
+				this.$emit('submit')
+			}
 		},
 	},
 }

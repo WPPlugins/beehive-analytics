@@ -50,9 +50,9 @@ class General {
 	/**
 	 * List of plugin integration pages.
 	 *
-	 * @var array $pages
-	 *
 	 * @since 3.3.0
+	 *
+	 * @var array $pages
 	 */
 	public static $integrations_pages = array(
 		'dashboard_page_beehive-integrations',
@@ -328,5 +328,18 @@ class General {
 
 			$loaded = true;
 		}
+	}
+
+	/**
+	 * Check if a plugin is installed in WP.
+	 *
+	 * @param string $plugin Plugin file.
+	 *
+	 * @since 3.3.3
+	 *
+	 * @return bool
+	 */
+	public static function is_plugin_installed( $plugin ) {
+		return file_exists( trailingslashit( WP_PLUGIN_DIR ) . $plugin );
 	}
 }

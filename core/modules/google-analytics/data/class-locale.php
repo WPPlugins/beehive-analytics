@@ -194,10 +194,10 @@ class Locale {
 	 */
 	public static function settings() {
 		return array(
-			'title'   => array(
+			'title'       => array(
 				'google_analytics' => __( 'Google Analytics', 'ga_trans' ),
 			),
-			'notice'  => array(
+			'notice'      => array(
 				/* translators: %s: Google support doc link. */
 				'privacy_policy'             => __( 'Note: Enabling this feature requires <a href="%s" target="_blank">updating your privacy policy</a>.', 'ga_trans' ),
 				/* translators: %s: Link to statistics page. */
@@ -210,15 +210,31 @@ class Locale {
 				'no_accounts'                => __( 'You don\'t have any Google Analytics profile connected to your account. To get going, just <a href="%s" target="_blank">sign up for Google Analytics</a>.', 'ga_trans' ),
 				/* translators: %s: Link to accounts page. */
 				'authentication_required'    => __( 'To choose your profile first you need to go to the <a href="%s">Authentication</a> page and connect your Google account.', 'ga_trans' ),
+				'invalid_tracking_id'        => sprintf(
 				/* translators: %s: Google support docs link. */
-				'invalid_tracking_id'        => __( 'Whoops, looks like that\'s an invalid tracking ID. Double check you have your <a href="%s">Google tracking ID</a> and try again.', 'ga_trans' ),
+					__( 'Whoops, looks like that\'s an invalid tracking ID. Double check you have your <a href="%s" target="_blank">Google tracking ID</a> and try again.', 'ga_trans' ),
+					'https://support.google.com/analytics/answer/1032385?rd=1'
+				),
 				/* translators: %1$s: < and %2$s: >. */
 				'automatic_tracking_enabled' => __( 'You\'ve selected to automatically detect the tracking ID in the Account settings. This tracking ID is being output in the %1$shead%2$s section of your pages.', 'ga_trans' ),
+				'measurement_id'             => sprintf(
+				/* translators: %s: Google support docs link. */
+					__( 'At the moment, Google Analytics 4 API is still being perfected, but you can start collecting data and benefit from the latest innovations as they become available. To learn more about it, check out <a href="%s" target="_blank">What\'s new</a>.', 'ga_trans' ),
+					'https://blog.google/products/marketingplatform/analytics/new_google_analytics'
+				),
+				'invalid_measurement_id'     => sprintf(
+				/* translators: %s: Google support docs link. */
+					__( 'Whoops, looks like that\'s an invalid measurement ID. Double check you have your <a href="%s" target="_blank">Analytics 4 measurement ID</a> and try again.', 'ga_trans' ),
+					'https://support.google.com/analytics/answer/9310895?hl=en'
+				),
 			),
-			'error'   => array(
+			'error'       => array(
 				'tracking_id' => __( 'Please use a valid Google Analytics Tracking ID', 'ga_trans' ),
 			),
-			'label'   => array(
+			'placeholder' => array(
+				'measurement_id' => __( 'E.g: G-XXXXXXXXXX', 'ga_trans' ),
+			),
+			'label'       => array(
 				'admin_tracking'                 => __( 'Admin pages tracking', 'ga_trans' ),
 				'admin_tracking_enable'          => __( 'Enable Admin pages tracking', 'ga_trans' ),
 				'display_ad'                     => __( 'Display Advertising', 'ga_trans' ),
@@ -234,12 +250,14 @@ class Locale {
 				'tracking_statistics'            => __( 'Tracking Statistics', 'ga_trans' ),
 				'tracking_id'                    => __( 'Tracking ID', 'ga_trans' ),
 				'use_different_tracking'         => __( 'Use a different tracking ID', 'ga_trans' ),
+				'analytics_4'                    => __( 'Analytics 4', 'ga_trans' ),
+				'measurement_id'                 => __( 'Measurement ID', 'ga_trans' ),
 			),
-			'button'  => array(),
-			'tooltip' => array(
+			'button'      => array(),
+			'tooltip'     => array(
 				'tracking_only' => __( 'Note: This will only feed data to Google, to view analytics in your Dashboard you\'ll need to authenticate your account on the Settings tab.', 'ga_trans' ),
 			),
-			'desc'    => array(
+			'desc'        => array(
 				'admin_tracking'        => __( 'When enabled, the activity in the wp-admin area will be tracked and included in statistics. By default, only the activity on the front-end pages of your site are tracked.', 'ga_trans' ),
 				/* translators: %s: Google support docs link. */
 				'display_ad'            => __( 'Enable support for Google\'s Display Advertising and get additional demographic and interest reports. You can read more about it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
@@ -251,9 +269,13 @@ class Locale {
 				'account_not_here'      => __( 'Site not here? Try logging into another account above!', 'ga_trans' ),
 				'network_tracking'      => __( 'Copy and paste your Google Analytics tracking ID to add it to your website. Note: This tracking code will track your whole network. To track subsites, you need to add the tracking code separately for each one.', 'ga_trans' ),
 				'tracking_statistics'   => __( 'Copy and paste your Google Analytics tracking ID to add it to your website.', 'ga_trans' ),
+				'tracking_id_help'      => sprintf(
 				/* translators: %s: Google support docs link. */
-				'tracking_id_help'      => __( 'Having trouble finding your tracking code? You can grab it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
+					__( 'Having trouble finding your tracking code? You can grab it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
+					'https://support.google.com/analytics/answer/1032385?rd=1'
+				),
 				'tracking_id_inherited' => __( 'Note: Currently your statistics are provided from network wide tracking code. You can increase stats accuracy by logging in and configuring your own profile.', 'ga_trans' ),
+				'analytics_4'           => __( 'Copy and paste your Google Analytics Measurement ID to add it to your website. Note: The new Google Analytics 4 is now the default experience for all new properties.', 'ga_trans' ),
 			),
 		);
 	}

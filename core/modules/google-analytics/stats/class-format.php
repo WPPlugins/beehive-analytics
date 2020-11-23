@@ -370,7 +370,7 @@ class Format extends Base {
 
 		$text = $use_title ? $title : $path;
 
-		return "<a href=\"{$url}\" target=\"_blank\" title=\"$title ($url)\">{$text}</a>";
+		return '<a href="' . esc_url( $url ) . '" target="_blank" title="' . esc_attr( $title ) . '(' . esc_url( $url ) . ')">' . esc_attr( $text ) . '</a>';
 	}
 
 	/**

@@ -125,7 +125,11 @@ export default {
 		 * @returns {boolean}
 		 */
 		isSelected() {
-			return this.selectedItems && this.selectedItems.includes(this.child)
+			let items = Array.isArray(this.selectedItems)
+				? this.selectedItems
+				: []
+
+			return items && items.includes(this.child)
 		},
 
 		/**
@@ -136,7 +140,11 @@ export default {
 		 * @returns {boolean}
 		 */
 		isDisabled() {
-			return this.disabledItems && this.disabledItems.includes(this.child)
+			let items = Array.isArray(this.disabledItems)
+				? this.disabledItems
+				: []
+
+			return items && items.includes(this.child)
 		},
 	},
 

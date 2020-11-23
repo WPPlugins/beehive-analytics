@@ -382,16 +382,15 @@ class Locale {
 	public static function welcome() {
 		return array(
 			'title' => array(
-				'new_welcome_title' => __( 'New: Google Tag Manager', 'ga_trans' ),
-			),
-			'label' => array(
-				'new_container_id' => __( 'Container ID', 'ga_trans' ),
-				'new_variables'    => __( 'Variables', 'ga_trans' ),
+				'new_welcome_title' => __( 'New: Analytics 4 property!', 'ga_trans' ),
 			),
 			'desc'  => array(
-				'new_welcome_desc' => __( 'With Beehive\'s new integrated Google Tag Manager feature, you can easily activate it on your website and start tracking and managing your tags using the Tag Manager interface.', 'ga_trans' ),
-				'new_container_id' => __( 'Placing the Container ID on your website can be done easily using copy/paste.', 'ga_trans' ),
-				'new_variables'    => __( 'Assign predefined and customizable variables to the data layer to simplify and automate your tags in Google Tag Manager.', 'ga_trans' ),
+				'new_welcome_desc'  => __( 'Beehive\'s new integrated Google Analytics 4 feature will allow you to start gathering data and benefit from the latest innovations as they become available, while keeping your current implementation intact. The new Google Analytics 4 is now the default experience for all new properties, so let’s get ready for the next generation of Analytics innovation!', 'ga_trans' ),
+				'new_welcome_desc2' => sprintf(
+				/* translators: %s: Link to GA4 page. */
+					__( 'To learn more about it, check out <a href="%s" target="_blank">What\'s new</a>.', 'ga_trans' ),
+					'https://blog.google/products/marketingplatform/analytics/new_google_analytics'
+				),
 			),
 		);
 	}

@@ -205,6 +205,19 @@ export function isValidGAID(id) {
 }
 
 /**
+ * Check if the tracking ID is in valid GA4 format.
+ *
+ * @param {string} id Tracking ID.
+ *
+ * @since 3.3.3
+ *
+ * @return {boolean}
+ */
+export function isValidGA4ID(id) {
+	return /^g-[a-zA-Z0-9]{8,10}$/i.test(id)
+}
+
+/**
  * Check if a stats item can be viewed by current user.
  *
  * This can be checked only in Statistics and Dashboard

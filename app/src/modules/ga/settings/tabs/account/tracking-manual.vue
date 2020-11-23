@@ -22,23 +22,11 @@
 			</span>
 			<span
 				class="sui-description"
-				v-html="
-					sprintf(
-						this.$i18n.desc.tracking_id_help,
-						'https://support.google.com/analytics/answer/1032385?rd=1'
-					)
-				"
+				v-html="this.$i18n.desc.tracking_id_help"
 			></span>
 		</div>
 		<sui-notice v-if="error" type="error">
-			<p
-				v-html="
-					sprintf(
-						$i18n.notice.invalid_tracking_id,
-						'https://support.google.com/analytics/answer/1032385?rd=1'
-					)
-				"
-			></p>
+			<p v-html="$i18n.notice.invalid_tracking_id"></p>
 		</sui-notice>
 	</fragment>
 </template>

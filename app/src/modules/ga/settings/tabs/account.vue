@@ -78,9 +78,26 @@
 					<tracking-automatic v-if="showAutoTracking" />
 					<!-- Show manual tracking -->
 					<tracking-manual
-						:error="error"
 						v-else
-						@validation="validation"
+						:error="error.tracking"
+						@validation="trackingValidation"
+					/>
+				</div>
+			</div>
+
+			<div class="sui-box-settings-row">
+				<div class="sui-box-settings-col-1">
+					<span class="sui-settings-label">
+						{{ $i18n.label.analytics_4 }}
+					</span>
+					<span class="sui-description">
+						{{ $i18n.desc.analytics_4 }}
+					</span>
+				</div>
+				<div class="sui-box-settings-col-2">
+					<measurement
+						:error="error.measurement"
+						@validation="measurementValidation"
 					/>
 				</div>
 			</div>
@@ -90,11 +107,12 @@
 </template>
 
 <script>
-import { isValidGAID } from '@/helpers/utils'
+import Measurement from './account/measurement'
 import SuiNotice from '@/components/sui/sui-notice'
 import TrackingManual from './account/tracking-manual'
 import BoxHeader from '@/components/elements/box-header'
 import BoxFooter from '@/components/elements/box-footer'
+import { isValidGAID, isValidGA4ID } from '@/helpers/utils'
 import TrackingAutomatic from './account/tracking-automatic'
 import ProfilesConnected from './account/profiles-connected'
 import ProfilesDisconnected from './account/profiles-disconnected'
@@ -106,6 +124,7 @@ export default {
 		BoxHeader,
 		BoxFooter,
 		SuiNotice,
+		Measurement,
 		TrackingManual,
 		TrackingAutomatic,
 		ProfilesConnected,
@@ -121,8 +140,14 @@ export default {
 
 	data() {
 		return {
-			error: false,
-			valid: true,
+			error: {
+				tracking: false,
+				measurement: false,
+			},
+			valid: {
+				tracking: true,
+				measurement: true,
+			},
 		}
 	},
 
@@ -205,11 +230,13 @@ export default {
 		 */
 		showTrackingNotice() {
 			let trackId = this.getOption('code', 'tracking', '')
+			let measurementId = this.getOption('measurement', 'tracking', '')
 			let autoTrack = this.getOption('auto_track', 'google')
 			let autoTrackId = this.getOption('auto_track', 'misc', '')
 
 			return (
 				('' !== trackId && isValidGAID(trackId)) ||
+				('' !== measurementId && isValidGA4ID(measurementId)) ||
 				(autoTrack && '' !== autoTrackId && isValidGAID(autoTrackId))
 			)
 		},
@@ -223,11 +250,26 @@ export default {
 		 *
 		 * @since 3.2.4
 		 */
-		validation(data) {
-			this.valid = data.valid
+		trackingValidation(data) {
+			this.valid.tracking = data.valid
 
-			if (this.valid) {
-				this.error = false
+			if (data.valid) {
+				this.error.tracking = false
+			}
+		},
+
+		/**
+		 * On tracking code validation process.
+		 *
+		 * @param {boolean} valid Validation status.
+		 *
+		 * @since 3.3.3
+		 */
+		measurementValidation(valid) {
+			this.valid.measurement = valid
+
+			if (valid) {
+				this.error.measurement = false
 			}
 		},
 
@@ -239,13 +281,17 @@ export default {
 		 * @since 3.2.4
 		 */
 		formSubmit(tab) {
-			if (this.valid) {
-				this.error = false
+			if (this.valid.tracking && this.valid.measurement) {
+				this.error = {
+					tracking: false,
+					measurement: false,
+				}
 
 				// Save settings.
 				this.$emit('submit')
 			} else {
-				this.error = true
+				this.error.tracking = !this.valid.tracking
+				this.error.measurement = !this.valid.measurement
 			}
 		},
 	},

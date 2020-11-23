@@ -83,10 +83,13 @@ class Assets extends Base {
 
 		// Register all styles.
 		foreach ( $styles as $handle => $data ) {
+			// Get the source full url.
+			$src = empty( $data['external'] ) ? BEEHIVE_URL . 'app/assets/css/' . $data['src'] : $data['src'];
+
 			// Register custom videos scripts.
 			wp_register_style(
 				$handle,
-				BEEHIVE_URL . 'app/assets/css/' . $data['src'],
+				$src,
 				empty( $data['deps'] ) ? array() : $data['deps'],
 				empty( $data['version'] ) ? BEEHIVE_VERSION : $data['version'],
 				empty( $data['media'] ) ? false : true
@@ -112,10 +115,13 @@ class Assets extends Base {
 
 		// Register all available scripts.
 		foreach ( $scripts as $handle => $data ) {
+			// Get the source full url.
+			$src = empty( $data['external'] ) ? BEEHIVE_URL . 'app/assets/js/' . $data['src'] : $data['src'];
+
 			// Register custom videos scripts.
 			wp_register_script(
 				$handle,
-				BEEHIVE_URL . 'app/assets/js/' . $data['src'],
+				$src,
 				empty( $data['deps'] ) ? array() : $data['deps'],
 				empty( $data['version'] ) ? BEEHIVE_VERSION : $data['version'],
 				isset( $data['footer'] ) ? $data['footer'] : true

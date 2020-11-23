@@ -5,6 +5,7 @@
 		<!-- Show profiles dropdown -->
 		<profiles
 			id="beehive-onboarding-google-account-id"
+			parent-element="beehive-onboarding-setup-account"
 			:label="$i18n.label.choose_account"
 			:show-desc="false"
 		/>

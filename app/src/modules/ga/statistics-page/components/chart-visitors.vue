@@ -11,9 +11,9 @@
 				:tabindex="tabIndex(name)"
 				@click="changeTab(name)"
 			>
-				<span class="beehive-tab-title" aria-hidden="true">{{
-					getTitle(name)
-				}}</span>
+				<span class="beehive-tab-title" aria-hidden="true">
+					{{ getTitle(name) }}
+				</span>
 
 				<span class="beehive-tab-value-wrap" aria-hidden="true">
 					<span
@@ -21,9 +21,9 @@
 						v-if="'bounce_rates' === name"
 						>{{ item.value }}%</span
 					>
-					<span class="beehive-tab-value" v-else>{{
-						item.value
-					}}</span>
+					<span class="beehive-tab-value" v-else>
+						{{ item.value }}
+					</span>
 
 					<span
 						class="beehive-tab-trend beehive-green"
@@ -667,20 +667,7 @@ export default {
 				return
 			}
 
-			if (this.compare) {
-				// Add previous data to dataset.
-				this.chartOptions.tooltips = this.htmlTooltipOptions
-				this.chartData.datasets.push(this.getPrevPeriodDataSet)
-			} else if (this.chartData.datasets.length > 1) {
-				// Remove previous data.
-				this.chartOptions.tooltips = this.defaultTooltipOptions
-				this.chartData.datasets.splice(1, 1)
-			}
-
-			// Now update the chart.
-			this.$root.$emit('updateLineChart', {
-				chart: this.chartId,
-			})
+			this.changeStatsChart()
 		},
 
 		/**

@@ -24,6 +24,7 @@ export default {
 		'descriptionId',
 		'placeholder',
 		'disabled',
+		'parentElement',
 	],
 
 	mounted() {
@@ -57,12 +58,19 @@ export default {
 
 			options = options || this.options
 
+			let settings = {
+				placeholder: this.placeholder,
+				dropdownCssClass: 'sui-select-dropdown',
+				data: options,
+			}
+
+			// If parent element id is set.
+			if (this.parentElement) {
+				settings['dropdownParent'] = jQuery('#' + this.parentElement)
+			}
+
 			jQuery('#' + this.id)
-				.SUIselect2({
-					placeholder: this.placeholder,
-					dropdownCssClass: 'sui-select-dropdown',
-					data: options,
-				})
+				.SUIselect2(settings)
 				.on('change', function () {
 					self.$emit('input', this.value)
 				})

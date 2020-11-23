@@ -6,6 +6,7 @@
 			:options="getAccounts"
 			:placeholder="getPlaceholder"
 			:disabled="isEmpty"
+			:parent-element="parentElement"
 			v-model="account"
 		/>
 		<span v-if="showDesc" class="sui-description">
@@ -34,6 +35,10 @@ export default {
 		showDesc: {
 			type: Boolean,
 			default: true,
+		},
+		parentElement: {
+			type: String,
+			default: '',
 		},
 	},
 

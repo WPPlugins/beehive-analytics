@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License (Version 2 - GPLv2).
 msgid ""
 msgstr ""
-"Project-Id-Version: Beehive Pro 3.3.2\n"
+"Project-Id-Version: Beehive Pro 3.3.4\n"
 "Report-Msgid-Bugs-To: https://wpmudev.org\n"
-"POT-Creation-Date: 2020-10-26 05:43:49+00:00\n"
+"POT-Creation-Date: 2020-11-23 05:25:15+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -606,17 +606,17 @@ msgid "URI redirect copied to clipboard."
 msgstr ""
 
 #: core/data/class-locale.php:249
-#: core/modules/google-analytics/data/class-locale.php:219
+#: core/modules/google-analytics/data/class-locale.php:232
 msgid "Please use a valid Google Analytics Tracking ID"
 msgstr ""
 
 #: core/data/class-locale.php:252
-#: core/modules/google-analytics/data/class-locale.php:222
+#: core/modules/google-analytics/data/class-locale.php:238
 msgid "Admin pages tracking"
 msgstr ""
 
 #: core/data/class-locale.php:253
-#: core/modules/google-analytics/data/class-locale.php:223
+#: core/modules/google-analytics/data/class-locale.php:239
 msgid "Enable Admin pages tracking"
 msgstr ""
 
@@ -650,7 +650,7 @@ msgid "Network-wide Tracking ID"
 msgstr ""
 
 #: core/data/class-locale.php:262
-#: core/modules/google-analytics/data/class-locale.php:235
+#: core/modules/google-analytics/data/class-locale.php:251
 msgid "Tracking ID"
 msgstr ""
 
@@ -872,7 +872,7 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: core/data/class-locale.php:354 core/data/class-locale.php:389
+#: core/data/class-locale.php:354
 #: core/modules/google-tag-manager/data/class-locale.php:97
 msgid "Variables"
 msgstr ""
@@ -931,31 +931,23 @@ msgid ""
 msgstr ""
 
 #: core/data/class-locale.php:385
-msgid "New: Google Tag Manager"
+msgid "New: Analytics 4 property!"
 msgstr ""
 
 #: core/data/class-locale.php:388
-#: core/modules/google-tag-manager/data/class-locale.php:64
-msgid "Container ID"
+msgid ""
+"Beehive's new integrated Google Analytics 4 feature will allow you to start "
+"gathering data and benefit from the latest innovations as they become "
+"available, while keeping your current implementation intact. The new Google "
+"Analytics 4 is now the default experience for all new properties, so let’s "
+"get ready for the next generation of Analytics innovation!"
 msgstr ""
 
-#: core/data/class-locale.php:392
+#: core/data/class-locale.php:391
+#. translators: %s: Link to GA4 page.
 msgid ""
-"With Beehive's new integrated Google Tag Manager feature, you can easily "
-"activate it on your website and start tracking and managing your tags using "
-"the Tag Manager interface."
-msgstr ""
-
-#: core/data/class-locale.php:393
-msgid ""
-"Placing the Container ID on your website can be done easily using "
-"copy/paste."
-msgstr ""
-
-#: core/data/class-locale.php:394
-msgid ""
-"Assign predefined and customizable variables to the data layer to simplify "
-"and automate your tags in Google Tag Manager."
+"To learn more about it, check out <a href=\"%s\" target=\"_blank\">What's "
+"new</a>."
 msgstr ""
 
 #: core/endpoints/class-actions.php:62
@@ -1357,14 +1349,14 @@ msgid ""
 "href=\"%s\">Authentication</a> page and connect your Google account."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:214
+#: core/modules/google-analytics/data/class-locale.php:215
 #. translators: %s: Google support docs link.
 msgid ""
 "Whoops, looks like that's an invalid tracking ID. Double check you have "
-"your <a href=\"%s\">Google tracking ID</a> and try again."
+"your <a href=\"%s\" target=\"_blank\">Google tracking ID</a> and try again."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:216
+#: core/modules/google-analytics/data/class-locale.php:219
 #. translators: %1$s: < and %2$s: >.
 msgid ""
 "You've selected to automatically detect the tracking ID in the Account "
@@ -1372,65 +1364,94 @@ msgid ""
 "your pages."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:224
-msgid "Display Advertising"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:225
-msgid "Enable Display Advertising Support"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:226
-msgid "IP Anonymization"
+#: core/modules/google-analytics/data/class-locale.php:222
+#. translators: %s: Google support docs link.
+msgid ""
+"At the moment, Google Analytics 4 API is still being perfected, but you can "
+"start collecting data and benefit from the latest innovations as they "
+"become available. To learn more about it, check out <a href=\"%s\" "
+"target=\"_blank\">What's new</a>."
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:227
-msgid "Enable IP Anonymization"
+#. translators: %s: Google support docs link.
+msgid ""
+"Whoops, looks like that's an invalid measurement ID. Double check you have "
+"your <a href=\"%s\" target=\"_blank\">Analytics 4 measurement ID</a> and "
+"try again."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:228
-#: core/modules/google-analytics/data/class-locale.php:230
-msgid "Force on sub-sites tracking"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:229
-msgid "Whole network tracking"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:231
-msgid "Pro Site Permissions"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:232
-msgid "Analytics profile"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:233
-msgid "Network Tracking"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:234
-msgid "Tracking Statistics"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:236
-msgid "Use a different tracking ID"
+#: core/modules/google-analytics/data/class-locale.php:235
+msgid "E.g: G-XXXXXXXXXX"
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:240
+msgid "Display Advertising"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:241
+msgid "Enable Display Advertising Support"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:242
+msgid "IP Anonymization"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:243
+msgid "Enable IP Anonymization"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:244
+#: core/modules/google-analytics/data/class-locale.php:246
+msgid "Force on sub-sites tracking"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:245
+msgid "Whole network tracking"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:247
+msgid "Pro Site Permissions"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:248
+msgid "Analytics profile"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:249
+msgid "Network Tracking"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:250
+msgid "Tracking Statistics"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:252
+msgid "Use a different tracking ID"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:253
+msgid "Analytics 4"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:254
+msgid "Measurement ID"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:258
 msgid ""
 "Note: This will only feed data to Google, to view analytics in your "
 "Dashboard you'll need to authenticate your account on the Settings tab."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:243
+#: core/modules/google-analytics/data/class-locale.php:261
 msgid ""
 "When enabled, the activity in the wp-admin area will be tracked and "
 "included in statistics. By default, only the activity on the front-end "
 "pages of your site are tracked."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:245
+#: core/modules/google-analytics/data/class-locale.php:263
 #. translators: %s: Google support docs link.
 msgid ""
 "Enable support for Google's Display Advertising and get additional "
@@ -1438,20 +1459,20 @@ msgid ""
 "target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:247
+#: core/modules/google-analytics/data/class-locale.php:265
 #. translators: %s: Google support docs link.
 msgid ""
 "When enabled, visitor IP address will be <a href=\"%s\" "
 "target=\"_blank\">anonymized</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:248
+#: core/modules/google-analytics/data/class-locale.php:266
 msgid ""
 "We see you have Pro Sites active. Choose which levels you want to access "
 "analytics."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:249
+#: core/modules/google-analytics/data/class-locale.php:267
 msgid ""
 "To view analytics data in your Dashboard area, you need to connect and "
 "authenticate a Google Analytics account. Alternately, you can add a "
@@ -1459,39 +1480,46 @@ msgid ""
 "to view the data here."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:250
+#: core/modules/google-analytics/data/class-locale.php:268
 msgid ""
 "Authenticate with Google to connect your analytics profile and begin "
 "feeding analytics in your WordPress Dashboard."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:251
+#: core/modules/google-analytics/data/class-locale.php:269
 msgid "Site not here? Try logging into another account above!"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:252
+#: core/modules/google-analytics/data/class-locale.php:270
 msgid ""
 "Copy and paste your Google Analytics tracking ID to add it to your website. "
 "Note: This tracking code will track your whole network. To track subsites, "
 "you need to add the tracking code separately for each one."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:253
+#: core/modules/google-analytics/data/class-locale.php:271
 msgid "Copy and paste your Google Analytics tracking ID to add it to your website."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:255
+#: core/modules/google-analytics/data/class-locale.php:274
 #. translators: %s: Google support docs link.
 msgid ""
 "Having trouble finding your tracking code? You can grab it <a href=\"%s\" "
 "target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:256
+#: core/modules/google-analytics/data/class-locale.php:277
 msgid ""
 "Note: Currently your statistics are provided from network wide tracking "
 "code. You can increase stats accuracy by logging in and configuring your "
 "own profile."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:278
+msgid ""
+"Copy and paste your Google Analytics Measurement ID to add it to your "
+"website. Note: The new Google Analytics 4 is now the default experience for "
+"all new properties."
 msgstr ""
 
 #: core/modules/google-analytics/endpoints/class-stats.php:84
@@ -1619,6 +1647,10 @@ msgstr ""
 msgid ""
 "Google Tag Manager will no longer be installed on your website. Are you "
 "sure you want to deactivate it?"
+msgstr ""
+
+#: core/modules/google-tag-manager/data/class-locale.php:64
+msgid "Container ID"
 msgstr ""
 
 #: core/modules/google-tag-manager/data/class-locale.php:65
@@ -1801,7 +1833,7 @@ msgid ""
 msgstr ""
 
 #: core/modules/google-tag-manager/data/class-locale.php:141
-#: core/modules/google-tag-manager/data/class-locale.php:154
+#: core/modules/google-tag-manager/data/class-locale.php:160
 msgid "Enable this to include a dataLayer event after a successful form submission."
 msgstr ""
 
@@ -1812,50 +1844,78 @@ msgid ""
 "will  include a dataLayer event after a successful form submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:144
-msgid "Enable this to include a dataLayer event after a successful poll submission."
+#: core/modules/google-tag-manager/data/class-locale.php:145
+#. translators: %s: Link to Forminator.
+msgid ""
+"<a href=\"%s\">Activate Forminator</a> to enable. This will  include a "
+"dataLayer event after a successful form submission."
 msgstr ""
 
 #: core/modules/google-tag-manager/data/class-locale.php:146
+msgid "Enable this to include a dataLayer event after a successful poll submission."
+msgstr ""
+
+#: core/modules/google-tag-manager/data/class-locale.php:148
 #. translators: %s: Link to plugins page.
 msgid ""
 "<a href=\"%s\">Update Forminator</a> to enable. This will  include a "
 "dataLayer event after a successful poll submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:148
+#: core/modules/google-tag-manager/data/class-locale.php:150
+#. translators: %s: Link to plugins page.
+msgid ""
+"<a href=\"%s\">Activate Forminator</a> to enable. This will  include a "
+"dataLayer event after a successful poll submission."
+msgstr ""
+
+#: core/modules/google-tag-manager/data/class-locale.php:152
 #. translators: %s: Link to Forminator.
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Install Forminator</a> to enable. This "
 "will  include a dataLayer event after a successful poll submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:149
+#: core/modules/google-tag-manager/data/class-locale.php:153
 msgid "Enable this to include a dataLayer event after a successful quiz submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:151
+#: core/modules/google-tag-manager/data/class-locale.php:155
 #. translators: %s: Link to plugins page.
 msgid ""
 "<a href=\"%s\">Update Forminator</a> to enable. This will include a "
 "dataLayer event after a successful quiz submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:153
+#: core/modules/google-tag-manager/data/class-locale.php:157
+#. translators: %s: Link to plugins page.
+msgid ""
+"<a href=\"%s\">Activate Forminator</a> to enable. This will include a "
+"dataLayer event after a successful quiz submission."
+msgstr ""
+
+#: core/modules/google-tag-manager/data/class-locale.php:159
 #. translators: %s: Link to Forminator.
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Install Forminator</a> to enable. This "
 "will include a dataLayer event after a successful quiz submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:156
+#: core/modules/google-tag-manager/data/class-locale.php:162
 #. translators: %s: Link to Hustle.
 msgid ""
 "<a href=\"%s\" target=\"_blank\">Install Hustle</a> to enable. This will "
 "include a dataLayer event after a successful form submission."
 msgstr ""
 
-#: core/modules/google-tag-manager/data/class-locale.php:160
+#: core/modules/google-tag-manager/data/class-locale.php:164
+#. translators: %s: Link to Hustle.
+msgid ""
+"<a href=\"%s\">Activate Hustle</a> to enable. This will include a dataLayer "
+"event after a successful form submission."
+msgstr ""
+
+#: core/modules/google-tag-manager/data/class-locale.php:168
 #. translators: %s: Link to GTM account setup page.
 msgid ""
 "Google Tag Manager has not been added to your website yet. You can easily "
@@ -1904,9 +1964,7 @@ msgid "Last year"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
-msgid ""
-"http://premium.wpmudev.org/project/google-analytics-for-wordpress-mu-"
-"sitewide-and-single-blog-solution/"
+msgid "https://premium.wpmudev.org/project/beehive-analytics-pro/"
 msgstr ""
 
 #. Description of the plugin/theme

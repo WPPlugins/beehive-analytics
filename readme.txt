@@ -1,6 +1,6 @@
 === Beehive Analytics - Google Analytics Dashboard ===
 Plugin Name: Beehive Analytics - Google Analytics Dashboard
-Version: 3.3.2
+Version: 3.3.4
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
 Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
 Author URI: https://premium.wpmudev.org/
@@ -9,7 +9,7 @@ Contributors: WPMUDEV, WebFactory
 Requires at least: 4.6
 Tested up to: 5.5
 Requires PHP: 5.4
-Stable tag: 3.3.2
+Stable tag: 3.3.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -125,6 +125,24 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 == Changelog ==
 
+= 3.3.4 ( 2020-11-19 ) =
+
+- New: GA4 measurement ID support.
+- Enhance: Improvements in GTM integrations.
+- Enhance: Remove links from comments.
+- Enhance: Remove unused settings from onboarding modal.
+- Fix: Search is not working in onboarding modal profile selector.
+- Fix: Can't scroll after onboarding is closed.
+- Fix: In some setup, onboarding modal is showing even after closing it.
+- Fix: Beehive logo is not hidden when whitelabel feature is enabled.
+- Fix: Comparison graph is not showing on first period change.
+- Fix: Permission settings are broken after upgrade.
+- Fix: Fatal error after upgrade.
+
+= 3.3.3 ( 2020-11-11 ) =
+
+- Fix: Security vulnerability
+
 = 3.3.2 ( 2020-10-22 ) =
 
 - New: Show redirect URIs for Google API project.
@@ -198,6 +216,7 @@ Beehive includes tools that make it easy for you to comply with data protection 
 - Enhance: Store plugin version in subsites for the upgrade process.
 - Enhance: Merged reports and permission settings.
 - Fix: Domain mapping support.
+
 
 [Changelog for previous versions](https://premium.wpmudev.org/project/beehive-analytics-pro/#view-changelog).
 

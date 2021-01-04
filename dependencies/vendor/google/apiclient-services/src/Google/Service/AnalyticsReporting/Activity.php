@@ -88,14 +88,14 @@ class Google_Service_AnalyticsReporting_Activity extends \Beehive\Google_Collect
         return $this->channelGrouping;
     }
     /**
-     * @param Google_Service_AnalyticsReporting_CustomDimension
+     * @param Google_Service_AnalyticsReporting_CustomDimension[]
      */
     public function setCustomDimension($customDimension)
     {
         $this->customDimension = $customDimension;
     }
     /**
-     * @return Google_Service_AnalyticsReporting_CustomDimension
+     * @return Google_Service_AnalyticsReporting_CustomDimension[]
      */
     public function getCustomDimension()
     {

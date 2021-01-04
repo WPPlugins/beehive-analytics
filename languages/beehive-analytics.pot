@@ -1,14 +1,14 @@
-# Copyright (C) 2020 WPMU DEV
+# Copyright (C) 2021 WPMU DEV
 # This file is distributed under the GNU General Public License (Version 2 - GPLv2).
 msgid ""
 msgstr ""
-"Project-Id-Version: Beehive Pro 3.3.4\n"
+"Project-Id-Version: Beehive Pro 3.3.6\n"
 "Report-Msgid-Bugs-To: https://wpmudev.org\n"
-"POT-Creation-Date: 2020-11-23 05:25:15+00:00\n"
+"POT-Creation-Date: 2021-01-04 08:57:34+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2020-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2021-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
@@ -21,7 +21,7 @@ msgstr ""
 msgid "Maximum number of posts to show:"
 msgstr ""
 
-#: core/controllers/class-admin.php:129 core/controllers/class-menu.php:237
+#: core/controllers/class-admin.php:129 core/controllers/class-menu.php:155
 #: core/data/class-locale.php:76 core/data/class-locale.php:114
 msgid "Settings"
 msgstr ""
@@ -96,28 +96,23 @@ msgid ""
 "is processed in such a way that visitors cannot be identified."
 msgstr ""
 
-#: core/controllers/class-menu.php:125 core/controllers/class-menu.php:126
-#: core/data/class-locale.php:133 core/data/class-locale.php:332
-msgid "Statistics"
-msgstr ""
-
-#: core/controllers/class-menu.php:180
+#: core/controllers/class-menu.php:110
 msgid "Beehive Dashboard"
 msgstr ""
 
-#: core/controllers/class-menu.php:181 core/data/class-locale.php:331
+#: core/controllers/class-menu.php:111 core/data/class-locale.php:344
 msgid "Dashboard"
 msgstr ""
 
-#: core/controllers/class-menu.php:203
+#: core/controllers/class-menu.php:133
 msgid "Beehive Accounts"
 msgstr ""
 
-#: core/controllers/class-menu.php:204 core/data/class-locale.php:185
+#: core/controllers/class-menu.php:134 core/data/class-locale.php:198
 msgid "Accounts"
 msgstr ""
 
-#: core/controllers/class-menu.php:236
+#: core/controllers/class-menu.php:154
 msgid "Beehive Settings"
 msgstr ""
 
@@ -254,7 +249,7 @@ msgstr ""
 msgid "Open options"
 msgstr ""
 
-#: core/data/class-locale.php:90 core/data/class-locale.php:191
+#: core/data/class-locale.php:90 core/data/class-locale.php:204
 msgid "Authorize"
 msgstr ""
 
@@ -278,121 +273,149 @@ msgstr ""
 msgid "E.g: UA-XXXXXXXXX-X"
 msgstr ""
 
-#: core/data/class-locale.php:115 core/data/class-locale.php:121
+#: core/data/class-locale.php:115 core/data/class-locale.php:122
 msgid "Permissions"
 msgstr ""
 
-#: core/data/class-locale.php:116 core/data/class-locale.php:120
+#: core/data/class-locale.php:116
+msgid "Data & Settings"
+msgstr ""
+
+#: core/data/class-locale.php:117 core/data/class-locale.php:121
 msgid "Tracking Settings"
 msgstr ""
 
-#: core/data/class-locale.php:117
+#: core/data/class-locale.php:118
 msgid "Add user"
 msgstr ""
 
-#: core/data/class-locale.php:125
+#: core/data/class-locale.php:126
 msgid "Set custom capability"
 msgstr ""
 
-#: core/data/class-locale.php:129
+#: core/data/class-locale.php:130
 msgid "Roles"
 msgstr ""
 
-#: core/data/class-locale.php:130
+#: core/data/class-locale.php:131
 msgid "Capabilities"
 msgstr ""
 
-#: core/data/class-locale.php:131
+#: core/data/class-locale.php:132
 msgid "User Role"
 msgstr ""
 
-#: core/data/class-locale.php:132
+#: core/data/class-locale.php:133
 msgid "Custom Users"
 msgstr ""
 
-#: core/data/class-locale.php:134
-#: core/modules/google-analytics/class-admin.php:161
-msgid "Google Analytics Settings"
+#: core/data/class-locale.php:134 core/data/class-locale.php:345
+#: core/modules/google-analytics/data/class-locale.php:139
+msgid "Statistics"
 msgstr ""
 
 #: core/data/class-locale.php:135
-msgid "Dashboard Analytics"
+msgid "Google Analytics Settings"
 msgstr ""
 
 #: core/data/class-locale.php:136
-msgid "Custom Capability"
+msgid "Dashboard Analytics"
 msgstr ""
 
 #: core/data/class-locale.php:137
-msgid "Administrator"
+msgid "Custom Capability"
 msgstr ""
 
 #: core/data/class-locale.php:138
-msgid "Network Administrator"
+msgid "Administrator"
 msgstr ""
 
 #: core/data/class-locale.php:139
-msgid "Connected Google Account"
+msgid "Network Administrator"
 msgstr ""
 
 #: core/data/class-locale.php:140
-msgid "Allow sub-site admins to override these permissions."
+msgid "Connected Google Account"
 msgstr ""
 
 #: core/data/class-locale.php:141
-msgid "Users who don’t have access to settings"
+msgid "Allow sub-site admins to override these permissions."
 msgstr ""
 
 #: core/data/class-locale.php:142
-msgid "Users who have access to settings"
+msgid "Users who don’t have access to settings"
 msgstr ""
 
 #: core/data/class-locale.php:143
-msgid "Search users"
+msgid "Users who have access to settings"
 msgstr ""
 
 #: core/data/class-locale.php:144
+msgid "Search users"
+msgstr ""
+
+#: core/data/class-locale.php:145
 msgid "Type Username"
 msgstr ""
 
+#: core/data/class-locale.php:146
+msgid "Uninstallation"
+msgstr ""
+
 #: core/data/class-locale.php:147
-msgid "Processing"
+msgid "Reset Settings"
 msgstr ""
 
 #: core/data/class-locale.php:148
-msgid "Exclude"
+msgid "Preserve"
 msgstr ""
 
-#: core/data/class-locale.php:149
-msgid "Include"
+#: core/data/class-locale.php:149 core/data/class-locale.php:156
+msgid "Reset"
 msgstr ""
 
-#: core/data/class-locale.php:150
-msgid "Add User"
+#: core/data/class-locale.php:152
+msgid "Processing"
 msgstr ""
 
 #: core/data/class-locale.php:153
-msgid "Administrators have access to Beehive statistics by default."
+msgid "Exclude"
 msgstr ""
 
 #: core/data/class-locale.php:154
-msgid "Network administrators have access to Beehive statistics by default."
+msgid "Include"
+msgstr ""
+
+#: core/data/class-locale.php:155
+msgid "Add User"
 msgstr ""
 
 #: core/data/class-locale.php:157
+msgid "Resetting"
+msgstr ""
+
+#: core/data/class-locale.php:160
+msgid "Administrators have access to Beehive statistics by default."
+msgstr ""
+
+#: core/data/class-locale.php:161
+msgid "Network administrators have access to Beehive statistics by default."
+msgstr ""
+
+#: core/data/class-locale.php:164
 msgid ""
 "Choose which user roles or capabilities can view statistics in their "
 "WordPress Dashboard area. "
 msgstr ""
 
-#: core/data/class-locale.php:158
+#: core/data/class-locale.php:165
 msgid ""
 "By default, all administrators have access to Beehive’s settings. You can "
 "configure and add permissions for other roles, as well as prevent or grant "
 "access to custom users to access Beehive’s settings."
 msgstr ""
 
-#: core/data/class-locale.php:159
+#: core/data/class-locale.php:166
 msgid ""
 "By default, only network administrators and site admins have access to "
 "Beehive’s settings. You can configure and add permissions for other roles, "
@@ -400,22 +423,22 @@ msgid ""
 "settings."
 msgstr ""
 
-#: core/data/class-locale.php:160
+#: core/data/class-locale.php:167
 msgid ""
 "Log in to your Google Analytics account to to auto configure tracking code "
 "and improve the statistics accuracy. Alternatively if you don’t wan to log "
 "in, you can add the tracking ID below."
 msgstr ""
 
-#: core/data/class-locale.php:161
+#: core/data/class-locale.php:168
 msgid "Choose which Pro Site levels can configure analytics settings."
 msgstr ""
 
-#: core/data/class-locale.php:162
+#: core/data/class-locale.php:169
 msgid "Choose which Pro Site levels can view analytics in their WP Admin Dashboard."
 msgstr ""
 
-#: core/data/class-locale.php:164
+#: core/data/class-locale.php:171
 #. translators: %s: WordPress.org link.
 msgid ""
 "Specify a custom capability that, if a user role matches it, can see "
@@ -423,99 +446,133 @@ msgid ""
 "target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/data/class-locale.php:165
+#: core/data/class-locale.php:172
 msgid "Choose which user roles can have access and configure Beehive’s settings."
 msgstr ""
 
-#: core/data/class-locale.php:166
+#: core/data/class-locale.php:173
 msgid ""
 "Note: By default, all Administrators have access to Beehive. You can "
 "exclude custom users with the Administrator role in the Custom Users / "
 "Exclude tab."
 msgstr ""
 
-#: core/data/class-locale.php:167
+#: core/data/class-locale.php:174
 msgid ""
 "In addition to the enabled user roles you can include or exclude individual "
 "users."
 msgstr ""
 
-#: core/data/class-locale.php:168
+#: core/data/class-locale.php:175
 msgid ""
 "Include users who don’t match the user roles you specified in the User Role "
 "tab, but that you want to allow access."
 msgstr ""
 
-#: core/data/class-locale.php:169
+#: core/data/class-locale.php:176
 msgid ""
 "Exclude users who match the user roles you specified in the User Role tab, "
 "but don't want to allow access. Note: You can also exclude users with the "
 "Administrator role if necessary."
 msgstr ""
 
-#: core/data/class-locale.php:170
+#: core/data/class-locale.php:177
 msgid ""
 "Type the username in the searchbox to add. You can add as many users as you "
 "like."
 msgstr ""
 
-#: core/data/class-locale.php:188
+#: core/data/class-locale.php:178
+msgid ""
+"Control what to do with your settings if Beehive is reset or removed from "
+"the site. The Settings in this area refer to the configuration options for "
+"each module."
+msgstr ""
+
+#: core/data/class-locale.php:179
+msgid "When you uninstall this plugin, what do you want to do with your settings?"
+msgstr ""
+
+#: core/data/class-locale.php:180
+msgid "Choose whether to save your settings for next time or reset them."
+msgstr ""
+
+#: core/data/class-locale.php:181
+msgid ""
+"Needing to start fresh? Use this button to roll back to the default "
+"settings."
+msgstr ""
+
+#: core/data/class-locale.php:182
+msgid ""
+"Are you sure you want to reset Beehive’s settings back to the factory "
+"defaults? Please, note that you may lose access to the settings page due to "
+"the resetting of permissions <strong>if you are not an admin user</strong>."
+msgstr ""
+
+#: core/data/class-locale.php:183
+msgid ""
+"Note: This will instantly revert all settings to their default states and "
+"will remove your Google authentication and your statistics reports."
+msgstr ""
+
+#: core/data/class-locale.php:201
 msgid "Google Account"
 msgstr ""
 
-#: core/data/class-locale.php:189
+#: core/data/class-locale.php:202
 msgid "Google Client ID"
 msgstr ""
 
-#: core/data/class-locale.php:190
+#: core/data/class-locale.php:203
 msgid "Google Client Secret"
 msgstr ""
 
-#: core/data/class-locale.php:192
+#: core/data/class-locale.php:205
 msgid "Set up API Project"
 msgstr ""
 
-#: core/data/class-locale.php:193
+#: core/data/class-locale.php:206
 msgid "Log out"
 msgstr ""
 
-#: core/data/class-locale.php:194
+#: core/data/class-locale.php:207
 msgid "No account information"
 msgstr ""
 
-#: core/data/class-locale.php:195
+#: core/data/class-locale.php:208
 msgid "Start of authorized redirect URIs section"
 msgstr ""
 
-#: core/data/class-locale.php:196
+#: core/data/class-locale.php:209
 msgid "End of authorized redirect URIs section"
 msgstr ""
 
-#: core/data/class-locale.php:197
+#: core/data/class-locale.php:210
 msgid "URI Redirects"
 msgstr ""
 
-#: core/data/class-locale.php:200
+#: core/data/class-locale.php:213
 msgid "Logging out"
 msgstr ""
 
-#: core/data/class-locale.php:204
+#: core/data/class-locale.php:217
 msgid "Paste Google Client ID here"
 msgstr ""
 
-#: core/data/class-locale.php:205
+#: core/data/class-locale.php:218
 msgid "Paste Google Client Secret here"
 msgstr ""
 
-#: core/data/class-locale.php:208
+#: core/data/class-locale.php:221
 msgid "Please enter Client ID."
 msgstr ""
 
-#: core/data/class-locale.php:209
+#: core/data/class-locale.php:222
 msgid "Please enter Client Secret."
 msgstr ""
 
-#: core/data/class-locale.php:213
+#: core/data/class-locale.php:226
 #. translators: %s: Beehive docs link.
 msgid ""
 "If you're a site admin and experienced with Google's tools, you might want "
@@ -523,52 +580,52 @@ msgid ""
 "<a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/data/class-locale.php:214
+#: core/data/class-locale.php:227
 msgid ""
 "Authenticate with Google to easily connect Google Services network-wide and "
 "display statistics on all subsites by default."
 msgstr ""
 
-#: core/data/class-locale.php:215
+#: core/data/class-locale.php:228
 msgid ""
 "Authenticate with Google to easily connect Google Services and improve the "
 "accuracy of statistics."
 msgstr ""
 
-#: core/data/class-locale.php:216
+#: core/data/class-locale.php:229
 msgid ""
 "Authenticate with Google to easily connect Google Services to your website "
 "and display statistics in your WordPress Dashboard."
 msgstr ""
 
-#: core/data/class-locale.php:217
+#: core/data/class-locale.php:230
 msgid "Logging out will remove analytics from your Dashboard."
 msgstr ""
 
-#: core/data/class-locale.php:218
+#: core/data/class-locale.php:231
 msgid "Are you sure you want to logout?"
 msgstr ""
 
-#: core/data/class-locale.php:219
+#: core/data/class-locale.php:232
 msgid ""
 "Copy the below URIs and enter them into the “Authorized redirect URIs” list "
 "when you create the API project in the Google Developers Console."
 msgstr ""
 
-#: core/data/class-locale.php:223
+#: core/data/class-locale.php:236
 #. translators: %s: Link to All Statistics page.
 msgid ""
 "Note: Your account is already configured at the network level. Optionally, "
 "you can set up a different account by adding it below."
 msgstr ""
 
-#: core/data/class-locale.php:224
+#: core/data/class-locale.php:237
 msgid ""
 "Your Google Analytics account has been connected successfully. Choose which "
 "analytics profile you want to use for showing statistics."
 msgstr ""
 
-#: core/data/class-locale.php:226
+#: core/data/class-locale.php:239
 #. translators: %1$s: Google support doc link. %2$s WPMUDEV support link.
 msgid ""
 "We couldn't authorize your Google account. Please fill in <a href=\"%1$s\" "
@@ -577,11 +634,11 @@ msgid ""
 "href=\"%2$s\" target=\"_blank\">contact support</a> for assistance."
 msgstr ""
 
-#: core/data/class-locale.php:227
+#: core/data/class-locale.php:240
 msgid "Your Google account has been connected successfully."
 msgstr ""
 
-#: core/data/class-locale.php:229
+#: core/data/class-locale.php:242
 #. translators: %s: WPMUDEV support link.
 msgid ""
 "We couldn't authorize your Google account. Please fill in your API "
@@ -590,89 +647,89 @@ msgid ""
 "support</a> for assistance."
 msgstr ""
 
-#: core/data/class-locale.php:230
+#: core/data/class-locale.php:243
 #: core/modules/google-auth/endpoints/class-auth.php:162
 msgid "You have been successfully logged out."
 msgstr ""
 
-#: core/data/class-locale.php:231
+#: core/data/class-locale.php:244
 msgid ""
 "Your Google account is connected. You can now view analytics in your "
 "WordPress Dashboard."
 msgstr ""
 
-#: core/data/class-locale.php:232
+#: core/data/class-locale.php:245
 msgid "URI redirect copied to clipboard."
 msgstr ""
 
-#: core/data/class-locale.php:249
-#: core/modules/google-analytics/data/class-locale.php:232
+#: core/data/class-locale.php:262
+#: core/modules/google-analytics/data/class-locale.php:179
 msgid "Please use a valid Google Analytics Tracking ID"
 msgstr ""
 
-#: core/data/class-locale.php:252
-#: core/modules/google-analytics/data/class-locale.php:238
+#: core/data/class-locale.php:265
+#: core/modules/google-analytics/data/class-locale.php:185
 msgid "Admin pages tracking"
 msgstr ""
 
-#: core/data/class-locale.php:253
-#: core/modules/google-analytics/data/class-locale.php:239
+#: core/data/class-locale.php:266
+#: core/modules/google-analytics/data/class-locale.php:186
 msgid "Enable Admin pages tracking"
 msgstr ""
 
-#: core/data/class-locale.php:254
+#: core/data/class-locale.php:267
 msgid "Finishing Setup..."
 msgstr ""
 
-#: core/data/class-locale.php:255
+#: core/data/class-locale.php:268
 msgid "Setup Google Account"
 msgstr ""
 
-#: core/data/class-locale.php:257
+#: core/data/class-locale.php:270
 #. translators: %s: Beehive plugin name.
 msgid "Welcome to %s"
 msgstr ""
 
-#: core/data/class-locale.php:258
+#: core/data/class-locale.php:271
 msgid "Add Google Analytics tracking ID"
 msgstr ""
 
-#: core/data/class-locale.php:259
+#: core/data/class-locale.php:272
 msgid "Set up your account"
 msgstr ""
 
-#: core/data/class-locale.php:260
+#: core/data/class-locale.php:273
 msgid "Display Analytics statistics to:"
 msgstr ""
 
-#: core/data/class-locale.php:261
+#: core/data/class-locale.php:274
 msgid "Network-wide Tracking ID"
 msgstr ""
 
-#: core/data/class-locale.php:262
-#: core/modules/google-analytics/data/class-locale.php:251
+#: core/data/class-locale.php:275
+#: core/modules/google-analytics/data/class-locale.php:198
 msgid "Tracking ID"
 msgstr ""
 
-#: core/data/class-locale.php:263
+#: core/data/class-locale.php:276
 msgid "Why do I need to connect with Google?"
 msgstr ""
 
-#: core/data/class-locale.php:266
+#: core/data/class-locale.php:279
 msgid "Save Code"
 msgstr ""
 
-#: core/data/class-locale.php:269
+#: core/data/class-locale.php:282
 msgid "When enabled, you will get statistics from all admin pages."
 msgstr ""
 
-#: core/data/class-locale.php:270
+#: core/data/class-locale.php:283
 msgid ""
 "Please wait a few moments while we set up your account. Note that data can "
 "take up to 24 hours to display."
 msgstr ""
 
-#: core/data/class-locale.php:271
+#: core/data/class-locale.php:284
 msgid ""
 "Let's get started by connecting your Google Analytics account to get your "
 "tracking ID. This will enable statistics for your whole network and all "
@@ -680,7 +737,7 @@ msgid ""
 "adding a tracking ID manually below."
 msgstr ""
 
-#: core/data/class-locale.php:272
+#: core/data/class-locale.php:285
 msgid ""
 "Let's get started by connecting your Google Analytics account which will "
 "auto-configure your tracking ID to improve your statistics accuracy. "
@@ -688,13 +745,13 @@ msgid ""
 "ID below."
 msgstr ""
 
-#: core/data/class-locale.php:273
+#: core/data/class-locale.php:286
 msgid ""
 "We have successfully set up your API project. The next step is to choose "
 "your Analytics Profile to get data feeding."
 msgstr ""
 
-#: core/data/class-locale.php:275
+#: core/data/class-locale.php:288
 #. translators: %s: Link to get tracking id.
 msgid ""
 "Paste your Google Analytics tracking ID in the field below to enable "
@@ -702,51 +759,51 @@ msgid ""
 "href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/data/class-locale.php:276
+#: core/data/class-locale.php:289
 msgid ""
 "We need to authenticate your account with Google to ensure you actually own "
 "the analytics data."
 msgstr ""
 
-#: core/data/class-locale.php:292
+#: core/data/class-locale.php:305
 msgid "Connect with Google"
 msgstr ""
 
-#: core/data/class-locale.php:293
+#: core/data/class-locale.php:306
 msgid "Access Code"
 msgstr ""
 
-#: core/data/class-locale.php:294
+#: core/data/class-locale.php:307
 msgid "Choose your view (profile)"
 msgstr ""
 
-#: core/data/class-locale.php:295
+#: core/data/class-locale.php:308
 msgid "Automatically detect tracking ID"
 msgstr ""
 
-#: core/data/class-locale.php:296
+#: core/data/class-locale.php:309
 msgid "Add Tracking ID"
 msgstr ""
 
-#: core/data/class-locale.php:299
+#: core/data/class-locale.php:312
 msgid "Paste access code here"
 msgstr ""
 
-#: core/data/class-locale.php:300
+#: core/data/class-locale.php:313
 msgid "No website information"
 msgstr ""
 
-#: core/data/class-locale.php:301
+#: core/data/class-locale.php:314
 msgid "Select a website"
 msgstr ""
 
-#: core/data/class-locale.php:304
+#: core/data/class-locale.php:317
 msgid ""
 "Easily connect with Google by clicking the “Connect with Google” button and "
 "pasting the access code below."
 msgstr ""
 
-#: core/data/class-locale.php:308
+#: core/data/class-locale.php:321
 #. translators: %1$s: Google support doc link. %2$s WPMUDEV support link.
 msgid ""
 "We couldn't connect your Google account. Please try reconnecting with the "
@@ -756,156 +813,156 @@ msgid ""
 "support</a> for assistance."
 msgstr ""
 
-#: core/data/class-locale.php:311
+#: core/data/class-locale.php:324
 msgid "Please enter access code."
 msgstr ""
 
-#: core/data/class-locale.php:314
+#: core/data/class-locale.php:327
 msgid ""
 "A tracking ID is what connects your website to your Google Analytics "
 "account. Use 'Automatically detect tracking ID,' and Beehive will find and "
 "set up your tracking code automatically."
 msgstr ""
 
-#: core/data/class-locale.php:333
+#: core/data/class-locale.php:346
 #: core/modules/google-tag-manager/class-admin.php:63
 #: core/modules/google-tag-manager/data/class-locale.php:37
 msgid "Google Tag Manager"
 msgstr ""
 
-#: core/data/class-locale.php:336
+#: core/data/class-locale.php:349
 msgid "Configure account"
 msgstr ""
 
-#: core/data/class-locale.php:337
+#: core/data/class-locale.php:350
 #: core/modules/google-analytics/data/class-locale.php:39
 #: core/modules/google-analytics/data/class-locale.php:95
-#: core/modules/google-analytics/data/class-locale.php:150
-#: core/modules/google-analytics/views/class-stats.php:276
+#: core/modules/google-analytics/data/class-locale.php:216
+#: core/modules/google-analytics/views/class-stats.php:295
 msgid "Pageviews"
 msgstr ""
 
-#: core/data/class-locale.php:338
+#: core/data/class-locale.php:351
 msgid "New Users"
 msgstr ""
 
-#: core/data/class-locale.php:339
+#: core/data/class-locale.php:352
 #: core/modules/google-analytics/data/class-locale.php:101
 msgid "Top Page"
 msgstr ""
 
-#: core/data/class-locale.php:340
+#: core/data/class-locale.php:353
 #: core/modules/google-analytics/data/class-locale.php:104
-#: core/modules/google-analytics/views/class-stats.php:316
-#: core/modules/google-analytics/views/class-stats.php:356
+#: core/modules/google-analytics/views/class-stats.php:335
+#: core/modules/google-analytics/views/class-stats.php:375
 msgid "Top Search Engine"
 msgstr ""
 
-#: core/data/class-locale.php:341
+#: core/data/class-locale.php:354
 #: core/modules/google-analytics/data/class-locale.php:105
-#: core/modules/google-analytics/views/class-stats.php:311
-#: core/modules/google-analytics/views/class-stats.php:348
+#: core/modules/google-analytics/views/class-stats.php:330
+#: core/modules/google-analytics/views/class-stats.php:367
 msgid "Top Medium"
 msgstr ""
 
-#: core/data/class-locale.php:342
+#: core/data/class-locale.php:355
 msgid "Never"
 msgstr ""
 
-#: core/data/class-locale.php:343
+#: core/data/class-locale.php:356
 #: core/modules/google-analytics/data/class-locale.php:107
 msgid "None"
 msgstr ""
 
-#: core/data/class-locale.php:344
+#: core/data/class-locale.php:357
 msgid "Coming Soon"
 msgstr ""
 
-#: core/data/class-locale.php:345
+#: core/data/class-locale.php:358
 #: core/modules/google-analytics/data/class-locale.php:40
 #: core/modules/google-analytics/data/class-locale.php:94
-#: core/modules/google-analytics/data/class-locale.php:148
-#: core/modules/google-analytics/views/class-stats.php:266
+#: core/modules/google-analytics/data/class-locale.php:214
+#: core/modules/google-analytics/views/class-stats.php:285
 msgid "Sessions"
 msgstr ""
 
-#: core/data/class-locale.php:346
+#: core/data/class-locale.php:359
 #: core/modules/google-analytics/data/class-locale.php:38
 #: core/modules/google-analytics/data/class-locale.php:99
-#: core/modules/google-analytics/data/class-locale.php:149
-#: core/modules/google-analytics/views/class-stats.php:271
+#: core/modules/google-analytics/data/class-locale.php:215
+#: core/modules/google-analytics/views/class-stats.php:290
 msgid "Users"
 msgstr ""
 
-#: core/data/class-locale.php:347
+#: core/data/class-locale.php:360
 #: core/modules/google-analytics/data/class-locale.php:41
 #: core/modules/google-analytics/data/class-locale.php:96
-#: core/modules/google-analytics/views/class-stats.php:281
+#: core/modules/google-analytics/views/class-stats.php:300
 msgid "Pages/Sessions"
 msgstr ""
 
-#: core/data/class-locale.php:348
+#: core/data/class-locale.php:361
 msgid "Avg. time"
 msgstr ""
 
-#: core/data/class-locale.php:349
+#: core/data/class-locale.php:362
 #: core/modules/google-analytics/data/class-locale.php:43
 #: core/modules/google-analytics/data/class-locale.php:98
 msgid "Bounce Rate"
 msgstr ""
 
-#: core/data/class-locale.php:350
+#: core/data/class-locale.php:363
 msgid "View Full Report"
 msgstr ""
 
-#: core/data/class-locale.php:351
+#: core/data/class-locale.php:364
 #: core/modules/google-analytics/data/class-locale.php:109
-#: core/modules/google-analytics/data/class-locale.php:163
+#: core/modules/google-analytics/data/class-locale.php:208
 msgid "Fetching latest data..."
 msgstr ""
 
-#: core/data/class-locale.php:352
+#: core/data/class-locale.php:365
 msgid "GTM Account"
 msgstr ""
 
-#: core/data/class-locale.php:353
+#: core/data/class-locale.php:366
 msgid "Active"
 msgstr ""
 
-#: core/data/class-locale.php:354
+#: core/data/class-locale.php:367
 #: core/modules/google-tag-manager/data/class-locale.php:97
 msgid "Variables"
 msgstr ""
 
-#: core/data/class-locale.php:357
+#: core/data/class-locale.php:370
 msgid "Finish Setup"
 msgstr ""
 
-#: core/data/class-locale.php:358
+#: core/data/class-locale.php:371
 msgid "Configure"
 msgstr ""
 
-#: core/data/class-locale.php:361
+#: core/data/class-locale.php:374
 msgid ""
 "View your websites full analytics report with Sessions, Users Pageviews, "
 "Average time and Bounce Rate."
 msgstr ""
 
-#: core/data/class-locale.php:362
+#: core/data/class-locale.php:375
 #: core/modules/google-tag-manager/data/class-locale.php:68
 msgid ""
 "Set up Google Tag Manager on your website and assign predefined and "
 "customizable variables to the data layer."
 msgstr ""
 
-#: core/data/class-locale.php:365
+#: core/data/class-locale.php:378
 msgid ""
 "You need to authenticate with your Google account to automatically get the "
 "tracking ID for this website and enable access to statistics, or you can "
 "add the tracking ID manually."
 msgstr ""
 
-#: core/data/class-locale.php:366
+#: core/data/class-locale.php:379
 msgid ""
 "Authenticate with Google Analytics account to automatically get the "
 "tracking code for this website and enable statistics for whole network. "
@@ -913,28 +970,28 @@ msgid ""
 "Settings."
 msgstr ""
 
-#: core/data/class-locale.php:367
+#: core/data/class-locale.php:380
 msgid "We haven't collected enough data. Please check back soon."
 msgstr ""
 
-#: core/data/class-locale.php:369
+#: core/data/class-locale.php:382
 #. translators: %s: Link to statistics page.
 msgid ""
 "Your account has been set up successfully. You can view the statistics <a "
 "href=\"%s\">here</a>."
 msgstr ""
 
-#: core/data/class-locale.php:370
+#: core/data/class-locale.php:383
 msgid ""
 "Google Tag Manager has not been added to your website. Add your Container "
 "ID to finish setup."
 msgstr ""
 
-#: core/data/class-locale.php:385
+#: core/data/class-locale.php:398
 msgid "New: Analytics 4 property!"
 msgstr ""
 
-#: core/data/class-locale.php:388
+#: core/data/class-locale.php:401
 msgid ""
 "Beehive's new integrated Google Analytics 4 feature will allow you to start "
 "gathering data and benefit from the latest innovations as they become "
@@ -943,7 +1000,7 @@ msgid ""
 "get ready for the next generation of Analytics innovation!"
 msgstr ""
 
-#: core/data/class-locale.php:391
+#: core/data/class-locale.php:404
 #. translators: %s: Link to GA4 page.
 msgid ""
 "To learn more about it, check out <a href=\"%s\" target=\"_blank\">What's "
@@ -954,7 +1011,7 @@ msgstr ""
 msgid "The action type to perform."
 msgstr ""
 
-#: core/endpoints/class-actions.php:71 core/endpoints/class-settings.php:73
+#: core/endpoints/class-actions.php:72 core/endpoints/class-settings.php:73
 #: core/endpoints/class-settings.php:99
 #: core/modules/google-analytics/endpoints/class-data.php:60
 #: core/modules/google-analytics/endpoints/class-stats.php:94
@@ -964,12 +1021,20 @@ msgstr ""
 msgid "The network flag."
 msgstr ""
 
-#: core/endpoints/class-actions.php:109
+#: core/endpoints/class-actions.php:113
 msgid "Unknown action."
 msgstr ""
 
-#: core/endpoints/class-actions.php:134
+#: core/endpoints/class-actions.php:138
 msgid "Data refreshed. New data should begin feeding shortly."
+msgstr ""
+
+#: core/endpoints/class-actions.php:185
+msgid "Plugin settings reset succesfully."
+msgstr ""
+
+#: core/endpoints/class-actions.php:185
+msgid "Couldn't reset the settings."
 msgstr ""
 
 #: core/endpoints/class-data.php:62
@@ -1022,26 +1087,28 @@ msgid ""
 "development version."
 msgstr ""
 
-#: core/modules/google-analytics/class-admin.php:114
-#: core/modules/google-analytics/data/class-locale.php:162
-#: core/modules/google-analytics/views/class-stats.php:336
+#: core/modules/google-analytics/class-admin.php:115
+#: core/modules/google-analytics/data/class-locale.php:202
+#: core/modules/google-analytics/views/class-stats.php:355
 #: core/modules/google-tag-manager/data/class-locale.php:99
 msgid "Visitors"
 msgstr ""
 
-#: core/modules/google-analytics/class-admin.php:141
+#: core/modules/google-analytics/class-admin.php:142
 msgid "Statistics for last 30 days"
 msgstr ""
 
 #: core/modules/google-analytics/class-admin.php:162
-#: core/modules/google-analytics/class-admin.php:216
-#: core/modules/google-analytics/class-admin.php:217
+#: core/modules/google-analytics/class-admin.php:163
+#: core/modules/google-analytics/class-admin.php:188
+#: core/modules/google-analytics/class-admin.php:189
+#: core/modules/google-analytics/class-admin.php:212
+#: core/modules/google-analytics/class-admin.php:213
 #: core/modules/google-analytics/data/class-locale.php:138
-#: core/modules/google-analytics/data/class-locale.php:198
 msgid "Google Analytics"
 msgstr ""
 
-#: core/modules/google-analytics/class-helper.php:112
+#: core/modules/google-analytics/class-helper.php:87
 msgid ""
 "You need to authenticate with your Google account to enable access to "
 "statistics."
@@ -1049,7 +1116,7 @@ msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:42
 #: core/modules/google-analytics/data/class-locale.php:97
-#: core/modules/google-analytics/views/class-stats.php:286
+#: core/modules/google-analytics/views/class-stats.php:305
 msgid "Avg. Time"
 msgstr ""
 
@@ -1116,7 +1183,7 @@ msgid "%1$s of single-page sessions without interaction between %2$s."
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:83
-#: core/modules/google-analytics/data/class-locale.php:142
+#: core/modules/google-analytics/data/class-locale.php:172
 #. translators: %s: Link to login.
 #. translators: %s: Link to settings page.
 msgid ""
@@ -1143,12 +1210,12 @@ msgid "Audience"
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:93
-#: core/modules/google-analytics/views/class-stats.php:298
+#: core/modules/google-analytics/views/class-stats.php:317
 msgid "Top Pages & Views"
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:100
-#: core/modules/google-analytics/views/class-stats.php:302
+#: core/modules/google-analytics/views/class-stats.php:321
 msgid "Traffic"
 msgstr ""
 
@@ -1161,8 +1228,8 @@ msgid "Top Referral"
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:106
-#: core/modules/google-analytics/views/class-stats.php:321
-#: core/modules/google-analytics/views/class-stats.php:352
+#: core/modules/google-analytics/views/class-stats.php:340
+#: core/modules/google-analytics/views/class-stats.php:371
 msgid "Top Social Network"
 msgstr ""
 
@@ -1171,7 +1238,7 @@ msgid "No data available."
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:110
-#: core/modules/google-analytics/data/class-locale.php:164
+#: core/modules/google-analytics/data/class-locale.php:211
 msgid "Top Pages/most visited"
 msgstr ""
 
@@ -1180,9 +1247,9 @@ msgid "Views"
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:112
-#: core/modules/google-analytics/data/class-locale.php:156
-#: core/modules/google-analytics/views/class-stats.php:306
-#: core/modules/google-analytics/views/class-stats.php:344
+#: core/modules/google-analytics/data/class-locale.php:207
+#: core/modules/google-analytics/views/class-stats.php:325
+#: core/modules/google-analytics/views/class-stats.php:363
 msgid "Top Countries"
 msgstr ""
 
@@ -1207,118 +1274,20 @@ msgid "new visitors"
 msgstr ""
 
 #: core/modules/google-analytics/data/class-locale.php:143
-msgid ""
-"There's no analytics data to display yet. Either you haven't had traffic to "
-"this site or we don't have any data from API yet. Please check back in few "
-"hours."
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:151
-msgid "Page/Sessions"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:152
-msgid "Avg. Sessions"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:153
-#: core/modules/google-analytics/views/class-stats.php:291
-msgid "Bounce Rates"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:154
-msgid "Select analytics time period to show"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:155
-msgid "Compare to last period"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:157
-msgid "No information"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:158
-msgid "Mediums"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:159
-#: core/modules/google-analytics/views/class-stats.php:340
-msgid "Top Pages"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:160
-msgid "Search Engines"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:161
-msgid "Social Networks"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:165
-msgid "Trend"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:166
-msgid "Country Code"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:167
-msgid "Country Name"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:168
-msgid "Visits Percentage"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:169
-msgid "Total Visits"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:170
-msgid "Country"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:171
-msgid "Country Sessions"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:172
-msgid "has"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:173
-msgid "Current Period"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:174
-msgid "Previous Period"
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:179
-msgid "Visitors chart is empty. There's no data to display."
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:181
-#. translators: %s: Percent no. of visits per country.
-msgid "%s visits."
-msgstr ""
-
-#: core/modules/google-analytics/data/class-locale.php:202
 #. translators: %s: Google support doc link.
 msgid ""
 "Note: Enabling this feature requires <a href=\"%s\" "
 "target=\"_blank\">updating your privacy policy</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:204
+#: core/modules/google-analytics/data/class-locale.php:145
 #. translators: %s: Link to statistics page.
 msgid ""
 "Your Google account is now connected and analytics are being tracked. You "
 "can view this site's analytics on the <a href=\"%s\">Statistics page</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:206
+#: core/modules/google-analytics/data/class-locale.php:147
 #. translators: %s: Link to statistics page.
 msgid ""
 "Your Tracking ID is set up and being output in the %1$s section of your "
@@ -1326,7 +1295,7 @@ msgid ""
 "Dashboard</a>, connect the Google account you're tracking analytics for."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:208
+#: core/modules/google-analytics/data/class-locale.php:149
 #. translators: %s: Link to statistics page.
 msgid ""
 "Your Google account is now connected and you can view this site's analytics "
@@ -1334,7 +1303,7 @@ msgid ""
 "using Beehive, add your Tracking ID below to set up tracking."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:210
+#: core/modules/google-analytics/data/class-locale.php:151
 #. translators: %s: Google analytics signup link.
 msgid ""
 "You don't have any Google Analytics profile connected to your account. To "
@@ -1342,21 +1311,21 @@ msgid ""
 "Analytics</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:212
+#: core/modules/google-analytics/data/class-locale.php:153
 #. translators: %s: Link to accounts page.
 msgid ""
 "To choose your profile first you need to go to the <a "
 "href=\"%s\">Authentication</a> page and connect your Google account."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:215
+#: core/modules/google-analytics/data/class-locale.php:156
 #. translators: %s: Google support docs link.
 msgid ""
 "Whoops, looks like that's an invalid tracking ID. Double check you have "
 "your <a href=\"%s\" target=\"_blank\">Google tracking ID</a> and try again."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:219
+#: core/modules/google-analytics/data/class-locale.php:160
 #. translators: %1$s: < and %2$s: >.
 msgid ""
 "You've selected to automatically detect the tracking ID in the Account "
@@ -1364,7 +1333,7 @@ msgid ""
 "your pages."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:222
+#: core/modules/google-analytics/data/class-locale.php:163
 #. translators: %s: Google support docs link.
 msgid ""
 "At the moment, Google Analytics 4 API is still being perfected, but you can "
@@ -1373,7 +1342,7 @@ msgid ""
 "target=\"_blank\">What's new</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:227
+#: core/modules/google-analytics/data/class-locale.php:168
 #. translators: %s: Google support docs link.
 msgid ""
 "Whoops, looks like that's an invalid measurement ID. Double check you have "
@@ -1381,77 +1350,163 @@ msgid ""
 "try again."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:235
+#: core/modules/google-analytics/data/class-locale.php:173
+msgid "A Google Analytics account hasn't been linked yet."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:174
+msgid ""
+"There's no analytics data to display yet. Either you haven't had traffic to "
+"this site or we don't have any data from API yet. Please check back in few "
+"hours."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:175
+msgid ""
+"Choose your <strong>Universal Analytics</strong> profile to view statistics "
+"in your WordPress Dashboard. Note: At the moment, Analytics 4 profiles and "
+"statistics are not available as there is no stable API available yet."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:176
+msgid ""
+"Note: At the moment, Analytics 4 profiles and statistics are not available "
+"as there is no stable API available yet."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:182
 msgid "E.g: G-XXXXXXXXXX"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:240
+#: core/modules/google-analytics/data/class-locale.php:187
 msgid "Display Advertising"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:241
+#: core/modules/google-analytics/data/class-locale.php:188
 msgid "Enable Display Advertising Support"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:242
+#: core/modules/google-analytics/data/class-locale.php:189
 msgid "IP Anonymization"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:243
+#: core/modules/google-analytics/data/class-locale.php:190
 msgid "Enable IP Anonymization"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:244
-#: core/modules/google-analytics/data/class-locale.php:246
+#: core/modules/google-analytics/data/class-locale.php:191
+#: core/modules/google-analytics/data/class-locale.php:193
 msgid "Force on sub-sites tracking"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:245
+#: core/modules/google-analytics/data/class-locale.php:192
 msgid "Whole network tracking"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:247
+#: core/modules/google-analytics/data/class-locale.php:194
 msgid "Pro Site Permissions"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:248
+#: core/modules/google-analytics/data/class-locale.php:195
 msgid "Analytics profile"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:249
+#: core/modules/google-analytics/data/class-locale.php:196
 msgid "Network Tracking"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:250
+#: core/modules/google-analytics/data/class-locale.php:197
 msgid "Tracking Statistics"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:252
+#: core/modules/google-analytics/data/class-locale.php:199
 msgid "Use a different tracking ID"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:253
+#: core/modules/google-analytics/data/class-locale.php:200
 msgid "Analytics 4"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:254
+#: core/modules/google-analytics/data/class-locale.php:201
 msgid "Measurement ID"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:258
+#: core/modules/google-analytics/data/class-locale.php:203
+msgid "Mediums"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:204
+#: core/modules/google-analytics/views/class-stats.php:359
+msgid "Top Pages"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:205
+msgid "Search Engines"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:206
+msgid "Social Networks"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:209
+msgid "Compare to last period"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:210
+msgid "No information"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:212
+msgid "Trend"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:213
+msgid "Avg. Sessions"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:217
+msgid "has"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:218
+msgid "Page/Sessions"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:219
+#: core/modules/google-analytics/views/class-stats.php:310
+msgid "Bounce Rates"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:220
+msgid "Country Code"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:221
+msgid "Country Name"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:222
+msgid "Visits Percentage"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:223
+msgid "Total Visits"
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:227
 msgid ""
 "Note: This will only feed data to Google, to view analytics in your "
 "Dashboard you'll need to authenticate your account on the Settings tab."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:261
+#: core/modules/google-analytics/data/class-locale.php:230
 msgid ""
 "When enabled, the activity in the wp-admin area will be tracked and "
 "included in statistics. By default, only the activity on the front-end "
 "pages of your site are tracked."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:263
+#: core/modules/google-analytics/data/class-locale.php:232
 #. translators: %s: Google support docs link.
 msgid ""
 "Enable support for Google's Display Advertising and get additional "
@@ -1459,67 +1514,76 @@ msgid ""
 "target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:265
+#: core/modules/google-analytics/data/class-locale.php:234
 #. translators: %s: Google support docs link.
 msgid ""
 "When enabled, visitor IP address will be <a href=\"%s\" "
 "target=\"_blank\">anonymized</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:266
+#: core/modules/google-analytics/data/class-locale.php:235
 msgid ""
 "We see you have Pro Sites active. Choose which levels you want to access "
 "analytics."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:267
+#: core/modules/google-analytics/data/class-locale.php:236
 msgid ""
 "To view analytics data in your Dashboard area, you need to connect and "
-"authenticate a Google Analytics account. Alternately, you can add a "
+"authenticate a Google Analytics account. Alternatively, you can add a "
 "tracking ID to start tracking your Google Analytics, you just won't be able "
 "to view the data here."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:268
+#: core/modules/google-analytics/data/class-locale.php:237
 msgid ""
 "Authenticate with Google to connect your analytics profile and begin "
-"feeding analytics in your WordPress Dashboard."
+"feeding analytics to your WordPress Dashboard."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:269
+#: core/modules/google-analytics/data/class-locale.php:238
 msgid "Site not here? Try logging into another account above!"
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:270
+#: core/modules/google-analytics/data/class-locale.php:239
 msgid ""
 "Copy and paste your Google Analytics tracking ID to add it to your website. "
 "Note: This tracking code will track your whole network. To track subsites, "
 "you need to add the tracking code separately for each one."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:271
+#: core/modules/google-analytics/data/class-locale.php:240
 msgid "Copy and paste your Google Analytics tracking ID to add it to your website."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:274
+#: core/modules/google-analytics/data/class-locale.php:243
 #. translators: %s: Google support docs link.
 msgid ""
 "Having trouble finding your tracking code? You can grab it <a href=\"%s\" "
 "target=\"_blank\">here</a>."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:277
+#: core/modules/google-analytics/data/class-locale.php:246
 msgid ""
 "Note: Currently your statistics are provided from network wide tracking "
 "code. You can increase stats accuracy by logging in and configuring your "
 "own profile."
 msgstr ""
 
-#: core/modules/google-analytics/data/class-locale.php:278
+#: core/modules/google-analytics/data/class-locale.php:247
 msgid ""
 "Copy and paste your Google Analytics Measurement ID to add it to your "
 "website. Note: The new Google Analytics 4 is now the default experience for "
 "all new properties."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:248
+msgid "Visitors chart is empty. There's no data to display."
+msgstr ""
+
+#: core/modules/google-analytics/data/class-locale.php:250
+#. translators: %s: Percent no. of visits per country.
+msgid "%s visits."
 msgstr ""
 
 #: core/modules/google-analytics/endpoints/class-stats.php:84
@@ -1558,20 +1622,20 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:247
+#: core/modules/google-analytics/views/class-stats.php:266
 msgid "Dashboard Widget"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:251
-#: core/modules/google-analytics/views/class-stats.php:255
+#: core/modules/google-analytics/views/class-stats.php:270
+#: core/modules/google-analytics/views/class-stats.php:274
 msgid "General Stats"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:262
+#: core/modules/google-analytics/views/class-stats.php:281
 msgid "Audiences"
 msgstr ""
 
-#: core/modules/google-analytics/views/class-stats.php:332
+#: core/modules/google-analytics/views/class-stats.php:351
 msgid "Statistics/Google Analytics"
 msgstr ""
 
@@ -1938,28 +2002,28 @@ msgstr ""
 msgid "Unknown error occurred. Please try clearing cache."
 msgstr ""
 
-#: core/views/class-admin.php:198
+#: core/views/class-admin.php:201
 #. translators: %s: heart icon
 msgid "Made with %s by WPMU DEV"
 msgstr ""
 
-#: core/views/class-admin.php:254 core/views/class-admin.php:282
+#: core/views/class-admin.php:257 core/views/class-admin.php:285
 msgid "Last week"
 msgstr ""
 
-#: core/views/class-admin.php:274
+#: core/views/class-admin.php:277
 msgid "Today"
 msgstr ""
 
-#: core/views/class-admin.php:278
+#: core/views/class-admin.php:281
 msgid "Yesterday"
 msgstr ""
 
-#: core/views/class-admin.php:286
+#: core/views/class-admin.php:289
 msgid "Last month"
 msgstr ""
 
-#: core/views/class-admin.php:290
+#: core/views/class-admin.php:293
 msgid "Last year"
 msgstr ""
 

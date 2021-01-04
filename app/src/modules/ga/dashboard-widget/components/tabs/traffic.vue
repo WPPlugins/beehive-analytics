@@ -5,7 +5,8 @@
 		id="beehive-widget-content--traffic"
 		class="sui-tab-content"
 		aria-labelledby="beehive-widget-tab--traffic"
-		hidden
+		:hidden="'traffic' !== activeTab"
+		:class="{ active: 'traffic' === activeTab }"
 	>
 		<sui-notice v-if="canGetStats && isEmpty" type="info">
 			<p>{{ $i18n.notice.empty_data }}</p>
@@ -95,7 +96,7 @@ import SuiNotice from '@/components/sui/sui-notice'
 export default {
 	name: 'Traffic',
 
-	props: ['stats'],
+	props: ['stats', 'activeTab'],
 
 	components: {
 		SuiScore,

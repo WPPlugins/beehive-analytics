@@ -116,7 +116,7 @@ class Installer extends Base {
 			$this->assign_caps();
 
 			// Show welcome.
-			$this->show_welcome();
+			// $this->show_welcome();.
 
 			/**
 			 * Action hook to execute after upgrade.

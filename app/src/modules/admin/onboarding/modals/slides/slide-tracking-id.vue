@@ -95,7 +95,7 @@
 
 <script>
 import WhitelabelBanner from '@/components/elements/whitelabel-banner'
-import TrackingId from '@/modules/ga/settings/tabs/account/fields/tracking-id'
+import TrackingId from '@/modules/ga/admin/tabs/account/fields/tracking-id'
 
 export default {
 	name: 'SlideTrackingId',

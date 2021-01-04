@@ -344,7 +344,6 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
      * Login
      *
      * @param string $username
-     * @param string $password
      * @return bool
      * @access public
      */
@@ -1051,7 +1050,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
      *
      * Mainly used by file_exists
      *
-     * @param string $dir
+     * @param string $path
      * @return mixed
      * @access private
      */
@@ -1534,6 +1533,8 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
      * Creates a directory.
      *
      * @param string $dir
+     * @param int $mode
+     * @param bool $recursive
      * @return bool
      * @access public
      */
@@ -1562,6 +1563,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
      * Helper function for directory creation
      *
      * @param string $dir
+     * @param int $mode
      * @return bool
      * @access private
      */
@@ -1922,7 +1924,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
             $res_offset = $stat['size'];
         } else {
             $res_offset = 0;
-            if ($local_file !== \false) {
+            if ($local_file !== \false && !\is_callable($local_file)) {
                 $fp = \fopen($local_file, 'wb');
                 if (!$fp) {
                     return \false;
@@ -1931,7 +1933,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
                 $content = '';
             }
         }
-        $fclose_check = $local_file !== \false && !\is_resource($local_file);
+        $fclose_check = $local_file !== \false && !\is_callable($local_file) && !\is_resource($local_file);
         $start = $offset;
         $read = 0;
         while (\true) {
@@ -1948,9 +1950,6 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
                 }
                 $packet = null;
                 $read += $packet_size;
-                if (\is_callable($progressCallback)) {
-                    \call_user_func($progressCallback, $read);
-                }
                 $i++;
             }
             if (!$i) {
@@ -1972,8 +1971,13 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
                         $offset += \strlen($temp);
                         if ($local_file === \false) {
                             $content .= $temp;
+                        } elseif (\is_callable($local_file)) {
+                            $local_file($temp);
                         } else {
                             \fputs($fp, $temp);
+                        }
+                        if (\is_callable($progressCallback)) {
+                            \call_user_func($progressCallback, $offset);
                         }
                         $temp = null;
                         break;
@@ -2385,6 +2389,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
      *
      * @param string $path
      * @param string $prop
+     * @param mixed $type
      * @return mixed
      * @access private
      */
@@ -2620,6 +2625,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
      *
      * @param int $type
      * @param string $data
+     * @param int $request_id
      * @see self::_get_sftp_packet()
      * @see self::_send_channel_packet()
      * @return bool

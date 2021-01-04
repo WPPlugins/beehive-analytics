@@ -86,6 +86,9 @@ class Settings extends Base {
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
 		),
+		'data'         => array(
+			'settings' => true,
+		),
 	);
 
 	/**
@@ -186,6 +189,8 @@ class Settings extends Base {
 				unset( $settings['general']['prosites_settings_level'] );
 				unset( $settings['general']['prosites_analytics_level'] );
 				unset( $settings['permissions']['overwrite_cap'] );
+				unset( $settings['data']['data'] );
+				unset( $settings['data']['settings'] );
 			}
 
 			/**
@@ -586,5 +591,41 @@ class Settings extends Base {
 		}
 
 		return $items;
+	}
+
+	/**
+	 * Reset settings to default state.
+	 *
+	 * Use this only when it's necessary. This will reset the
+	 * entire settings to it's default state.
+	 *
+	 * @param bool $network Is network level?.
+	 *
+	 * @since 3.3.5
+	 *
+	 * @return bool
+	 */
+	public function reset_settings( $network = false ) {
+		// Get default settings.
+		$settings = $this->default_settings( $network );
+
+		// Do not show modals again.
+		$settings['misc']['onboarding_done'] = true;
+		$settings['misc']['show_welcome']    = false;
+
+		// Update to default state.
+		$success = $this->update_options( $settings, $network );
+
+		/**
+		 * Action hook to execute after resetting settings.
+		 *
+		 * @param bool $success Success?.
+		 * @param bool $network Network flag.
+		 *
+		 * @since 3.3.5
+		 */
+		do_action( 'beehive_after_settings_reset', $success, $network );
+
+		return $success;
 	}
 }

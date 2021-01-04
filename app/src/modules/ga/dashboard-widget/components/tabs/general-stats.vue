@@ -107,7 +107,7 @@ import SuiNotice from '@/components/sui/sui-notice'
 export default {
 	name: 'GeneralStats',
 
-	props: ['stats'],
+	props: ['stats', 'activeTab'],
 
 	components: { SuiNotice },
 

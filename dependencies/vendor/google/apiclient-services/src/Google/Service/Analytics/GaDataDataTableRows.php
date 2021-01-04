@@ -23,14 +23,14 @@ class Google_Service_Analytics_GaDataDataTableRows extends \Beehive\Google_Colle
     protected $cType = 'Google_Service_Analytics_GaDataDataTableRowsC';
     protected $cDataType = 'array';
     /**
-     * @param Google_Service_Analytics_GaDataDataTableRowsC
+     * @param Google_Service_Analytics_GaDataDataTableRowsC[]
      */
     public function setC($c)
     {
         $this->c = $c;
     }
     /**
-     * @return Google_Service_Analytics_GaDataDataTableRowsC
+     * @return Google_Service_Analytics_GaDataDataTableRowsC[]
      */
     public function getC()
     {

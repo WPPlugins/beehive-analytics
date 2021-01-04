@@ -82,9 +82,6 @@ class Menu extends Base {
 		// Setup settings menu.
 		$this->settings_menu();
 
-		// Statistics menu.
-		$this->statistics_menu();
-
 		global $menu;
 
 		foreach ( $menu as $position => $data ) {
@@ -95,73 +92,6 @@ class Menu extends Base {
 				$menu[ $position ][0] = General::plugin_name();
 			}
 		}
-	}
-
-	/**
-	 * Register admin menu for the statistics reports.
-	 *
-	 * Modules can use `beehive_statistics_menu_items` filter to add
-	 * new items to the menu. Menu will appear only if at least one
-	 * submenu item is added to the hook.
-	 *
-	 * @since 3.2.4
-	 *
-	 * @return void
-	 */
-	private function statistics_menu() {
-		// Get the list of registered sub menus.
-		$submenus = apply_filters( 'beehive_statistics_menu_items', array() );
-
-		// No need to continue if empty.
-		if ( empty( $submenus ) ) {
-			return;
-		}
-
-		// The main menu slug.
-		$main_slug = 'beehive-statistics';
-
-		// Add the statistics main menu.
-		add_menu_page(
-			__( 'Statistics', 'ga_trans' ),
-			__( 'Statistics', 'ga_trans' ),
-			Capability::ANALYTICS_CAP,
-			$main_slug,
-			null,
-			Admin_View::instance()->get_statistics_icon(),
-			3
-		);
-
-		// Add a fake page and we will remove it later.
-		add_submenu_page(
-			$main_slug,
-			'',
-			'',
-			Capability::ANALYTICS_CAP,
-			$main_slug,
-			null
-		);
-
-		// Remove the fake submenu.
-		remove_submenu_page( 'beehive-statistics', 'beehive-statistics' );
-
-		// Add settings page.
-		foreach ( $submenus as $slug => $submenu ) {
-			add_submenu_page(
-				$main_slug,
-				$submenu['page_title'],
-				$submenu['menu_title'],
-				$submenu['cap'],
-				$slug,
-				$submenu['callback']
-			);
-		}
-
-		/**
-		 * Action hook to run after statistics menu setup.
-		 *
-		 * @since 3.2.4
-		 */
-		do_action( 'beehive_statistics_menu' );
 	}
 
 	/**
@@ -218,18 +148,6 @@ class Menu extends Base {
 	 * @return void
 	 */
 	private function settings_menu() {
-		// Hide menu if not allowed.
-		if ( General::is_networkwide() && ! $this->is_network() ) {
-			// Get permission overriding settings.
-			$settings_cap  = beehive_analytics()->settings->get( 'overwrite_settings_cap', 'permissions', true );
-			$analytics_cap = beehive_analytics()->settings->get( 'overwrite_cap', 'permissions', true );
-
-			// If permissions can not be overridden.
-			if ( empty( $settings_cap ) && empty( $analytics_cap ) ) {
-				return;
-			}
-		}
-
 		// Add settings page.
 		add_submenu_page(
 			self::SLUG,

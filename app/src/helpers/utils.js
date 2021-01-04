@@ -257,3 +257,36 @@ export function canViewStats(section, type) {
 	// Section found.
 	return permissions[type].includes(section)
 }
+
+/**
+ * Check if a the current user has access to statistics menu.
+ *
+ * @since 3.3.5
+ *
+ * @return {boolean}
+ */
+export function hasStatisticsAccess() {
+	return window.beehiveModuleVars.show_statistics > 0
+}
+
+/**
+ * Check if a the current user has access to Beehive menu.
+ *
+ * @since 3.3.5
+ *
+ * @return {boolean}
+ */
+export function hasSettingsAccess() {
+	return window.beehiveModuleVars.show_settings > 0
+}
+
+/**
+ * Check if a the current user has access to permissions settings.
+ *
+ * @since 3.3.5
+ *
+ * @return {boolean}
+ */
+export function hasPermissionsAccess() {
+	return window.beehiveModuleVars.show_permissions > 0
+}

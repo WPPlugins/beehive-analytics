@@ -2,6 +2,12 @@
 	<div class="sui-wrap" id="beehive-wrap">
 		<sui-header :title="$i18n.title.dashboard">
 			<template v-slot:right>
+				<!-- Button to clear the cached data -->
+				<refresh-button
+					:loading.sync="loading"
+					:notice="false"
+					@refreshed="getSummary"
+				/>
 				<sui-calendar-range
 					id="beehive-stats-datepicker"
 					:periods="$vars.dates.periods"
@@ -43,6 +49,7 @@ import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
 import SummaryWidget from './widgets/summary-widget'
 import StatisticsWidget from './widgets/statistics-widget'
+import RefreshButton from '@/components/elements/refresh-button'
 import SuiCalendarRange from '@/components/sui/sui-calendar-range'
 import WelcomeModal from '@/components/elements/modals/welcome-modal'
 
@@ -56,6 +63,7 @@ export default {
 		Onboarding,
 		WelcomeModal,
 		SummaryWidget,
+		RefreshButton,
 		StatisticsWidget,
 		SuiCalendarRange,
 	},

@@ -21,9 +21,11 @@
 				type="button"
 				role="tab"
 				id="beehive-widget-tab--general_stats"
-				class="sui-tab-item active"
+				class="sui-tab-item"
 				aria-controls="beehive-widget-content--general_stats"
-				aria-selected="true"
+				:tabindex="'general' === defaultTab ? false : '-1'"
+				:aria-selected="'general' === defaultTab ? 'true' : 'false'"
+				:class="{ active: 'general' === defaultTab }"
 			>
 				{{ $i18n.label.general_stats }}
 			</button>
@@ -35,8 +37,9 @@
 				id="beehive-widget-tab--audience"
 				class="sui-tab-item"
 				aria-controls="beehive-widget-content--audience"
-				aria-selected="false"
-				tabindex="-1"
+				:tabindex="'audience' === defaultTab ? false : '-1'"
+				:aria-selected="'audience' === defaultTab ? 'true' : 'false'"
+				:class="{ active: 'audience' === defaultTab }"
 			>
 				{{ $i18n.label.audience }}
 			</button>
@@ -48,8 +51,9 @@
 				id="beehive-widget-tab--top_pages"
 				class="sui-tab-item"
 				aria-controls="beehive-widget-content--top_pages"
-				aria-selected="false"
-				tabindex="-1"
+				:tabindex="'pages' === defaultTab ? false : '-1'"
+				:aria-selected="'pages' === defaultTab ? 'true' : 'false'"
+				:class="{ active: 'pages' === defaultTab }"
 			>
 				{{ $i18n.label.top_pages }}
 			</button>
@@ -61,8 +65,9 @@
 				id="beehive-widget-tab--traffic"
 				class="sui-tab-item"
 				aria-controls="beehive-widget-content--traffic"
-				aria-selected="false"
-				tabindex="-1"
+				:tabindex="'traffic' === defaultTab ? false : '-1'"
+				:aria-selected="'traffic' === defaultTab ? 'true' : 'false'"
+				:class="{ active: 'traffic' === defaultTab }"
 			>
 				{{ $i18n.label.traffic }}
 			</button>
@@ -79,11 +84,20 @@
 				v-if="canView('audience')"
 				:stats="stats"
 				:selected-item="audienceDefault"
+				:active-tab="defaultTab"
 			/>
 
-			<pages v-if="canView('pages')" :stats="stats" />
+			<pages
+				v-if="canView('pages')"
+				:stats="stats"
+				:active-tab="defaultTab"
+			/>
 
-			<traffic v-if="canView('traffic')" :stats="stats" />
+			<traffic
+				v-if="canView('traffic')"
+				:stats="stats"
+				:active-tab="defaultTab"
+			/>
 		</div>
 	</div>
 </template>
@@ -126,11 +140,41 @@ export default {
 		})
 	},
 
+	computed: {
+		defaultTab() {
+			if (this.canView('general')) {
+				return 'general'
+			} else if (this.canView('audience')) {
+				return 'audience'
+			} else if (this.canView('pages')) {
+				return 'pages'
+			} else {
+				return 'traffic'
+			}
+		},
+	},
+
 	methods: {
+		/**
+		 * Check if current user can view.
+		 *
+		 * @param {string} type Stats type.
+		 *
+		 * @since 3.3.6
+		 *
+		 * @return {string|boolean}
+		 */
 		canView(type) {
 			return canViewStats(type, 'dashboard')
 		},
 
+		/**
+		 * Process tab change.
+		 *
+		 * @param {string} tab New tab
+		 *
+		 * @since 3.3.6
+		 */
 		tabChange(tab) {
 			this.audienceDefault = tab
 		},

@@ -62,7 +62,7 @@ class Admin extends Base {
 			__( 'Google Tag Manager Settings', 'ga_trans' ),
 			__( 'Google Tag Manager', 'ga_trans' ),
 			Capability::SETTINGS_CAP,
-			'beehive-gtm-settings',
+			'beehive-google-tag-manager',
 			array( Views\Admin::instance(), 'settings' )
 		);
 	}

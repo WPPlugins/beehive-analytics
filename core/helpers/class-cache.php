@@ -62,7 +62,21 @@ class Cache {
 			$name = $name . '_network';
 		}
 
-		return md5( wp_json_encode( $name ) );
+		$key = md5( wp_json_encode( $name ) );
+
+		// Should always have our prefix.
+		$key = 'beehive_' . $key;
+
+		/**
+		 * Filter to modify cache key format.
+		 *
+		 * @param string $key     Cache key.
+		 * @param string $name    Original name.
+		 * @param bool   $network Is network level?.
+		 *
+		 * @since 3.3.5
+		 */
+		return apply_filters( 'beehive_cache_key', $key, $name, $network );
 	}
 
 	/**

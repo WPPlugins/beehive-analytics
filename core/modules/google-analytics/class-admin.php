@@ -21,6 +21,7 @@ use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Base;
 use Beehive\Core\Controllers\Capability;
+use Beehive\Core\Views\Admin as Admin_View;
 
 /**
  * Class Admin
@@ -58,10 +59,10 @@ class Admin extends Base {
 		}
 
 		// Settings menu in dashboard.
-		add_action( 'beehive_admin_menu', array( $this, 'settings_menu' ) );
+		add_action( 'beehive_admin_menu', array( $this, 'admin_menu' ) );
 
-		// Stats menu in dashboard.
-		add_filter( 'beehive_statistics_menu_items', array( $this, 'statistics_menu' ) );
+		// Settings menu in dashboard.
+		add_action( 'beehive_admin_menu', array( $this, 'statistics_menu' ) );
 
 		// Include required google vars.
 		add_filter(
@@ -107,7 +108,7 @@ class Admin extends Base {
 		}
 
 		// Make sure the user has capability.
-		if ( Permission::user_can( 'analytics', $this->is_network() ) ) {
+		if ( Permission::user_can( 'analytics', $this->is_network() ) && Permission::can_show_dashboard_widget() ) {
 			// Register widget.
 			wp_add_dashboard_widget(
 				'beehive_dashboard',
@@ -154,36 +155,110 @@ class Admin extends Base {
 	 *
 	 * @return void
 	 */
-	public function settings_menu() {
+	public function admin_menu() {
 		// Add accounts page.
 		add_submenu_page(
 			Menu::SLUG,
-			__( 'Google Analytics Settings', 'ga_trans' ),
+			__( 'Google Analytics', 'ga_trans' ),
 			__( 'Google Analytics', 'ga_trans' ),
 			Capability::SETTINGS_CAP,
-			'beehive-ga-settings',
+			'beehive-google-analytics',
 			array( Views\Stats::instance(), 'settings_page' )
 		);
 	}
 
 	/**
-	 * Register admin submenu for the stats page.
+	 * Register new menu for statistics if required.
 	 *
-	 * @param array $submenus Submenus.
+	 * When the current user has no access to Beehive settings
+	 * menu, register separate menu for the statistics.
 	 *
-	 * @since 3.2.0
+	 * @since 3.3.5
 	 *
-	 * @return array
+	 * @return void
 	 */
-	public function statistics_menu( $submenus ) {
+	public function statistics_menu() {
+		// Should not have settings capabilities.
+		if ( current_user_can( Capability::SETTINGS_CAP ) || ! $this->show_statistics_menu() ) {
+			return;
+		}
+
+		// Add statistics main menu page.
+		add_menu_page(
+			__( 'Google Analytics', 'ga_trans' ),
+			__( 'Google Analytics', 'ga_trans' ),
+			Capability::ANALYTICS_CAP,
+			'beehive-statistics',
+			null,
+			Admin_View::instance()->get_settings_icon()
+		);
+
+		// Add a fake page and we will remove it later.
+		add_submenu_page(
+			'beehive-statistics',
+			'',
+			'',
+			Capability::ANALYTICS_CAP,
+			'beehive-statistics',
+			null
+		);
+
+		// Remove fake menu.
+		remove_submenu_page( 'beehive-statistics', 'beehive-statistics' );
+
+		// Add main menu page.
+		add_submenu_page(
+			'beehive-statistics',
+			__( 'Google Analytics', 'ga_trans' ),
+			__( 'Google Analytics', 'ga_trans' ),
+			Capability::ANALYTICS_CAP,
+			'beehive-google-analytics',
+			array( Views\Stats::instance(), 'settings_page' )
+		);
+
+		global $menu;
+
+		// Rename the main menu to Beehive.
+		foreach ( $menu as $position => $data ) {
+			// Only when it's Beehive menu.
+			if ( isset( $data[2] ) && 'beehive-statistics' === $data[2] ) {
+				// Rename the plugin main menu title to Beehive.
+				// phpcs:ignore
+				$menu[ $position ][0] = General::plugin_name();
+			}
+		}
+	}
+
+	/**
+	 * Check if statistics menu can be shown in GA.
+	 *
+	 * Statistics menu should be hidden if the current user
+	 * doesn't have access or the selected statistics items
+	 * are empty.
+	 * You can use `beehive_google_analytics_show_statistics_menu`
+	 * to modify the access.
+	 *
+	 * @since 3.3.5
+	 *
+	 * @return bool
+	 */
+	public function show_statistics_menu() {
 		// Do not continue if not active network wide.
 		if ( $this->is_network() && ! General::is_networkwide() ) {
-			return $submenus;
+			/**
+			 * Filter to allow statistics menu in GA page.
+			 *
+			 * @param bool $show Should show?.
+			 *
+			 * @since 3.3.5
+			 */
+			return apply_filters( 'beehive_google_analytics_show_statistics_menu', false );
 		}
 
 		// Should be able to view analytics.
 		if ( ! Permission::can_view_analytics( $this->is_network() ) ) {
-			return $submenus;
+			// Filter documented above.
+			return apply_filters( 'beehive_google_analytics_show_statistics_menu', false );
 		}
 
 		// Admin users always have permission to view analytics.
@@ -206,20 +281,14 @@ class Admin extends Base {
 
 				// If not items allowed or only the statistics parent is added.
 				if ( empty( $caps ) || ( count( $caps ) === 1 && in_array( 'statistics', $caps, true ) ) ) {
-					return $submenus;
+					// Filter documented above.
+					return apply_filters( 'beehive_google_analytics_show_statistics_menu', false );
 				}
 			}
 		}
 
-		// Add settings page.
-		$submenus['beehive-google-analytics'] = array(
-			'page_title' => __( 'Google Analytics', 'ga_trans' ),
-			'menu_title' => __( 'Google Analytics', 'ga_trans' ),
-			'cap'        => Capability::ANALYTICS_CAP,
-			'callback'   => array( Views\Stats::instance(), 'stats_page' ),
-		);
-
-		return $submenus;
+		// Filter documented above.
+		return apply_filters( 'beehive_google_analytics_show_statistics_menu', true );
 	}
 
 	/**
@@ -235,8 +304,8 @@ class Admin extends Base {
 	public function get_styles( $styles, $admin ) {
 		if ( $admin ) {
 			// Settings.
-			$styles['beehive-ga-settings'] = array(
-				'src' => 'ga-settings.min.css',
+			$styles['beehive-ga-admin'] = array(
+				'src' => 'ga-admin.min.css',
 			);
 			// Post statistics.
 			$styles['beehive-post-statistics'] = array(
@@ -268,25 +337,23 @@ class Admin extends Base {
 	public function get_scripts( $scripts, $admin ) {
 		if ( $admin ) {
 			// GA settings.
-			$scripts['beehive-ga-settings'] = array(
-				'src'  => 'ga-settings.min.js',
+			$scripts['beehive-ga-admin'] = array(
+				'src'  => 'ga-admin.min.js',
 				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
 			);
+
 			// Post statistics.
 			$scripts['beehive-post-statistics'] = array(
 				'src'  => 'ga-post-statistics.min.js',
 				'deps' => array( 'beehive-vendors', 'beehive-common' ),
 			);
+
 			// Dashboard widget.
 			$scripts['beehive-dashboard-widget'] = array(
 				'src'  => 'ga-dashboard-widget.min.js',
 				'deps' => array( 'beehive-sui-dashboard-widget', 'beehive-vendors', 'beehive-common' ),
 			);
-			// All statistics page.
-			$scripts['beehive-statistics-page'] = array(
-				'src'  => 'ga-statistics-page.min.js',
-				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
-			);
+
 			// Dashboard widget SUI.
 			$scripts['beehive-sui-dashboard-widget'] = array(
 				'src'  => 'sui-dashboard-widget.min.js',
@@ -308,7 +375,7 @@ class Admin extends Base {
 	 */
 	public function admin_body_class( $include ) {
 		// Enqueue stats widget assets.
-		if ( Helper::is_plugin_stats() || Helper::is_ga_settings() ) {
+		if ( Helper::is_ga_admin() ) {
 			$include = true;
 		}
 
@@ -327,13 +394,13 @@ class Admin extends Base {
 	 */
 	public function setup_i18n( $strings, $script ) {
 		switch ( $script ) {
-			case 'beehive-ga-settings':
+			case 'beehive-ga-admin':
 				// Add settings strings.
 				$strings = array_merge_recursive(
 					$strings,
 					Locale::welcome(),
 					Locale::auth_form(),
-					Data\Locale::settings()
+					Data\Locale::admin()
 				);
 				break;
 			case 'beehive-post-statistics':
@@ -348,13 +415,6 @@ class Admin extends Base {
 				$strings = array_merge_recursive(
 					$strings,
 					Data\Locale::dashboard_widget()
-				);
-				break;
-			case 'beehive-statistics-page':
-				// Add strings.
-				$strings = array_merge_recursive(
-					$strings,
-					Data\Locale::statistics()
 				);
 				break;
 		}

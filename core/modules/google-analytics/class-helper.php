@@ -26,31 +26,6 @@ use Beehive\Core\Modules\Google_Auth\Helper as Auth_Helper;
 class Helper extends Base {
 
 	/**
-	 * List of plugin stats pages.
-	 *
-	 * @since 3.2.0
-	 * @since 3.2.4 Moved to module.
-	 *
-	 * @var array $plugin_pages
-	 */
-	public static $stats_pages = array(
-		'statistics_page_beehive-google-analytics',
-		'statistics_page_beehive-google-analytics-network',
-	);
-
-	/**
-	 * List of ga settings pages.
-	 *
-	 * @since 3.3.0
-	 *
-	 * @var array $settings_pages
-	 */
-	public static $settings_pages = array(
-		'dashboard_page_beehive-google-analytics',
-		'dashboard_page_beehive-google-analytics-network',
-	);
-
-	/**
 	 * Get the post types where we can show analytics meta box.
 	 *
 	 * Use `beehive_google_analytics_post_types` filter to add support
@@ -166,35 +141,20 @@ class Helper extends Base {
 	}
 
 	/**
-	 * Check if current page is plugin stats page.
-	 *
-	 * @since 3.2.0
-	 *
-	 * @return bool
-	 */
-	public static function is_plugin_stats() {
-		// Get current screen id.
-		$current_screen = get_current_screen();
-
-		// Check if current page is our plugin stats page.
-		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
-		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-google-analytics' );
-	}
-
-	/**
-	 * Check if current page is Google Analytics settings page.
+	 * Check if current page is Google Analytics admin page.
 	 *
 	 * @since 3.3.0
+	 * @since 3.3.5 Changed method name.
 	 *
 	 * @return bool
 	 */
-	public static function is_ga_settings() {
+	public static function is_ga_admin() {
 		// Get current screen id.
 		$current_screen = get_current_screen();
 
 		// Check if current page is our plugin ga settings page.
 		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
-		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-ga-settings' );
+		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-google-analytics' );
 	}
 
 	/**
@@ -259,6 +219,9 @@ class Helper extends Base {
 			$url
 		);
 
+		// Append tab.
+		$url = $url . '#/statistics';
+
 		/**
 		 * Filter to modify GA statistics url
 		 *
@@ -287,7 +250,7 @@ class Helper extends Base {
 		// Get page.
 		$url = add_query_arg(
 			array(
-				'page' => 'beehive-ga-settings',
+				'page' => 'beehive-google-analytics',
 			),
 			$url
 		);

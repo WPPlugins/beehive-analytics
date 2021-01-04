@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import Profiles from './../../../../../ga/settings/tabs/account/fields/profiles'
+import Profiles from './../../../../../ga/admin/tabs/account/fields/profiles'
 
 export default {
 	name: 'SlideGoogleAccount',

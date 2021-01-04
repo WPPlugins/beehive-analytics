@@ -23,14 +23,14 @@ class Google_Service_AnalyticsReporting_OrFiltersForSegment extends \Beehive\Goo
     protected $segmentFilterClausesType = 'Google_Service_AnalyticsReporting_SegmentFilterClause';
     protected $segmentFilterClausesDataType = 'array';
     /**
-     * @param Google_Service_AnalyticsReporting_SegmentFilterClause
+     * @param Google_Service_AnalyticsReporting_SegmentFilterClause[]
      */
     public function setSegmentFilterClauses($segmentFilterClauses)
     {
         $this->segmentFilterClauses = $segmentFilterClauses;
     }
     /**
-     * @return Google_Service_AnalyticsReporting_SegmentFilterClause
+     * @return Google_Service_AnalyticsReporting_SegmentFilterClause[]
      */
     public function getSegmentFilterClauses()
     {

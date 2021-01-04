@@ -30,14 +30,14 @@ class Google_Service_Analytics_EntityAdWordsLink extends \Beehive\Google_Collect
     public $profileIds;
     public $selfLink;
     /**
-     * @param Google_Service_Analytics_AdWordsAccount
+     * @param Google_Service_Analytics_AdWordsAccount[]
      */
     public function setAdWordsAccounts($adWordsAccounts)
     {
         $this->adWordsAccounts = $adWordsAccounts;
     }
     /**
-     * @return Google_Service_Analytics_AdWordsAccount
+     * @return Google_Service_Analytics_AdWordsAccount[]
      */
     public function getAdWordsAccounts()
     {

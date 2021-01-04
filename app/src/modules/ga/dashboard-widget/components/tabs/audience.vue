@@ -5,7 +5,8 @@
 		id="beehive-widget-content--audience"
 		class="sui-tab-content"
 		aria-labelledby="beehive-widget-tab--audience"
-		hidden
+		:hidden="'audience' !== activeTab"
+		:class="{ active: 'audience' === activeTab }"
 	>
 		<div class="beehive-tabs">
 			<div class="beehive-tabs-menu">
@@ -137,7 +138,7 @@ import LineChart from '@/components/charts/line-chart'
 export default {
 	name: 'Audience',
 
-	props: ['stats', 'compare', 'selectedItem'],
+	props: ['stats', 'compare', 'selectedItem', 'activeTab'],
 
 	components: {
 		UsersDonut,

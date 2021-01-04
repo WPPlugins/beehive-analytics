@@ -61,7 +61,7 @@ class FirePHPHandler extends \Beehive\Monolog\Handler\AbstractProcessingHandler
      *
      * @see createHeader()
      * @param  array  $record
-     * @return string
+     * @return array
      */
     protected function createRecordHeader(array $record)
     {

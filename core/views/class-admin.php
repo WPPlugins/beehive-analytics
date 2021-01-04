@@ -154,6 +154,9 @@ class Admin extends View {
 			$vars['current_user'] = get_current_user_id();
 		}
 
+		// Check if current user can access permissions.
+		$vars['show_permissions'] = $this->can_show_permissions();
+
 		// Report items.
 		$vars['report_tree'] = $this->report_items();
 
@@ -412,5 +415,36 @@ class Admin extends View {
 		 * @since  3.2.5
 		 */
 		return apply_filters( 'beehive_admin_vars_get_users_data', $users, $ids );
+	}
+
+	/**
+	 * Check if current user can access permissions menu.
+	 *
+	 * This applies only to subsites.
+	 *
+	 * @since 3.3.5
+	 *
+	 * @return array
+	 */
+	private function can_show_permissions() {
+		$can = true;
+
+		// Only on network subsite.
+		if ( Helpers\General::is_networkwide() && ! $this->is_network() ) {
+			// Get overwriting options.
+			$stats    = beehive_analytics()->settings->get( 'overwrite_cap', 'permissions', true );
+			$settings = beehive_analytics()->settings->get( 'overwrite_settings_cap', 'permissions', true );
+
+			$can = $stats || $settings;
+		}
+
+		/**
+		 * Filter hook to modify access of permissions menu.
+		 *
+		 * @param bool $can Can access.
+		 *
+		 * @since  3.3.5
+		 */
+		return apply_filters( 'beehive_settings_can_show_permissions', $can );
 	}
 }

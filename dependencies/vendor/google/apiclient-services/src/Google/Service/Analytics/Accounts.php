@@ -30,14 +30,14 @@ class Google_Service_Analytics_Accounts extends \Beehive\Google_Collection
     public $totalResults;
     public $username;
     /**
-     * @param Google_Service_Analytics_Account
+     * @param Google_Service_Analytics_Account[]
      */
     public function setItems($items)
     {
         $this->items = $items;
     }
     /**
-     * @return Google_Service_Analytics_Account
+     * @return Google_Service_Analytics_Account[]
      */
     public function getItems()
     {

@@ -29,14 +29,14 @@ class Google_Service_Analytics_EntityAdWordsLinks extends \Beehive\Google_Collec
     public $startIndex;
     public $totalResults;
     /**
-     * @param Google_Service_Analytics_EntityAdWordsLink
+     * @param Google_Service_Analytics_EntityAdWordsLink[]
      */
     public function setItems($items)
     {
         $this->items = $items;
     }
     /**
-     * @return Google_Service_Analytics_EntityAdWordsLink
+     * @return Google_Service_Analytics_EntityAdWordsLink[]
      */
     public function getItems()
     {

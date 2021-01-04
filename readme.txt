@@ -1,15 +1,15 @@
 === Beehive Analytics - Google Analytics Dashboard ===
 Plugin Name: Beehive Analytics - Google Analytics Dashboard
-Version: 3.3.4
+Version: 3.3.6
 Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
 Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
 Author URI: https://premium.wpmudev.org/
 Author: WPMU DEV
 Contributors: WPMUDEV, WebFactory
 Requires at least: 4.6
-Tested up to: 5.5
+Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 3.3.4
+Stable tag: 3.3.6
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -125,12 +125,28 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 == Changelog ==
 
+= 3.3.6 ( 2020-12-17 ) =
+
+- Fix: Dashboard Widget is hidden to admin users.
+- Fix: Active tab contents are not visible in Dashboard Widget.
+
+= 3.3.5 ( 2020-12-16 ) =
+
+- New: Option to reset plugin settings & data.
+- New: Option to cleanup plugin settings and data on uninstall.
+- Enhance: Move statistics pages to Beehive main menu.
+- Enhance: Update to latest SUI.
+- Enhance: Show refresh statistics button only on statistics pages.
+- Enhance: Remove restricted links when the user doesn't have permission.
+- Fix: Empty dashboard widget when the user doesn't have permission.
+
 = 3.3.4 ( 2020-11-19 ) =
 
 - New: GA4 measurement ID support.
 - Enhance: Improvements in GTM integrations.
 - Enhance: Remove links from comments.
 - Enhance: Remove unused settings from onboarding modal.
+- Enhance: Upgrade to gtag.js from analytics.js.
 - Fix: Search is not working in onboarding modal profile selector.
 - Fix: Can't scroll after onboarding is closed.
 - Fix: In some setup, onboarding modal is showing even after closing it.

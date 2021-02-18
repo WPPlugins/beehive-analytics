@@ -23,7 +23,7 @@
 
 			<!-- Legends display -->
 			<chart-legends
-				v-if="compare"
+				v-if="compare && canGetStats"
 				:selected="selected"
 				:sections="getSections"
 				:periods="periods"
@@ -97,6 +97,17 @@ export default {
 		 */
 		isEmpty() {
 			return Object.keys(this.stats).length <= 0
+		},
+
+		/**
+		 * Check if we can get stats in anyway.
+		 *
+		 * @since 3.3.7
+		 *
+		 * @return {boolean}
+		 */
+		canGetStats() {
+			return this.$moduleVars.can_get_stats > 0
 		},
 
 		/**

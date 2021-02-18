@@ -483,7 +483,7 @@ class Cache {
 		/**
 		 * Change cache expiry time.
 		 *
-		 * @param bool   $expire Expiry time.
+		 * @param int    $expire Expiry time.
 		 * @param string $key    Cache key (useful to override specific expiry).
 		 *
 		 * @since 3.2.0

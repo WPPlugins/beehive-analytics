@@ -61,7 +61,7 @@ class Data extends Google_API {
 				$profiles = $analytics->management_profiles->listManagementProfiles( '~all', '~all' );
 
 				/**
-				 * Google profiles list.
+				 * Filter to modify the list of Google profiles before caching.
 				 *
 				 * @param array $profiles Profiles array.
 				 *
@@ -139,6 +139,16 @@ class Data extends Google_API {
 		// Remove protocols.
 		$current_url = str_replace( array( 'http://', 'https://' ), '', $current_url );
 
+		/**
+		 * Filter hook to modify current url before checking for auto track ID.
+		 *
+		 * @param string $current_url Current URL.
+		 * @param bool   $network     Network flag.
+		 *
+		 * @since 3.3.8
+		 */
+		$current_url = apply_filters( 'beehive_ga_data_current_url', $current_url, $network );
+
 		foreach ( $profiles as $profile ) {
 			// Get profile website url.
 			$website_url = untrailingslashit( $profile->getWebsiteUrl() );
@@ -147,7 +157,19 @@ class Data extends Google_API {
 			$website_url = str_replace( array( 'http://', 'https://' ), '', $website_url );
 
 			// Perform some extra actions if website url is matching.
-			if ( $current_url === $website_url ) {
+			$matching = $current_url === $website_url;
+
+			/**
+			 * Filter to modify url matching logic.
+			 *
+			 * @param bool   $matching    Is matching?.
+			 * @param string $current_url Current URL.
+			 * @param string $website_url URL from API result.
+			 * @param bool   $network     Network flag.
+			 *
+			 * @since  3.3.8
+			 */
+			if ( apply_filters( 'beehive_ga_data_current_url_matching', $matching, $current_url, $website_url, $network ) ) {
 				// Set tracking ID.
 				$settings['misc']['auto_track'] = $profile->getWebPropertyId();
 

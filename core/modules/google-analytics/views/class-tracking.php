@@ -95,7 +95,7 @@ class Tracking extends Base {
 		$advertising = $this->get_advertising();
 
 		// Network admin tracking does not require subsite tracking code.
-		if ( ! $this->is_network() || ! is_admin() ) {
+		if ( ( ! $this->is_network() || ! is_admin() ) && $this->is_enabled() ) {
 			// Universal analytics ID.
 			if ( ! empty( $tracking ) ) {
 				$items[ $tracking ] = array(
@@ -116,7 +116,7 @@ class Tracking extends Base {
 		}
 
 		// On multisite site.
-		if ( General::is_networkwide() ) {
+		if ( General::is_networkwide() && $this->is_enabled( true ) ) {
 			// Get network tracking and measurement ids.
 			$network_tracking    = $this->get_tracking_id( true );
 			$network_measurement = $this->get_measurement_id( true );
@@ -445,5 +445,61 @@ class Tracking extends Base {
 		 * @since 3.3.3
 		 */
 		return apply_filters( 'beehive_google_tracking_get_advertising', $advertising, $network );
+	}
+
+	/**
+	 * Check if we can output analytics script.
+	 *
+	 * @param bool $network Network flag.
+	 *
+	 * @since 3.3.7
+	 *
+	 * @return bool
+	 */
+	private function is_enabled( $network = false ) {
+		$enabled = true;
+
+		// Only valid when logged in.
+		if ( is_user_logged_in() ) {
+			// Get excluded roles.
+			$roles = (array) beehive_analytics()->settings->get(
+				'exclude_roles',
+				'tracking',
+				$network,
+				array()
+			);
+
+			// Only when excluded.
+			if ( ! empty( $roles ) ) {
+				// Get current user.
+				$user = wp_get_current_user();
+
+				// Get current roles.
+				$current_roles = (array) $user->roles;
+
+				// Add super admin role.
+				if ( current_user_can( 'manage_network' ) ) {
+					$current_roles[] = 'super_admin';
+				}
+
+				// Get excluded roles.
+				$excluded = array_intersect( $roles, $current_roles );
+
+				// If excluded role is found.
+				if ( ! empty( $excluded ) ) {
+					$enabled = false;
+				}
+			}
+		}
+
+		/**
+		 * Filter to modify tracking output enabled status.
+		 *
+		 * @param bool $enabled Enabled or Disabled.
+		 * @param bool $network Network flag.
+		 *
+		 * @since 3.3.7
+		 */
+		return apply_filters( 'beehive_google_tracking_is_enabled', $enabled, $network );
 	}
 }

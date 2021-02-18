@@ -28,7 +28,7 @@ class General {
 	 *
 	 * @since 3.2.4
 	 *
-	 * @var array $pages
+	 * @var array $dashboard_pages
 	 */
 	public static $dashboard_pages = array(
 		'toplevel_page_beehive',
@@ -40,7 +40,7 @@ class General {
 	 *
 	 * @since 3.2.4
 	 *
-	 * @var array $pages
+	 * @var array $settings_pages
 	 */
 	public static $settings_pages = array(
 		'dashboard_page_beehive-settings',
@@ -48,19 +48,33 @@ class General {
 	);
 
 	/**
-	 * List of plugin integration pages.
+	 * List of plugin accounts pages.
 	 *
-	 * @since 3.3.0
+	 * @since 3.3.7
 	 *
-	 * @var array $pages
+	 * @var array $accounts_pages
 	 */
-	public static $integrations_pages = array(
-		'dashboard_page_beehive-integrations',
-		'dashboard_page_beehive-integrations-network',
+	public static $accounts_pages = array(
+		'dashboard_page_beehive-accounts',
+		'dashboard_page_beehive-accounts-network',
+	);
+
+	/**
+	 * List of plugin tutorials pages.
+	 *
+	 * @since 3.3.7
+	 *
+	 * @var array $accounts_pages
+	 */
+	public static $tutorials_pages = array(
+		'dashboard_page_beehive-tutorials',
+		'dashboard_page_beehive-tutorials-network',
 	);
 
 	/**
 	 * List of dashboard pages.
+	 *
+	 * @param 3.3.7
 	 *
 	 * @var array $dashboard_pages
 	 */
@@ -164,18 +178,19 @@ class General {
 	}
 
 	/**
-	 * Check if current page is plugin dashboard widget page.
+	 * Check if current page is plugin tutorials page.
 	 *
-	 * @since 3.2.0
+	 * @since 3.3.7
 	 *
 	 * @return bool
 	 */
-	public static function is_wp_dashboard_page() {
+	public static function is_plugin_tutorials() {
 		// Get current screen id.
 		$current_screen = get_current_screen();
 
-		// Check if current page is dashboard page.
-		return isset( $current_screen->id ) && in_array( $current_screen->id, self::$wp_dashboard_pages, true );
+		// Check if current page is our plugin page.
+		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
+		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-tutorials' );
 	}
 
 	/**
@@ -190,12 +205,17 @@ class General {
 	 */
 	public static function get_plugin_admin_pages() {
 		// Merge dashboard and settings pages.
-		$pages = array_merge( self::$dashboard_pages, self::$settings_pages );
+		$pages = array_merge(
+			self::$dashboard_pages,
+			self::$settings_pages,
+			self::$accounts_pages,
+			self::$tutorials_pages
+		);
 
 		/**
 		 * Filter the list of Beehive admin page ids.
 		 *
-		 * @param array $pages
+		 * @param array $pages Page IDs.
 		 *
 		 * @since 3.2.4
 		 */

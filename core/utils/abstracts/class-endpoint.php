@@ -29,18 +29,18 @@ abstract class Endpoint extends Base {
 	/**
 	 * API endpoint version.
 	 *
-	 * @var int $version
-	 *
 	 * @since 3.2.4
+	 *
+	 * @var int $version
 	 */
 	protected $version = 1;
 
 	/**
 	 * API endpoint namespace.
 	 *
-	 * @var string $namespace
-	 *
 	 * @since 3.2.4
+	 *
+	 * @var string $namespace
 	 */
 	private $namespace;
 
@@ -203,8 +203,7 @@ abstract class Endpoint extends Base {
 		/**
 		 * Filter to modify settings rest capability.
 		 *
-		 * @paran bool $capable Is user capable?.
-		 *
+		 * @param bool            $capable Is user capable?.
 		 * @param WP_REST_Request $request Request object.
 		 *
 		 * @since 3.2.4
@@ -229,8 +228,7 @@ abstract class Endpoint extends Base {
 		/**
 		 * Filter to modify stats rest capability.
 		 *
-		 * @paran bool $capable Is user capable?.
-		 *
+		 * @param bool            $capable Is user capable?.
 		 * @param WP_REST_Request $request Request object.
 		 *
 		 * @since 3.2.4
@@ -251,7 +249,7 @@ abstract class Endpoint extends Base {
 		$capable = true;
 
 		/**
-		 * Filter to modify stats rest capability.
+		 * Filter to modify default rest capability.
 		 *
 		 * @paran bool $capable Is user capable?.
 		 *

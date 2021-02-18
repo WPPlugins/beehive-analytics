@@ -57,7 +57,9 @@ class Template {
 		/**
 		 * Filter to modify main url used to build settings url
 		 *
-		 * @param bool $network Network flag.
+		 * @param string $url     URL.
+		 * @param bool   $network Network flag.
+		 * @param int    $blog_id Blog ID.
 		 *
 		 * @since 3.2.2
 		 */
@@ -98,7 +100,9 @@ class Template {
 		/**
 		 * Filter to modify main url used to build accounts url
 		 *
-		 * @param bool $network Network flag.
+		 * @param string $url     URL.
+		 * @param bool   $network Network flag.
+		 * @param int    $blog_id Blog ID.
 		 *
 		 * @since 3.3.0
 		 */

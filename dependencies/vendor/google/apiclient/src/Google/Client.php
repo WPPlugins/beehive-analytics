@@ -39,7 +39,7 @@ use Beehive\Monolog\Handler\SyslogHandler as MonologSyslogHandler;
  */
 class Google_Client
 {
-    const LIBVER = "2.7.0";
+    const LIBVER = "2.7.2";
     const USER_AGENT_SUFFIX = "google-api-php-client/";
     const OAUTH2_REVOKE_URI = 'https://oauth2.googleapis.com/revoke';
     const OAUTH2_TOKEN_URI = 'https://oauth2.googleapis.com/token';
@@ -143,6 +143,17 @@ class Google_Client
         if (!\is_null($this->config['scopes'])) {
             $this->setScopes($this->config['scopes']);
             unset($this->config['scopes']);
+        }
+        // Set a default token callback to update the in-memory access token
+        if (\is_null($this->config['token_callback'])) {
+            $this->config['token_callback'] = function ($cacheKey, $newAccessToken) {
+                $this->setAccessToken([
+                    'access_token' => $newAccessToken,
+                    'expires_in' => 3600,
+                    // Google default
+                    'created' => \time(),
+                ]);
+            };
         }
     }
     /**
@@ -945,7 +956,7 @@ class Google_Client
         $signingKey = $this->config['signing_key'];
         // create credentials using values supplied in setAuthConfig
         if ($signingKey) {
-            $serviceAccountCredentials = array('client_id' => $this->config['client_id'], 'client_email' => $this->config['client_email'], 'private_key' => $signingKey, 'type' => 'service_account', 'quota_project' => $this->config['quota_project']);
+            $serviceAccountCredentials = array('client_id' => $this->config['client_id'], 'client_email' => $this->config['client_email'], 'private_key' => $signingKey, 'type' => 'service_account', 'quota_project_id' => $this->config['quota_project']);
             $credentials = \Beehive\Google\Auth\CredentialsLoader::makeCredentials($scopes, $serviceAccountCredentials);
         } else {
             $credentials = \Beehive\Google\Auth\ApplicationDefaultCredentials::getCredentials($scopes, null, null, null, $this->config['quota_project']);

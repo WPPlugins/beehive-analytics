@@ -49,10 +49,14 @@ class Settings extends Base {
 			'advertising'              => false, // Flag to enable advertising.
 			'prosites_settings_level'  => array(), // Pro Sites level for accessing settings.
 			'prosites_analytics_level' => array(), // Pro Sites level to accessing analytics.
+			'statistics_menu'          => false, // Statistics menu position.
+			'statistics_menu_title'    => '', // Menu title.
 		),
 		'tracking'     => array(
-			'code'        => '', // Tracking code.
-			'measurement' => '', // Measurement ID.
+			'code'          => '', // Tracking code.
+			'measurement'   => '', // Measurement ID.
+			'exclude_roles' => array(), // Excluded roles.
+			'post_types'    => array( 'post', 'page' ), // Default post types.
 		),
 		'permissions'  => array(
 			'roles'                  => array(), // Roles enabled for statistics.
@@ -85,6 +89,7 @@ class Settings extends Base {
 			'onboarding_done' => false, // Flag to check if onboarding is dismissed/done.
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
+			'hide_tutorials'  => false, // To show tutorials.
 		),
 		'data'         => array(
 			'settings' => true,
@@ -175,9 +180,11 @@ class Settings extends Base {
 
 		if ( $network ) {
 			/**
-			 * Filter to modify default settings array.
+			 * Filter to modify default network settings array.
 			 *
 			 * Use this filter to add new item to settings array.
+			 *
+			 * @param array $settings Settings data.
 			 *
 			 * @since 3.2.0
 			 */
@@ -335,9 +342,8 @@ class Settings extends Base {
 		/**
 		 * Filter to modify settings values before returning.
 		 *
-		 * @paran array $options Option values.
-		 *
-		 * @param bool $network Network flag.
+		 * @param array $options Option values.
+		 * @param bool  $network Network flag.
 		 *
 		 * @since 1.0.0
 		 */
@@ -390,7 +396,7 @@ class Settings extends Base {
 		$options = $this->get_options( false, $network, true );
 
 		/**
-		 * Filter to modify settings values before updating.
+		 * Filter to modify settings a value before updating.
 		 *
 		 * @paran mixed  $value Option value.
 		 * @paran string $key Option key.
@@ -426,10 +432,9 @@ class Settings extends Base {
 		$options = $this->get_options( false, $network, true );
 
 		/**
-		 * Filter to modify settings values before updating.
+		 * Filter to modify a settings group values before updating.
 		 *
-		 * @paran mixed  $value Option value.
-		 * @paran string $key Option key.
+		 * @paran array  $values Option value.
 		 * @paran string $options Option group.
 		 *
 		 * @since 1.0.0

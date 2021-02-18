@@ -5,14 +5,15 @@
 			:title="$i18n.title.google_analytics"
 			:show-doc-link="!isStatsPage"
 		>
-			<template v-slot:right>
+			<template v-slot:left>
 				<!-- Button to clear the cached data -->
 				<refresh-button
 					:notice="!isStatsPage"
 					:loading.sync="loading"
 					@refreshed="$root.$emit('statsRefreshCompleted')"
 				/>
-
+			</template>
+			<template v-slot:right>
 				<div id="beehive-statics-period" v-if="isStatsPage">
 					<sui-calendar-range
 						id="beehive-stats-datepicker"

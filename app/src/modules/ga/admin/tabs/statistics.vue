@@ -46,6 +46,7 @@
 </template>
 
 <script>
+import { restGet } from '@/helpers/api'
 import Mediums from './statistics/mediums'
 import Visitors from './statistics/visitors'
 import TopPages from './statistics/top-pages'
@@ -53,7 +54,6 @@ import { canViewStats } from '@/helpers/utils'
 import TopCountries from './statistics/top-countries'
 import SearchEngines from './statistics/search-engines'
 import SocialNetworks from './statistics/social-networks'
-import { restGet } from '@/helpers/api'
 
 export default {
 	name: 'Statistics',

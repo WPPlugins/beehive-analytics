@@ -112,6 +112,7 @@ class Locale {
 		return array(
 			'title'       => array(
 				'settings'      => __( 'Settings', 'ga_trans' ),
+				'general'       => __( 'General', 'ga_trans' ),
 				'permissions'   => __( 'Permissions', 'ga_trans' ),
 				'data_settings' => __( 'Data & Settings', 'ga_trans' ),
 				'tracking'      => __( 'Tracking Settings', 'ga_trans' ),
@@ -147,6 +148,9 @@ class Locale {
 				'reset_settings'        => __( 'Reset Settings', 'ga_trans' ),
 				'preserve'              => __( 'Preserve', 'ga_trans' ),
 				'reset'                 => __( 'Reset', 'ga_trans' ),
+				'statistics_tab'        => __( 'Statistics Tab', 'ga_trans' ),
+				'statistics_tab_enable' => __( 'Show the statistics tab in the WP Admin sidebar', 'ga_trans' ),
+				'statistics_tab_title'  => __( 'Set the menu title for the statistics page', 'ga_trans' ),
 			),
 			'button'      => array(
 				'processing' => __( 'Processing', 'ga_trans' ),
@@ -181,6 +185,7 @@ class Locale {
 				'reset_settings'          => __( 'Needing to start fresh? Use this button to roll back to the default settings.', 'ga_trans' ),
 				'reset_settings_confirm'  => __( 'Are you sure you want to reset Beehive’s settings back to the factory defaults? Please, note that you may lose access to the settings page due to the resetting of permissions <strong>if you are not an admin user</strong>.', 'ga_trans' ),
 				'reset_settings_sub'      => __( 'Note: This will instantly revert all settings to their default states and will remove your Google authentication and your statistics reports.', 'ga_trans' ),
+				'statistics_tab'          => __( 'When enabled, the statistics tab will be added to the top level of the WP Admin sidebar. By default, it will only display in the plugin menu.', 'ga_trans' ),
 			),
 		);
 	}
@@ -381,6 +386,27 @@ class Locale {
 				/* translators: %s: Link to statistics page. */
 				'account_setup'         => __( 'Your account has been set up successfully. You can view the statistics <a href="%s">here</a>.', 'ga_trans' ),
 				'gtm_not_setup'         => __( 'Google Tag Manager has not been added to your website. Add your Container ID to finish setup.', 'ga_trans' ),
+			),
+		);
+	}
+
+	/**
+	 * Get the localization vars for the tutorials page.
+	 *
+	 * This data will be only available in tutorials scripts.
+	 *
+	 * @since 3.3.7
+	 *
+	 * @return array
+	 */
+	public static function tutorials() {
+		return array(
+			'title' => array(
+				'tutorials'         => __( 'Tutorials', 'ga_trans' ),
+				'beehive_tutorials' => __( 'Beehive Tutorials', 'ga_trans' ),
+			),
+			'label' => array(
+				'view_all' => __( 'View all', 'ga_trans' ),
 			),
 		);
 	}

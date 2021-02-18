@@ -67,7 +67,7 @@ class API extends Google_API {
 		}
 
 		/**
-		 * Filter the Google reports API data.
+		 * Filter the Google reports API raw data.
 		 *
 		 * @param array $data API data.
 		 *

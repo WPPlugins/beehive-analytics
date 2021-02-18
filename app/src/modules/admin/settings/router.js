@@ -2,6 +2,7 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import Permissions from './tabs/permissions'
 import DataSettings from './tabs/data-settings'
+import GeneralSettings from './tabs/general-settings'
 import { hasPermissionsAccess } from '@/helpers/utils'
 
 Vue.use(Router)
@@ -9,7 +10,12 @@ Vue.use(Router)
 let routes = [
 	{
 		path: '/',
-		redirect: '/data',
+		redirect: '/general',
+	},
+	{
+		path: '/general',
+		name: 'GeneralSettings',
+		component: GeneralSettings,
 	},
 	{
 		path: '/data',
@@ -18,7 +24,7 @@ let routes = [
 	},
 	{
 		path: '*',
-		redirect: '/data',
+		redirect: '/general',
 	},
 ]
 

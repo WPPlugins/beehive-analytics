@@ -82,6 +82,20 @@ class Admin extends View {
 	}
 
 	/**
+	 * Render tutorials page content for the site.
+	 *
+	 * @since 3.3.6
+	 *
+	 * @return void
+	 */
+	public function tutorials_page() {
+		echo '<div id="beehive-tutorials-app"></div>';
+
+		Assets::instance()->enqueue_style( 'beehive-tutorials' );
+		Assets::instance()->enqueue_script( 'beehive-tutorials' );
+	}
+
+	/**
 	 * Get Beehive menu icon data.
 	 *
 	 * Get svg image instead of an image url.
@@ -117,8 +131,8 @@ class Admin extends View {
 		?>
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
 			<path
-				d="M0 14.1v-.5c0-.3.1-.6.4-.8l4.3-3.7c.9-.7 2-.9 3.1-.5l.8.4c1.2.5 2.5.2 3.3-.8l3.2-3.5c.2-.2.5-.2.7 0a.76.76 0 0 1 .2.4V13c0 1.1-.9 2-2 2H.9c-.5 0-.9-.4-.9-.9zm5-7L1.6 9.8c-.4.3-1.1.3-1.4-.2s-.3-1.1.2-1.4l4.1-3.3c.9-.7 2.2-.9 3.2-.3l1.2.6c.4.2.9.1 1.2-.2L14.2.4c.3-.4.9-.6 1.4-.2.4.3.6.9.2 1.4l-4.3 4.9c-.9 1-2.3 1.3-3.5.7l-.8-.4c-.7-.3-1.6-.2-2.2.3z"
-				fill="#fff"/>
+					d="M0 14.1v-.5c0-.3.1-.6.4-.8l4.3-3.7c.9-.7 2-.9 3.1-.5l.8.4c1.2.5 2.5.2 3.3-.8l3.2-3.5c.2-.2.5-.2.7 0a.76.76 0 0 1 .2.4V13c0 1.1-.9 2-2 2H.9c-.5 0-.9-.4-.9-.9zm5-7L1.6 9.8c-.4.3-1.1.3-1.4-.2s-.3-1.1.2-1.4l4.1-3.3c.9-.7 2.2-.9 3.2-.3l1.2.6c.4.2.9.1 1.2-.2L14.2.4c.3-.4.9-.6 1.4-.2.4.3.6.9.2 1.4l-4.3 4.9c-.9 1-2.3 1.3-3.5.7l-.8-.4c-.7-.3-1.6-.2-2.2.3z"
+					fill="#fff"/>
 		</svg>
 		<?php
 		$svg = ob_get_clean();
@@ -411,6 +425,7 @@ class Admin extends View {
 		 * Filter hook to modify the list of users excluded/included.
 		 *
 		 * @param array $users Users list.
+		 * @param array $ids   User IDs.
 		 *
 		 * @since  3.2.5
 		 */

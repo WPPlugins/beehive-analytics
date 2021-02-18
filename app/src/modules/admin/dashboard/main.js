@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import App from './app'
 import store from '@/store/store'
+import { VuePlugin } from 'vuera'
 import Fragment from 'vue-fragment'
 import { sprintf } from 'sprintf-js'
 import {
@@ -10,7 +11,7 @@ import {
 	isNetwork,
 	isMultisite,
 	isSubsite,
-	isNetworkWide
+	isNetworkWide,
 } from '@/helpers/utils'
 
 Vue.config.productionTip = false
@@ -25,7 +26,7 @@ Vue.mixin({
 		isNetwork,
 		isMultisite,
 		isSubsite,
-		isNetworkWide
+		isNetworkWide,
 	},
 })
 
@@ -34,9 +35,10 @@ Vue.prototype.$i18n = window.beehiveI18n
 Vue.prototype.$vars = window.beehiveVars
 Vue.prototype.$moduleVars = window.beehiveModuleVars
 
+Vue.use(VuePlugin)
 Vue.use(Fragment.Plugin)
 
 new Vue({
-	render: h => h(App),
-	store
+	render: (h) => h(App),
+	store,
 }).$mount('#beehive-dashboard-app')

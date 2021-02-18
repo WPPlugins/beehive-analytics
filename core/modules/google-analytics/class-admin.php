@@ -16,7 +16,6 @@ defined( 'WPINC' ) || die;
 
 use Beehive\Core\Data\Locale;
 use Beehive\Core\Helpers\General;
-use Beehive\Core\Controllers\Menu;
 use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Base;
@@ -59,10 +58,11 @@ class Admin extends Base {
 		}
 
 		// Settings menu in dashboard.
-		add_action( 'beehive_admin_menu', array( $this, 'admin_menu' ) );
+		add_filter( 'beehive_main_menu_items', array( $this, 'admin_menu' ), 2 );
 
 		// Settings menu in dashboard.
-		add_action( 'beehive_admin_menu', array( $this, 'statistics_menu' ) );
+		add_action( 'admin_menu', array( $this, 'statistics_menu' ) );
+		add_action( 'network_admin_menu', array( $this, 'statistics_menu' ) );
 
 		// Include required google vars.
 		add_filter(
@@ -151,82 +151,90 @@ class Admin extends Base {
 	/**
 	 * Register admin submenu for the settings page.
 	 *
-	 * @since 3.3.0
+	 * @param array $menu_items Menu items.
 	 *
-	 * @return void
+	 * @since 3.3.7
+	 *
+	 * @return array
 	 */
-	public function admin_menu() {
-		// Add accounts page.
-		add_submenu_page(
-			Menu::SLUG,
-			__( 'Google Analytics', 'ga_trans' ),
-			__( 'Google Analytics', 'ga_trans' ),
-			Capability::SETTINGS_CAP,
-			'beehive-google-analytics',
-			array( Views\Stats::instance(), 'settings_page' )
+	public function admin_menu( $menu_items ) {
+		// Set the admin menu for GA.
+		$menu_items['beehive-google-analytics'] = array(
+			'page_title' => __( 'Google Analytics', 'ga_trans' ),
+			'menu_title' => __( 'Google Analytics', 'ga_trans' ),
+			'cap'        => Capability::SETTINGS_CAP,
+			'callback'   => array( Views\Stats::instance(), 'settings_page' ),
 		);
+
+		return $menu_items;
 	}
 
 	/**
-	 * Register new menu for statistics if required.
+	 * Register admin submenu for statistics page.
 	 *
-	 * When the current user has no access to Beehive settings
-	 * menu, register separate menu for the statistics.
-	 *
-	 * @since 3.3.5
+	 * @since 3.3.7
 	 *
 	 * @return void
 	 */
 	public function statistics_menu() {
-		// Should not have settings capabilities.
-		if ( current_user_can( Capability::SETTINGS_CAP ) || ! $this->show_statistics_menu() ) {
-			return;
+		// Get statistics menu status.
+		$main_menu = beehive_analytics()->settings->get(
+			'statistics_menu',
+			'general',
+			$this->is_network()
+		);
+
+		if ( $main_menu && $this->show_statistics_menu() ) {
+			// Get statistics menu title.
+			$menu_title = beehive_analytics()->settings->get(
+				'statistics_menu_title',
+				'general',
+				$this->is_network(),
+				__( 'Statistics', 'ga_trans' )
+			);
+
+			// Make sure menu title is not empty.
+			$menu_title = empty( $menu_title ) ? __( 'Statistics', 'ga_trans' ) : $menu_title;
+
+			// Add the statistics main menu.
+			add_menu_page(
+				$menu_title,
+				$menu_title,
+				Capability::ANALYTICS_CAP,
+				'beehive-statistics',
+				array( Views\Stats::instance(), 'stats_page' ),
+				Admin_View::instance()->get_statistics_icon(),
+				3
+			);
 		}
+	}
 
-		// Add statistics main menu page.
-		add_menu_page(
-			__( 'Google Analytics', 'ga_trans' ),
-			__( 'Google Analytics', 'ga_trans' ),
-			Capability::ANALYTICS_CAP,
-			'beehive-statistics',
-			null,
-			Admin_View::instance()->get_settings_icon()
+	/**
+	 * Check if statistics tab can be shown in GA menu.
+	 *
+	 * @since 3.3.7
+	 *
+	 * @return bool
+	 */
+	public function show_statistics_tab() {
+		// Get statistics menu status.
+		$main_menu = beehive_analytics()->settings->get(
+			'statistics_menu',
+			'general',
+			$this->is_network()
 		);
 
-		// Add a fake page and we will remove it later.
-		add_submenu_page(
-			'beehive-statistics',
-			'',
-			'',
-			Capability::ANALYTICS_CAP,
-			'beehive-statistics',
-			null
-		);
+		// Check if we can show statistics tab.
+		$can_show = ! $main_menu && $this->show_statistics_menu();
 
-		// Remove fake menu.
-		remove_submenu_page( 'beehive-statistics', 'beehive-statistics' );
-
-		// Add main menu page.
-		add_submenu_page(
-			'beehive-statistics',
-			__( 'Google Analytics', 'ga_trans' ),
-			__( 'Google Analytics', 'ga_trans' ),
-			Capability::ANALYTICS_CAP,
-			'beehive-google-analytics',
-			array( Views\Stats::instance(), 'settings_page' )
-		);
-
-		global $menu;
-
-		// Rename the main menu to Beehive.
-		foreach ( $menu as $position => $data ) {
-			// Only when it's Beehive menu.
-			if ( isset( $data[2] ) && 'beehive-statistics' === $data[2] ) {
-				// Rename the plugin main menu title to Beehive.
-				// phpcs:ignore
-				$menu[ $position ][0] = General::plugin_name();
-			}
-		}
+		/**
+		 * Filter hook to change statistics tab.
+		 *
+		 * @param bool $can_show Can show.
+		 *
+		 * @since 3.3.7
+		 */
+		return apply_filters( 'beehive_google_analytics_show_statistics_tab', $can_show );
 	}
 
 	/**
@@ -307,14 +315,22 @@ class Admin extends Base {
 			$styles['beehive-ga-admin'] = array(
 				'src' => 'ga-admin.min.css',
 			);
+
+			// Statistics page.
+			$styles['beehive-statistics-page'] = array(
+				'src' => 'ga-statistics-page.min.css',
+			);
+
 			// Post statistics.
 			$styles['beehive-post-statistics'] = array(
 				'src' => 'ga-post-statistics.min.css',
 			);
+
 			// Dashboard widget.
 			$styles['beehive-dashboard-widget'] = array(
 				'src' => 'ga-dashboard-widget.min.css',
 			);
+
 			// All statistics page.
 			$styles['beehive-statistics-page'] = array(
 				'src' => 'ga-statistics-page.min.css',
@@ -339,6 +355,12 @@ class Admin extends Base {
 			// GA settings.
 			$scripts['beehive-ga-admin'] = array(
 				'src'  => 'ga-admin.min.js',
+				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
+			);
+
+			// Statistics page.
+			$scripts['beehive-statistics-page'] = array(
+				'src'  => 'ga-statistics-page.min.js',
 				'deps' => array( 'beehive-sui-common', 'beehive-vendors', 'beehive-common' ),
 			);
 
@@ -400,7 +422,15 @@ class Admin extends Base {
 					$strings,
 					Locale::welcome(),
 					Locale::auth_form(),
-					Data\Locale::admin()
+					Data\Locale::admin(),
+					Data\Locale::statistics()
+				);
+				break;
+			case 'beehive-statistics-page':
+				// Add statistics strings.
+				$strings = array_merge_recursive(
+					$strings,
+					Data\Locale::statistics()
 				);
 				break;
 			case 'beehive-post-statistics':

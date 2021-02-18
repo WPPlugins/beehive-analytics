@@ -36,7 +36,13 @@ class Helper extends Base {
 	 * @return array
 	 */
 	public function post_types() {
-		$post_types = array( 'post', 'page' );
+		// Post types to show.
+		$post_types = (array) beehive_analytics()->settings->get(
+			'post_types',
+			'tracking',
+			false,
+			array()
+		);
 
 		/**
 		 * Filter to add/remove custom post types from analytics meta box.
@@ -154,7 +160,9 @@ class Helper extends Base {
 
 		// Check if current page is our plugin ga settings page.
 		// Using strpos to support translation - https://incsub.atlassian.net/browse/BEE-15.
-		return isset( $current_screen->id ) && strpos( $current_screen->id, 'page_beehive-google-analytics' );
+		return isset( $current_screen->id ) && (
+				strpos( $current_screen->id, 'page_beehive-google-analytics' ) || strpos( $current_screen->id, 'page_beehive-statistics' )
+			);
 	}
 
 	/**
@@ -212,15 +220,27 @@ class Helper extends Base {
 		// Get base url.
 		$url = $network ? network_admin_url( 'admin.php' ) : admin_url( 'admin.php' );
 
+		// Get statistics menu status.
+		$main_menu = beehive_analytics()->settings->get(
+			'statistics_menu',
+			'general',
+			is_network_admin()
+		);
+
+		// Get statistics page slug.
+		$page = $main_menu ? 'beehive-statistics' : 'beehive-google-analytics';
+
 		$url = add_query_arg(
 			array(
-				'page' => 'beehive-google-analytics',
+				'page' => $page,
 			),
 			$url
 		);
 
 		// Append tab.
-		$url = $url . '#/statistics';
+		if ( ! $main_menu ) {
+			$url = $url . '#/statistics';
+		}
 
 		/**
 		 * Filter to modify GA statistics url

@@ -46,6 +46,7 @@ class Stats extends View {
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-post-statistics', array( $this, 'stats_vars' ) );
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-dashboard-widget', array( $this, 'stats_vars' ) );
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-dashboard-widget', array( $this, 'admin_vars' ) );
+		add_filter( 'beehive_assets_scripts_localize_vars_beehive-statistics-page', array( $this, 'stats_vars' ) );
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-ga-admin', array( $this, 'stats_vars' ) );
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-ga-admin', array( $this, 'admin_vars' ) );
 		add_filter( 'beehive_assets_scripts_localize_vars_beehive-dashboard', array( $this, 'stats_vars' ) );
@@ -114,7 +115,7 @@ class Stats extends View {
 	/**
 	 * Render stats page content for the dashboard.
 	 *
-	 * @since 3.2.0
+	 * @since 3.2.7
 	 *
 	 * @return void
 	 */
@@ -193,8 +194,10 @@ class Stats extends View {
 	 * @return array
 	 */
 	public function admin_vars( $vars ) {
-		$vars['show_statistics'] = (int) Google_Analytics\Admin::instance()->show_statistics_menu();
+		$vars['show_statistics'] = (int) Google_Analytics\Admin::instance()->show_statistics_tab();
 		$vars['show_settings']   = (int) current_user_can( Capability::SETTINGS_CAP );
+		$vars['roles']           = Helpers\Permission::get_roles( true, Helpers\General::is_networkwide() );
+		$vars['post_types']      = $this->get_post_types();
 
 		return $vars;
 	}
@@ -378,5 +381,47 @@ class Stats extends View {
 		);
 
 		return $items;
+	}
+
+	/**
+	 * Get available post types data.
+	 *
+	 * @since 3.3.6
+	 *
+	 * @return array
+	 */
+	private function get_post_types() {
+		$data = array();
+
+		// Get available post types.
+		$post_types = get_post_types(
+			array(
+				'public'  => true,
+				'show_ui' => true,
+			),
+			'objects'
+		);
+
+		// Get post type and label.
+		if ( ! empty( $post_types ) ) {
+			// Post types to exclude.
+			$exclude = array( 'attachment' );
+
+			foreach ( $post_types as $post_type ) {
+				// Get name and label.
+				if ( ! in_array( $post_type->name, $exclude, true ) ) {
+					$data[ $post_type->name ] = empty( $post_type->label ) ? $post_type->name : $post_type->label;
+				}
+			}
+		}
+
+		/**
+		 * Filter to add or remove post types.
+		 *
+		 * @param array $data Post types array.
+		 *
+		 * @since 3.3.6
+		 */
+		return apply_filters( 'beehive_get_post_types', $data );
 	}
 }

@@ -2,9 +2,6 @@
 
 namespace Beehive;
 
-if (!\class_exists('Beehive\\Google_Client')) {
-    require_once __DIR__ . '/autoload.php';
-}
 /**
  * Extension to the regular Google_Model that automatically
  * exposes the items array for iteration, so you can just

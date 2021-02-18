@@ -127,7 +127,7 @@ class Permission {
 		}
 
 		/**
-		 * Filter hook to modify has capability check.
+		 * Filter hook to modify admin capability check.
 		 *
 		 * @param bool $is_admin Is admin.
 		 * @param bool $network  Network flag.
@@ -308,7 +308,6 @@ class Permission {
 		 *
 		 * @param array  $user_caps Capabilities.
 		 * @param string $type      Report type.
-		 * @param array  $user      User.
 		 * @param bool   $network   Network flag.
 		 *
 		 * @since 3.2.0
@@ -323,18 +322,26 @@ class Permission {
 	 * with WP will also included.
 	 *
 	 * @param bool $include_admin Should include admin.
+	 * @param bool $network       Network flag.
 	 *
 	 * @since 3.2.0
+	 * @since 3.3.7 Added network param.
 	 *
 	 * @return array $roles Roles array.
 	 */
-	public static function get_roles( $include_admin = true ) {
+	public static function get_roles( $include_admin = true, $network = false ) {
 		// Get all available roles.
 		$roles = wp_roles()->get_names();
 
 		// Admins can manage the settings, so he should have all access.
 		if ( ! $include_admin ) {
 			unset( $roles['administrator'] );
+		} elseif ( $network && General::is_networkwide() ) {
+			// Add network admin.
+			$roles = array_merge(
+				array( 'super_admin' => __( 'Network Administrator', 'ga_trans' ) ),
+				$roles
+			);
 		}
 
 		/**
@@ -372,7 +379,7 @@ class Permission {
 		}
 
 		/**
-		 * Filter hook to add/remove roles to settings.
+		 * Filter hook to add/remove roles from current user roles.
 		 *
 		 * @param array $roles   Roles.
 		 * @param bool  $network Is network level?.
@@ -415,7 +422,7 @@ class Permission {
 		}
 
 		/**
-		 * Filter hook to add/remove levels.
+		 * Filter hook to add/remove Pro Sites levels.
 		 *
 		 * @param array $levels Levels.
 		 *

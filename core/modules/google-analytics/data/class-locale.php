@@ -124,9 +124,7 @@ class Locale {
 	}
 
 	/**
-	 * Get the localise vars specific to the all statistics page.
-	 *
-	 * This data will be available only in statistics page script.
+	 * Get the localise vars specific to the GA admin pages.
 	 *
 	 * @since 3.2.4
 	 *
@@ -134,10 +132,6 @@ class Locale {
 	 */
 	public static function admin() {
 		return array(
-			'title'       => array(
-				'google_analytics' => __( 'Google Analytics', 'ga_trans' ),
-				'statistics'       => __( 'Statistics', 'ga_trans' ),
-			),
 			'notice'      => array(
 				/* translators: %s: Google support doc link. */
 				'privacy_policy'             => __( 'Note: Enabling this feature requires <a href="%s" target="_blank">updating your privacy policy</a>.', 'ga_trans' ),
@@ -168,10 +162,6 @@ class Locale {
 					__( 'Whoops, looks like that\'s an invalid measurement ID. Double check you have your <a href="%s" target="_blank">Analytics 4 measurement ID</a> and try again.', 'ga_trans' ),
 					'https://support.google.com/analytics/answer/9310895?hl=en'
 				),
-				/* translators: %s: Link to settings page. */
-				'google_not_linked'          => __( 'A Google Analytics account hasn\'t been linked yet. To see statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
-				'google_not_linked_simple'   => __( 'A Google Analytics account hasn\'t been linked yet.', 'ga_trans' ),
-				'google_no_data'             => __( 'There\'s no analytics data to display yet. Either you haven\'t had traffic to this site or we don\'t have any data from API yet. Please check back in few hours.', 'ga_trans' ),
 				'ga4_not_available'          => __( 'Choose your <strong>Universal Analytics</strong> profile to view statistics in your WordPress Dashboard. Note: At the moment, Analytics 4 profiles and statistics are not available as there is no stable API available yet.', 'ga_trans' ),
 				'ga4_not_available_selected' => __( 'Note: At the moment, Analytics 4 profiles and statistics are not available as there is no stable API available yet.', 'ga_trans' ),
 			),
@@ -186,6 +176,8 @@ class Locale {
 				'admin_tracking_enable'          => __( 'Enable Admin pages tracking', 'ga_trans' ),
 				'display_ad'                     => __( 'Display Advertising', 'ga_trans' ),
 				'display_ad_enable'              => __( 'Enable Display Advertising Support', 'ga_trans' ),
+				'exclude_roles_tracking'         => __( 'Exclude Roles from Tracking', 'ga_trans' ),
+				'statistics_posts'               => __( 'Statistics in post types', 'ga_trans' ),
 				'ip_anonymization'               => __( 'IP Anonymization', 'ga_trans' ),
 				'ip_anonymization_enable'        => __( 'Enable IP Anonymization', 'ga_trans' ),
 				'ip_anonymization_force'         => __( 'Force on sub-sites tracking', 'ga_trans' ),
@@ -199,55 +191,87 @@ class Locale {
 				'use_different_tracking'         => __( 'Use a different tracking ID', 'ga_trans' ),
 				'analytics_4'                    => __( 'Analytics 4', 'ga_trans' ),
 				'measurement_id'                 => __( 'Measurement ID', 'ga_trans' ),
-				'visitors'                       => __( 'Visitors', 'ga_trans' ),
-				'mediums'                        => __( 'Mediums', 'ga_trans' ),
-				'top_pages'                      => __( 'Top Pages', 'ga_trans' ),
-				'search_engines'                 => __( 'Search Engines', 'ga_trans' ),
-				'social_networks'                => __( 'Social Networks', 'ga_trans' ),
-				'top_countries'                  => __( 'Top Countries', 'ga_trans' ),
-				'fetching_data'                  => __( 'Fetching latest data...', 'ga_trans' ),
-				'compare_periods'                => __( 'Compare to last period', 'ga_trans' ),
-				'no_information'                 => __( 'No information', 'ga_trans' ),
-				'top_pages_most_visited'         => __( 'Top Pages/most visited', 'ga_trans' ),
-				'trend'                          => __( 'Trend', 'ga_trans' ),
-				'average_sessions'               => __( 'Avg. Sessions', 'ga_trans' ),
-				'sessions'                       => __( 'Sessions', 'ga_trans' ),
-				'users'                          => __( 'Users', 'ga_trans' ),
-				'pageviews'                      => __( 'Pageviews', 'ga_trans' ),
-				'has'                            => __( 'has', 'ga_trans' ),
-				'page_sessions'                  => __( 'Page/Sessions', 'ga_trans' ),
-				'bounce_rates'                   => __( 'Bounce Rates', 'ga_trans' ),
-				'country_code'                   => __( 'Country Code', 'ga_trans' ),
-				'country_name'                   => __( 'Country Name', 'ga_trans' ),
-				'visits_percentage'              => __( 'Visits Percentage', 'ga_trans' ),
-				'total_visits'                   => __( 'Total Visits', 'ga_trans' ),
+				'user_roles'                     => __( 'User Roles', 'ga_trans' ),
+				'post_types'                     => __( 'Post Types', 'ga_trans' ),
 			),
 			'button'      => array(),
 			'tooltip'     => array(
 				'tracking_only' => __( 'Note: This will only feed data to Google, to view analytics in your Dashboard you\'ll need to authenticate your account on the Settings tab.', 'ga_trans' ),
 			),
 			'desc'        => array(
-				'admin_tracking'        => __( 'When enabled, the activity in the wp-admin area will be tracked and included in statistics. By default, only the activity on the front-end pages of your site are tracked.', 'ga_trans' ),
+				'admin_tracking'         => __( 'When enabled, the activity in the wp-admin area will be tracked and included in statistics. By default, only the activity on the front-end pages of your site are tracked.', 'ga_trans' ),
 				/* translators: %s: Google support docs link. */
-				'display_ad'            => __( 'Enable support for Google\'s Display Advertising and get additional demographic and interest reports. You can read more about it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
+				'display_ad'             => __( 'Enable support for Google\'s Display Advertising and get additional demographic and interest reports. You can read more about it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
 				/* translators: %s: Google support docs link. */
-				'ip_anonymization'      => __( 'When enabled, visitor IP address will be <a href="%s" target="_blank">anonymized</a>.', 'ga_trans' ),
-				'prosites_settings'     => __( 'We see you have Pro Sites active. Choose which levels you want to access analytics.', 'ga_trans' ),
-				'account'               => __( 'To view analytics data in your Dashboard area, you need to connect and authenticate a Google Analytics account. Alternatively, you can add a tracking ID to start tracking your Google Analytics, you just won\'t be able to view the data here.', 'ga_trans' ),
-				'analytics_profile'     => __( 'Authenticate with Google to connect your analytics profile and begin feeding analytics to your WordPress Dashboard.', 'ga_trans' ),
-				'account_not_here'      => __( 'Site not here? Try logging into another account above!', 'ga_trans' ),
-				'network_tracking'      => __( 'Copy and paste your Google Analytics tracking ID to add it to your website. Note: This tracking code will track your whole network. To track subsites, you need to add the tracking code separately for each one.', 'ga_trans' ),
-				'tracking_statistics'   => __( 'Copy and paste your Google Analytics tracking ID to add it to your website.', 'ga_trans' ),
-				'tracking_id_help'      => sprintf(
+				'ip_anonymization'       => __( 'When enabled, visitor IP address will be <a href="%s" target="_blank">anonymized</a>.', 'ga_trans' ),
+				'prosites_settings'      => __( 'We see you have Pro Sites active. Choose which levels you want to access analytics.', 'ga_trans' ),
+				'account'                => __( 'To view analytics data in your Dashboard area, you need to connect and authenticate a Google Analytics account. Alternatively, you can add a tracking ID to start tracking your Google Analytics, you just won\'t be able to view the data here.', 'ga_trans' ),
+				'analytics_profile'      => __( 'Authenticate with Google to connect your analytics profile and begin feeding analytics to your WordPress Dashboard.', 'ga_trans' ),
+				'account_not_here'       => __( 'Site not here? Try logging into another account above!', 'ga_trans' ),
+				'network_tracking'       => __( 'Copy and paste your Google Analytics tracking ID to add it to your website. Note: This tracking code will track your whole network. To track subsites, you need to add the tracking code separately for each one.', 'ga_trans' ),
+				'tracking_statistics'    => __( 'Copy and paste your Google Analytics tracking ID to add it to your website.', 'ga_trans' ),
+				'tracking_id_help'       => sprintf(
 				/* translators: %s: Google support docs link. */
 					__( 'Having trouble finding your tracking code? You can grab it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
 					'https://support.google.com/analytics/answer/1032385?rd=1'
 				),
-				'tracking_id_inherited' => __( 'Note: Currently your statistics are provided from network wide tracking code. You can increase stats accuracy by logging in and configuring your own profile.', 'ga_trans' ),
-				'analytics_4'           => __( 'Copy and paste your Google Analytics Measurement ID to add it to your website. Note: The new Google Analytics 4 is now the default experience for all new properties.', 'ga_trans' ),
-				'empty_visitors_chart'  => __( 'Visitors chart is empty. There\'s no data to display.', 'ga_trans' ),
+				'tracking_id_inherited'  => __( 'Note: Currently your statistics are provided from network wide tracking code. You can increase stats accuracy by logging in and configuring your own profile.', 'ga_trans' ),
+				'analytics_4'            => __( 'Copy and paste your Google Analytics Measurement ID to add it to your website. Note: The new Google Analytics 4 is now the default experience for all new properties.', 'ga_trans' ),
+				'exclude_roles_tracking' => __( 'Choose which user roles you want to exclude from having their activity tracked when they\'re logged in and visiting the site.', 'ga_trans' ),
+				'statistics_posts'       => __( 'Choose which post types you want to include the statistics meta box in. By default, it will only display on posts and pages.', 'ga_trans' ),
+			),
+		);
+	}
+
+	/**
+	 * Get the localise vars specific to the all statistics page.
+	 *
+	 * This data will be available only in statistics pages script.
+	 *
+	 * @since 3.3.7
+	 *
+	 * @return array
+	 */
+	public static function statistics() {
+		return array(
+			'title'  => array(
+				'google_analytics' => __( 'Google Analytics', 'ga_trans' ),
+				'statistics'       => __( 'Statistics', 'ga_trans' ),
+			),
+			'notice' => array(
+				/* translators: %s: Link to settings page. */
+				'google_not_linked'        => __( 'A Google Analytics account hasn\'t been linked yet. To see statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
+				'google_not_linked_simple' => __( 'A Google Analytics account hasn\'t been linked yet.', 'ga_trans' ),
+				'google_no_data'           => __( 'There\'s no analytics data to display yet. Either you haven\'t had traffic to this site or we don\'t have any data from API yet. Please check back in few hours.', 'ga_trans' ),
+			),
+			'label'  => array(
+				'visitors'               => __( 'Visitors', 'ga_trans' ),
+				'mediums'                => __( 'Mediums', 'ga_trans' ),
+				'top_pages'              => __( 'Top Pages', 'ga_trans' ),
+				'search_engines'         => __( 'Search Engines', 'ga_trans' ),
+				'social_networks'        => __( 'Social Networks', 'ga_trans' ),
+				'top_countries'          => __( 'Top Countries', 'ga_trans' ),
+				'fetching_data'          => __( 'Fetching latest data...', 'ga_trans' ),
+				'compare_periods'        => __( 'Compare to last period', 'ga_trans' ),
+				'no_information'         => __( 'No information', 'ga_trans' ),
+				'top_pages_most_visited' => __( 'Top Pages/most visited', 'ga_trans' ),
+				'trend'                  => __( 'Trend', 'ga_trans' ),
+				'average_sessions'       => __( 'Avg. Sessions', 'ga_trans' ),
+				'sessions'               => __( 'Sessions', 'ga_trans' ),
+				'users'                  => __( 'Users', 'ga_trans' ),
+				'pageviews'              => __( 'Pageviews', 'ga_trans' ),
+				'has'                    => __( 'has', 'ga_trans' ),
+				'page_sessions'          => __( 'Page/Sessions', 'ga_trans' ),
+				'bounce_rates'           => __( 'Bounce Rates', 'ga_trans' ),
+				'country_code'           => __( 'Country Code', 'ga_trans' ),
+				'country_name'           => __( 'Country Name', 'ga_trans' ),
+				'visits_percentage'      => __( 'Visits Percentage', 'ga_trans' ),
+				'total_visits'           => __( 'Total Visits', 'ga_trans' ),
+			),
+			'desc'   => array(
+				'empty_visitors_chart' => __( 'Visitors chart is empty. There\'s no data to display.', 'ga_trans' ),
 				/* translators: %s: Percent no. of visits per country. */
-				'percentage_visits'     => __( '%s visits.', 'ga_trans' ),
+				'percentage_visits'    => __( '%s visits.', 'ga_trans' ),
 			),
 		);
 	}

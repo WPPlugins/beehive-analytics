@@ -6,6 +6,8 @@
 			<anonymize-i-p v-if="showAnonymizeIP" />
 			<advertising />
 			<pro-sites v-if="showProSites" />
+			<exclude-roles />
+			<post-type-statistics />
 		</div>
 		<box-footer :processing="processing" @submit="$emit('submit')" />
 	</div>
@@ -15,9 +17,11 @@
 import ProSites from './settings/pro-sites'
 import Advertising from './settings/advertising'
 import AnonymizeIP from './settings/anonymize-ip'
+import ExcludeRoles from './settings/exclude-roles'
 import AdminTracking from './settings/admin-tracking'
 import BoxHeader from '@/components/elements/box-header'
 import BoxFooter from '@/components/elements/box-footer'
+import PostTypeStatistics from './settings/post-type-statistics'
 
 export default {
 	name: 'Settings',
@@ -28,7 +32,9 @@ export default {
 		BoxFooter,
 		Advertising,
 		AnonymizeIP,
+		ExcludeRoles,
 		AdminTracking,
+		PostTypeStatistics,
 	},
 
 	props: {

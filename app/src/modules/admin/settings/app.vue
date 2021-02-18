@@ -10,6 +10,13 @@
 						<router-link
 							class="sui-vertical-tab"
 							tag="li"
+							to="/general"
+						>
+							<a>{{ $i18n.title.general }}</a>
+						</router-link>
+						<router-link
+							class="sui-vertical-tab"
+							tag="li"
 							to="/data"
 						>
 							<a>{{ $i18n.title.data_settings }}</a>

@@ -73,10 +73,6 @@ export default {
 		},
 	},
 
-	data() {
-		return {}
-	},
-
 	computed: {
 		/**
 		 * Check if Google account is connected.

@@ -85,7 +85,7 @@ class Admin extends Base {
 		$classes .= ' sui-beehive-admin ';
 
 		// Check if plugin admin.
-		$is_plugin_admin = General::is_plugin_settings() || General::is_plugin_dashboard() || General::is_plugin_accounts();
+		$is_plugin_admin = General::is_plugin_settings() || General::is_plugin_dashboard() || General::is_plugin_accounts() || General::is_plugin_tutorials();
 
 		/**
 		 * Filter to include current page for Beehive admin class.

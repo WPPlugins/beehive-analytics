@@ -67,7 +67,7 @@ class Stats extends Google_API {
 		}
 
 		/**
-		 * Alter the post stats data.
+		 * Alter the stats data.
 		 *
 		 * @param array  $stats   Stats data.
 		 * @param string $from    Start date.
@@ -187,7 +187,7 @@ class Stats extends Google_API {
 		}
 
 		/**
-		 * Filter the Google stats data.
+		 * Filter the Google stats data right after formatting.
 		 *
 		 * @param array  $stats   Stats data.
 		 * @param string $type    Stats type.

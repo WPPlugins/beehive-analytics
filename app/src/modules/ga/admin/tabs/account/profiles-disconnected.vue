@@ -6,6 +6,7 @@
 			</label>
 			<sui-select2
 				id="beehive-settings-google-account-id"
+				v-model="profile"
 				:options="[]"
 				:placeholder="$i18n.placeholder.no_website"
 				:disabled="true"
@@ -34,5 +35,11 @@ export default {
 	name: 'ProfilesDisconnected',
 
 	components: { Profiles, SuiNotice, SuiSelect2 },
+
+	data() {
+		return {
+			profile: '',
+		}
+	},
 }
 </script>

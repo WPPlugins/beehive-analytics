@@ -2,7 +2,7 @@
 /**
  * The data cleanup class for Beehive.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.3.5
  *
  * @author  Joel James <joel@incsub.com>

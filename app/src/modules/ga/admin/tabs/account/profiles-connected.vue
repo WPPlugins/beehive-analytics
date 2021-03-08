@@ -13,14 +13,7 @@
 		/>
 		<!-- When there is no profiles found -->
 		<sui-notice v-if="emptyProfiles" type="error">
-			<p
-				v-html="
-					sprintf(
-						$i18n.notice.no_accounts,
-						'https://analytics.google.com/analytics/web/'
-					)
-				"
-			></p>
+			<p v-html="$i18n.notice.no_accounts"></p>
 		</sui-notice>
 		<div v-if="showAutoTrack" class="sui-form-field">
 			<label

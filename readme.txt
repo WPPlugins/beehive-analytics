@@ -1,15 +1,15 @@
 === Beehive Analytics - Google Analytics Dashboard ===
 Plugin Name: Beehive Analytics - Google Analytics Dashboard
-Version: 3.3.7
-Plugin URI: https://premium.wpmudev.org/project/beehive-analytics-pro/
+Version: 3.3.8
+Plugin URI: https://wpmudev.com/project/beehive-analytics-pro/
 Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
-Author URI: https://premium.wpmudev.org/
+Author URI: https://wpmudev.com/
 Author: WPMU DEV
 Contributors: WPMUDEV
 Requires at least: 4.6
-Tested up to: 5.6
+Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 3.3.7
+Stable tag: 3.3.8
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ Fill your WordPress dashboard with valuable visitor data with just a click. Inst
 
 ### Learn The Ropes With These Hands-On Beehive Analytics Tutorials
 
-- [How To Get The Most Out Of Using Beehive](https://premium.wpmudev.org/blog/get-the-most-out-of-beehive/)
+- [How To Get The Most Out Of Using Beehive](https://wpmudev.com/blog/get-the-most-out-of-beehive/)
 
 ### Add the Best in Google Analytics
 Originally released premium-only in 2009, Beehive has consistently ranked in the top 10 WPMU DEV premium plugins for total downloads and active installs. To celebrate 10-years of analytics we are making one of the best Google Analytics WordPress Plugins on the market free for everyone. Give website analytics free to all your clients!
@@ -70,13 +70,13 @@ If you’re running a business website or eCommerce store Beehive provides infor
 
 It’s a one of a kind WordPress analytics dashboard plugin that makes it easier to grow the traffic on your site, for free!
 
-Beehive is built with ease-of-use in mind: it makes WordPress analytics easier to set up and manage. Connect with just one click. If you're looking to fully optimize your WordPress sites, [you should get a WPMU DEV Membership](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=you_should_get_wpmudev_membership#trial).
+Beehive is built with ease-of-use in mind: it makes WordPress analytics easier to set up and manage. Connect with just one click. If you're looking to fully optimize your WordPress sites, [you should get a WPMU DEV Membership](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=you_should_get_wpmudev_membership#trial).
 
 Our Membership gives you access to Beehive and our entire superhero suite of tools including Smush Pro image optimization, Hummingbird Pro for speed and performance, Defender security, all our premium WordPress plugins, and 24/7 WordPress support.
 
-[It’s an incredible deal, and you can find out more here](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=its-an-incredible-deal-and-you-can-find-out-more-here#trial).
+[It’s an incredible deal, and you can find out more here](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=its-an-incredible-deal-and-you-can-find-out-more-here#trial).
 
-Take the next step with a [WPMU DEV Membership](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmudev_membership#trial).
+Take the next step with a [WPMU DEV Membership](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmudev_membership#trial).
 
 ### What Do Other Companies Say About Beehive?
 
@@ -94,7 +94,7 @@ Hey! This is Beehive, your trusted analytics dashboard and reporting for WordPre
 - [Defender](https://wordpress.org/plugins/defender-security/) - Security, Monitoring and Hack Protection
 - [SmartCrawl](https://wordpress.org/plugins/smartcrawl-seo/) - SEO Checker, Analyzer, and Optimizer
 
-And if you need ALL our Pro plugins, services, AND 24/7 WordPress support, get WPMU DEV membership! You can try it free for 30 days: [premium.wpmudev.org](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=link_wpmudev#trial)
+And if you need ALL our Pro plugins, services, AND 24/7 WordPress support, get WPMU DEV membership! You can try it free for 30 days: [wpmudev.com](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=link_wpmudev#trial)
 
 My superhero friends run the WPMU DEV Blog, your source for the very best WordPress tutorials. If you need to be in the know about WordPress, check it out.
 
@@ -106,10 +106,10 @@ Thanks for looking at Beehive, and I look forward to helping you grow your site 
 == Frequently Asked Questions ==
 
 = Where can I find documentation for Beehive? =
-Beehive is well documented and open to everyone. [Click here to visit the Beehive documentation](https://premium.wpmudev.org/docs/wpmu-dev-plugins/beehive/)
+Beehive is well documented and open to everyone. [Click here to visit the Beehive documentation](https://wpmudev.com/docs/wpmu-dev-plugins/beehive/)
 
 = Is Beehive really free or are there hidden premium features? =
-Beehive is completely free and does not require a paid upgrade. If you're interested in security, performance, automated client and developer reports, live chat support and more [checkout WPMU DEV](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=checkout_wpmu_dev#trial).
+Beehive is completely free and does not require a paid upgrade. If you're interested in security, performance, automated client and developer reports, live chat support and more [checkout WPMU DEV](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=checkout_wpmu_dev#trial).
 
 = What about GDPR and User Privacy? =
 Beehive includes tools that make it easy for you to comply with data protection regulations and keep your visitor's data safe. When using features like Google Display Advertising, be sure and follow privacy guidelines with cookie notices and updated terms of service.
@@ -124,6 +124,18 @@ Beehive includes tools that make it easy for you to comply with data protection 
 6. Give capabilities based on user role
 
 == Changelog ==
+
+= 3.3.8 ( 2021-03-04 ) =
+
+- New: Realtime visitors statistics.
+- Enhance: Improve whitelabel support.
+- Enhance: Hide irrelevant settings in network admin.
+- Enhance: Improvements in Exclude Roles settings.
+- Enhance: Improve GTM container ID validation.
+- Fix: Scroll bar is hidden after closing onboarding modal.
+- Fix: Wrong redirect URL after Google authentication.
+- Fix: Menu item is missing in mobile.
+- Fix: Ajax form submits are not triggering GTM events.
 
 = 3.3.7 ( 2021-01-27 ) =
 
@@ -242,13 +254,13 @@ Beehive includes tools that make it easy for you to comply with data protection 
 - Fix: Domain mapping support.
 
 
-[Changelog for previous versions](https://premium.wpmudev.org/project/beehive-analytics-pro/#view-changelog).
+[Changelog for previous versions](https://wpmudev.com/project/beehive-analytics-pro/#view-changelog).
 
 == About Us ==
 WPMU DEV is a premium supplier of quality WordPress plugins, services and support. Join us here:
-[https://premium.wpmudev.org/](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmu_dev_link)
+[https://wpmudev.com/](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmu_dev_link)
 
 Don't forget to stay up to date on everything WordPress from the Internet's number one resource:
-[WPMU DEV Blog](https://premium.wpmudev.org/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmu_dev_blog_link)
+[WPMU DEV Blog](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=wpmu_dev_blog_link)
 
 Hey, one more thing... we hope you enjoy our [free offerings](http://profiles.wordpress.org/WPMUDEV/) as much as we've loved making them for you!

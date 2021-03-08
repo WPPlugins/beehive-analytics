@@ -1,14 +1,6 @@
 <template>
 	<fragment>
-		<p
-			class="sui-description"
-			v-html="
-				sprintf(
-					$i18n.desc.google_setup,
-					'https://premium.wpmudev.org/docs/wpmu-dev-plugins/beehive/#set-up-api-project'
-				)
-			"
-		></p>
+		<p class="sui-description" v-html="$i18n.desc.google_setup"></p>
 
 		<div
 			class="sui-form-field"
@@ -221,10 +213,7 @@ export default {
 			this.$root.$emit('showTopNotice', {
 				type: 'error',
 				dismiss: true,
-				message: this.sprintf(
-					this.$i18n.notice.auth_failed,
-					'https://premium.wpmudev.org/get-support/'
-				),
+				message: this.$i18n.notice.auth_failed,
 			})
 		},
 	},

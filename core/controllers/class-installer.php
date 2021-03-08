@@ -2,7 +2,7 @@
 /**
  * The installer class of the plugin.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -103,6 +103,11 @@ class Installer extends Base {
 			$this->upgrade_3_3();
 		}
 
+		// Upgrade to 3.3.8.
+		if ( version_compare( $version, '3.3.8', '<' ) ) {
+			$this->upgrade_3_3_8();
+		}
+
 		// If new installation or older versions.
 		if ( BEEHIVE_VERSION !== $version ) {
 			// Mark the plugin version.
@@ -114,9 +119,6 @@ class Installer extends Base {
 
 			// Assign capabilities.
 			$this->assign_caps();
-
-			// Show welcome.
-			// $this->show_welcome();.
 
 			/**
 			 * Action hook to execute after upgrade.
@@ -139,8 +141,8 @@ class Installer extends Base {
 	 * This method is specific for multisite admin. For subsites
 	 * and single installations we use upgrade_3_2_0_single().
 	 *
-	 * @deprecated
-	 * @since 3.2.0
+	 * @deprecated 3.3.0
+	 * @since      3.2.0
 	 *
 	 * @return void
 	 */
@@ -222,7 +224,8 @@ class Installer extends Base {
 	 *
 	 * Reports settings changed in 3.2.4.
 	 *
-	 * @since 3.2.4
+	 * @deprecated 3.3.8
+	 * @since      3.2.4
 	 *
 	 * @return void
 	 */
@@ -271,6 +274,40 @@ class Installer extends Base {
 		if ( empty( $settings ) ) {
 			return;
 		}
+	}
+
+	/**
+	 * Upgrade to 3.3.8 version.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return void
+	 */
+	private function upgrade_3_3_8() {
+		// Get the settings.
+		if ( $this->is_network() ) {
+			$settings = get_site_option( 'beehive_settings', array() );
+		} else {
+			$settings = get_option( 'beehive_settings', array() );
+		}
+
+		// Upgrade is not required because old settings does not exist.
+		if ( empty( $settings ) ) {
+			return;
+		}
+
+		// Upgrade post types.
+		if ( empty( $settings['tracking']['post_types'] ) ) {
+			beehive_analytics()->settings->update(
+				'post_types',
+				array( 'post', 'page' ),
+				'tracking',
+				$this->is_network()
+			);
+		}
+
+		// Show welcome modal.
+		$this->show_welcome();
 	}
 
 	/**

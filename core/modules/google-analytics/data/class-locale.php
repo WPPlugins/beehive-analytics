@@ -4,7 +4,7 @@
  *
  * This class will handle all the strings required in analytics module.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.4
  *
  * @author  Joel James <joel@incsub.com>
@@ -15,6 +15,8 @@ namespace Beehive\Core\Modules\Google_Analytics\Data;
 
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
+
+use Beehive\Core\Helpers\Template;
 
 /**
  * Class Locale
@@ -79,8 +81,10 @@ class Locale {
 			'title'       => array(),
 			'menus'       => array(),
 			'notice'      => array(
-				/* translators: %s: Link to login. */
-				'auth_required' => __( 'A Google Analytics account hasn\'t been linked yet. To see statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
+				'auth_required' => sprintf( /* translators: %s: Link to login. */
+					__( 'A Google Analytics account hasn\'t been linked yet. To see statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
+					Template::accounts_url( 'google', is_network_admin() )
+				),
 				'empty_data'    => __( 'It may take up to 24 hours for data to begin feeding. Please check back soon.', 'ga_trans' ),
 			),
 			'placeholder' => array(),
@@ -141,12 +145,13 @@ class Locale {
 				'account_setup_tracking'     => __( 'Your Tracking ID is set up and being output in the %1$s section of your site\'s code. To view analytics in your <a href="%2$s">WordPress Dashboard</a>, connect the Google account you\'re tracking analytics for.', 'ga_trans' ),
 				/* translators: %s: Link to statistics page. */
 				'account_setup_login'        => __( 'Your Google account is now connected and you can view this site\'s analytics on the <a href="%s">Statistics page</a>. If you want to track analytics using Beehive, add your Tracking ID below to set up tracking.', 'ga_trans' ),
-				/* translators: %s: Google analytics signup link. */
-				'no_accounts'                => __( 'You don\'t have any Google Analytics profile connected to your account. To get going, just <a href="%s" target="_blank">sign up for Google Analytics</a>.', 'ga_trans' ),
+				'no_accounts'                => sprintf( /* translators: %s: Google analytics signup link. */
+					__( 'You don\'t have any Google Analytics profile connected to your account. To get going, just <a href="%s" target="_blank">sign up for Google Analytics</a>.', 'ga_trans' ),
+					'https://analytics.google.com/analytics/web/'
+				),
 				/* translators: %s: Link to accounts page. */
 				'authentication_required'    => __( 'To choose your profile first you need to go to the <a href="%s">Authentication</a> page and connect your Google account.', 'ga_trans' ),
-				'invalid_tracking_id'        => sprintf(
-				/* translators: %s: Google support docs link. */
+				'invalid_tracking_id'        => sprintf( /* translators: %s: Google support docs link. */
 					__( 'Whoops, looks like that\'s an invalid tracking ID. Double check you have your <a href="%s" target="_blank">Google tracking ID</a> and try again.', 'ga_trans' ),
 					'https://support.google.com/analytics/answer/1032385?rd=1'
 				),
@@ -239,10 +244,12 @@ class Locale {
 				'statistics'       => __( 'Statistics', 'ga_trans' ),
 			),
 			'notice' => array(
-				/* translators: %s: Link to settings page. */
-				'google_not_linked'        => __( 'A Google Analytics account hasn\'t been linked yet. To see statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
-				'google_not_linked_simple' => __( 'A Google Analytics account hasn\'t been linked yet.', 'ga_trans' ),
-				'google_no_data'           => __( 'There\'s no analytics data to display yet. Either you haven\'t had traffic to this site or we don\'t have any data from API yet. Please check back in few hours.', 'ga_trans' ),
+				/* translators: %s: Link to accounts page. */
+				'google_not_linked'          => __( 'A Google Analytics account hasn\'t been linked yet. To see statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
+				'google_not_linked_simple'   => __( 'A Google Analytics account hasn\'t been linked yet.', 'ga_trans' ),
+				/* translators: %s: Link to accounts page. */
+				'realtime_google_not_linked' => __( 'A Google Analytics account hasn’t been linked yet. To see real-time statistics, <a href="%s">link an account</a>.', 'ga_trans' ),
+				'google_no_data'             => __( 'There\'s no analytics data to display yet. Either you haven\'t had traffic to this site or we don\'t have any data from API yet. Please check back in few hours.', 'ga_trans' ),
 			),
 			'label'  => array(
 				'visitors'               => __( 'Visitors', 'ga_trans' ),
@@ -251,6 +258,7 @@ class Locale {
 				'search_engines'         => __( 'Search Engines', 'ga_trans' ),
 				'social_networks'        => __( 'Social Networks', 'ga_trans' ),
 				'top_countries'          => __( 'Top Countries', 'ga_trans' ),
+				'realtime_visitors'      => __( 'Real-Time Visitors', 'ga_trans' ),
 				'fetching_data'          => __( 'Fetching latest data...', 'ga_trans' ),
 				'compare_periods'        => __( 'Compare to last period', 'ga_trans' ),
 				'no_information'         => __( 'No information', 'ga_trans' ),

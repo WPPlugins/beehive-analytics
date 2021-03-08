@@ -33,7 +33,7 @@
 						id="beehive-gtm-invalid-gtm-id-error-notice"
 						type="error"
 						:show="error"
-						:message="sprintf($i18n.notice.gtm_invalid_id, '')"
+						:message="$i18n.notice.gtm_invalid_id"
 					/>
 				</div>
 			</div>
@@ -121,7 +121,7 @@ export default {
 		isValid() {
 			let id = this.getOption('container', 'gtm', '')
 
-			return /^GTM-[A-Z0-9]+$/i.test(id) || !id
+			return /^GTM-[A-Z0-9]{1,7}$/i.test(id) || !id
 		},
 
 		/**

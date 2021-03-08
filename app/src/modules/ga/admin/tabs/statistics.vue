@@ -9,6 +9,9 @@
 			v-if="canView('visitors')"
 		/>
 
+		<!-- Realtime visits -->
+		<realtime-visits :loading="loading" :stats="stats" />
+
 		<div class="sui-row">
 			<div class="sui-col-md-4">
 				<!-- Mediums graph -->
@@ -53,6 +56,7 @@ import TopPages from './statistics/top-pages'
 import { canViewStats } from '@/helpers/utils'
 import TopCountries from './statistics/top-countries'
 import SearchEngines from './statistics/search-engines'
+import RealtimeVisits from './statistics/realtime-visits'
 import SocialNetworks from './statistics/social-networks'
 
 export default {
@@ -65,6 +69,7 @@ export default {
 		TopCountries,
 		SearchEngines,
 		SocialNetworks,
+		RealtimeVisits,
 	},
 
 	props: {

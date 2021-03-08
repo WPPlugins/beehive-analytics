@@ -2,9 +2,9 @@
 	<div
 		role="tabpanel"
 		tabindex="0"
-		id="beehive-widget-content--top_pages"
+		id="beehive-widget-content--pages"
 		class="sui-tab-content"
-		aria-labelledby="beehive-widget-tab--top_pages"
+		aria-labelledby="beehive-widget-tab--pages"
 		:hidden="'pages' !== activeTab"
 		:class="{ active: 'pages' === activeTab }"
 	>
@@ -12,12 +12,8 @@
 			<p>{{ $i18n.notice.empty_data }}</p>
 		</sui-notice>
 
-		<sui-notice v-else-if="!canGetStats && !isLoggedIn" type="error">
-			<p
-				v-html="
-					sprintf($i18n.notice.auth_required, $vars.urls.accounts)
-				"
-			></p>
+		<sui-notice v-else-if="!canGetStats && !isConnected" type="error">
+			<p v-html="$i18n.notice.auth_required"></p>
 		</sui-notice>
 
 		<table class="beehive-table" v-else>
@@ -73,16 +69,37 @@ export default {
 	components: { SuiNotice },
 
 	computed: {
-		isEmpty() {
-			return Object.keys(this.stats).length <= 0
-		},
-
-		isLoggedIn() {
+		/**
+		 * Check if Google account is connected.
+		 *
+		 * @since 3.3.5
+		 *
+		 * @return {boolean}
+		 */
+		isConnected() {
 			return this.$store.state.helpers.google.logged_in
 		},
 
+		/**
+		 * Check if stats are empty from API.
+		 *
+		 * @since 3.3.5
+		 *
+		 * @return {boolean}
+		 */
+		isEmpty() {
+			return Object.keys(this.stats).length <= 0 || !this.stats.pages
+		},
+
+		/**
+		 * Check if we can show stats.
+		 *
+		 * @since 3.3.8
+		 *
+		 * @return {*}
+		 */
 		canGetStats() {
-			return this.$moduleVars.can_get_stats
+			return this.$moduleVars.can_get_stats > 0
 		},
 	},
 }

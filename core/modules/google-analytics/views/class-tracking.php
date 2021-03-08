@@ -5,7 +5,7 @@
  * This class handles the tracking code output on front end
  * of the site.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>

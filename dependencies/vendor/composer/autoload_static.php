@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit7cf6a135cb77cf1a694b9d73ef7a883e
+class ComposerStaticInit4f2334bd66375847caf3dbedc20023df
 {
     public static $files = array (
         'aad155f8f1cf0d418fe49e248db8c661b' => __DIR__ . '/..' . '/react/promise/src/functions_include.php',
@@ -321,6 +321,7 @@ class ComposerStaticInit7cf6a135cb77cf1a694b9d73ef7a883e
         'Beehive\\Google_Service_PeopleService_FileAs' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/FileAs.php',
         'Beehive\\Google_Service_PeopleService_Gender' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Gender.php',
         'Beehive\\Google_Service_PeopleService_GetPeopleResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/GetPeopleResponse.php',
+        'Beehive\\Google_Service_PeopleService_GroupClientData' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/GroupClientData.php',
         'Beehive\\Google_Service_PeopleService_ImClient' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ImClient.php',
         'Beehive\\Google_Service_PeopleService_Interest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Interest.php',
         'Beehive\\Google_Service_PeopleService_ListConnectionsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ListConnectionsResponse.php',
@@ -375,9 +376,9 @@ class ComposerStaticInit7cf6a135cb77cf1a694b9d73ef7a883e
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit7cf6a135cb77cf1a694b9d73ef7a883e::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit7cf6a135cb77cf1a694b9d73ef7a883e::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit7cf6a135cb77cf1a694b9d73ef7a883e::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit4f2334bd66375847caf3dbedc20023df::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit4f2334bd66375847caf3dbedc20023df::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit4f2334bd66375847caf3dbedc20023df::$classMap;
 
         }, null, ClassLoader::class);
     }

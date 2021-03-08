@@ -16,61 +16,12 @@
 		</div>
 
 		<div role="tablist" class="sui-tabs-menu">
-			<button
-				v-if="canView('general')"
-				type="button"
-				role="tab"
-				id="beehive-widget-tab--general_stats"
-				class="sui-tab-item"
-				aria-controls="beehive-widget-content--general_stats"
-				:tabindex="'general' === defaultTab ? false : '-1'"
-				:aria-selected="'general' === defaultTab ? 'true' : 'false'"
-				:class="{ active: 'general' === defaultTab }"
-			>
-				{{ $i18n.label.general_stats }}
-			</button>
-
-			<button
-				v-if="canView('audience')"
-				type="button"
-				role="tab"
-				id="beehive-widget-tab--audience"
-				class="sui-tab-item"
-				aria-controls="beehive-widget-content--audience"
-				:tabindex="'audience' === defaultTab ? false : '-1'"
-				:aria-selected="'audience' === defaultTab ? 'true' : 'false'"
-				:class="{ active: 'audience' === defaultTab }"
-			>
-				{{ $i18n.label.audience }}
-			</button>
-
-			<button
-				v-if="canView('pages')"
-				type="button"
-				role="tab"
-				id="beehive-widget-tab--top_pages"
-				class="sui-tab-item"
-				aria-controls="beehive-widget-content--top_pages"
-				:tabindex="'pages' === defaultTab ? false : '-1'"
-				:aria-selected="'pages' === defaultTab ? 'true' : 'false'"
-				:class="{ active: 'pages' === defaultTab }"
-			>
-				{{ $i18n.label.top_pages }}
-			</button>
-
-			<button
-				v-if="canView('traffic')"
-				type="button"
-				role="tab"
-				id="beehive-widget-tab--traffic"
-				class="sui-tab-item"
-				aria-controls="beehive-widget-content--traffic"
-				:tabindex="'traffic' === defaultTab ? false : '-1'"
-				:aria-selected="'traffic' === defaultTab ? 'true' : 'false'"
-				:class="{ active: 'traffic' === defaultTab }"
-			>
-				{{ $i18n.label.traffic }}
-			</button>
+			<tab-button
+				v-for="(label, name) in tabs"
+				:name="name"
+				:label="label"
+				:default-tab="defaultTab"
+			/>
 		</div>
 
 		<div class="sui-tabs-content">
@@ -108,6 +59,7 @@ import Traffic from './tabs/traffic'
 import Audience from './tabs/audience'
 import { canViewStats } from '@/helpers/utils'
 import GeneralStats from './tabs/general-stats'
+import TabButton from './components/tab-button'
 
 export default {
 	name: 'WidgetBody',
@@ -115,6 +67,7 @@ export default {
 	props: ['stats'],
 
 	components: {
+		TabButton,
 		GeneralStats,
 		Audience,
 		Pages,
@@ -124,6 +77,12 @@ export default {
 	data() {
 		return {
 			audienceDefault: 'sessions',
+			tabs: {
+				general: this.$i18n.label.general_stats,
+				audience: this.$i18n.label.audience,
+				pages: this.$i18n.label.top_pages,
+				traffic: this.$i18n.label.traffic,
+			},
 		}
 	},
 
@@ -141,6 +100,13 @@ export default {
 	},
 
 	computed: {
+		/**
+		 * Get default tab item.
+		 *
+		 * @since 3.3.8
+		 *
+		 * @return {string}
+		 */
 		defaultTab() {
 			if (this.canView('general')) {
 				return 'general'

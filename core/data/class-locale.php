@@ -4,7 +4,7 @@
  *
  * This class will handle all the strings required in Vue files.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.4
  *
  * @author  Joel James <joel@incsub.com>
@@ -82,6 +82,8 @@ class Locale {
 				'adding'         => __( 'Adding', 'ga_trans' ),
 				'refresh'        => __( 'Refresh data', 'ga_trans' ),
 				'refreshing'     => __( 'Refreshing data', 'ga_trans' ),
+				'reload'         => __( 'Reload data', 'ga_trans' ),
+				'reloading'      => __( 'Reloading data', 'ga_trans' ),
 				'activate'       => __( 'Activate', 'ga_trans' ),
 				'activating'     => __( 'Activating', 'ga_trans' ),
 				'save_changes'   => __( 'Save Changes', 'ga_trans' ),
@@ -227,8 +229,12 @@ class Locale {
 				'client_secret' => __( 'Please enter Client Secret.', 'ga_trans' ),
 			),
 			'desc'        => array(
-				/* translators: %s: Beehive docs link. */
-				'google_setup'           => __( 'If you\'re a site admin and experienced with Google\'s tools, you might want to set up an API Project instead. Need help setting this up? Check the docs <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
+				'google_setup'           => self::hide_doc_links() ?
+					__( 'If you\'re a site admin and experienced with Google\'s tools, you might want to set up an API Project instead.', 'ga_trans' ) :
+					sprintf( /* translators: %s: Beehive docs link. */
+						__( 'If you\'re a site admin and experienced with Google\'s tools, you might want to set up an API Project instead. Need help setting this up? Check the docs <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
+						'https://wpmudev.com/docs/wpmu-dev-plugins/beehive/#set-up-api-project'
+					),
 				'google_account_network' => __( 'Authenticate with Google to easily connect Google Services network-wide and display statistics on all subsites by default.', 'ga_trans' ),
 				'google_account_subsite' => __( 'Authenticate with Google to easily connect Google Services and improve the accuracy of statistics.', 'ga_trans' ),
 				'google_account_single'  => __( 'Authenticate with Google to easily connect Google Services to your website and display statistics in your WordPress Dashboard.', 'ga_trans' ),
@@ -243,8 +249,12 @@ class Locale {
 				/* translators: %1$s: Google support doc link. %2$s WPMUDEV support link. */
 				'google_api_error'         => __( 'We couldn\'t authorize your Google account. Please fill in <a href="%1$s" target="_blank">your API information</a> again, or connect with Google using the button below in side tab. If you\'re still stuck, please <a href="%2$s" target="_blank">contact support</a> for assistance.', 'ga_trans' ),
 				'auth_success'             => __( 'Your Google account has been connected successfully.', 'ga_trans' ),
-				/* translators: %s: WPMUDEV support link. */
-				'auth_failed'              => __( 'We couldn\'t authorize your Google account. Please fill in your API information again, or connect with Google using the button in the side tab. If you\'re still stuck, please <a href="%s" target="_blank">contact support</a> for assistance.', 'ga_trans' ),
+				'auth_failed'              => self::hide_doc_links() ?
+					__( 'We couldn\'t authorize your Google account. Please fill in your API information again, or connect with Google using the button in the side tab.', 'ga_trans' ) :
+					sprintf( /* translators: %s: WPMUDEV support link. */
+						__( 'We couldn\'t authorize your Google account. Please fill in your API information again, or connect with Google using the button in the side tab. If you\'re still stuck, please <a href="%s" target="_blank">contact support</a> for assistance.', 'ga_trans' ),
+						'https://wpmudev.com/get-support/'
+					),
 				'logged_out'               => __( 'You have been successfully logged out.', 'ga_trans' ),
 				'account_setup'            => __( 'Your Google account is connected. You can now view analytics in your WordPress Dashboard.', 'ga_trans' ),
 				'uri_copied'               => __( 'URI redirect copied to clipboard.', 'ga_trans' ),
@@ -322,8 +332,16 @@ class Locale {
 				'connect_google' => __( 'Easily connect with Google by clicking the “Connect with Google” button and pasting the access code below.', 'ga_trans' ),
 			),
 			'notice'      => array(
-				/* translators: %1$s: Google support doc link. %2$s WPMUDEV support link. */
-				'google_connect_error' => __( 'We couldn\'t connect your Google account. Please try reconnecting with the "Connect" button below. Alternately, you can set up a <a href="%1$s" target="_blank">new API project</a> with Google and use that instead. If you\'re still stuck you can <a href="%2$s" target="_blank">contact support</a> for assistance.', 'ga_trans' ),
+				'google_connect_error' => self::hide_doc_links() ?
+					sprintf( /* translators: %s: Google support doc link. */
+						__( 'We couldn\'t connect your Google account. Please try reconnecting with the "Connect" button below. Alternately, you can set up a <a href="%s" target="_blank">new API project</a> with Google and use that instead.', 'ga_trans' ),
+						'https://wpmudev.com/docs/wpmu-dev-plugins/beehive/#set-up-api-project'
+					) :
+					sprintf( /* translators: %1$s: Google support doc link. %2$s WPMUDEV support link. */
+						__( 'We couldn\'t connect your Google account. Please try reconnecting with the "Connect" button below. Alternately, you can set up a <a href="%1$s" target="_blank">new API project</a> with Google and use that instead. If you\'re still stuck you can <a href="%2$s" target="_blank">contact support</a> for assistance.', 'ga_trans' ),
+						'https://wpmudev.com/docs/wpmu-dev-plugins/beehive/#set-up-api-project',
+						'https://wpmudev.com/get-support/'
+					),
 			),
 			'error'       => array(
 				'access_code' => __( 'Please enter access code.', 'ga_trans' ),
@@ -421,16 +439,26 @@ class Locale {
 	public static function welcome() {
 		return array(
 			'title' => array(
-				'new_welcome_title' => __( 'New: Analytics 4 property!', 'ga_trans' ),
+				'new_welcome_title' => __( 'New: Real-Time Visitors!', 'ga_trans' ),
 			),
 			'desc'  => array(
-				'new_welcome_desc'  => __( 'Beehive\'s new integrated Google Analytics 4 feature will allow you to start gathering data and benefit from the latest innovations as they become available, while keeping your current implementation intact. The new Google Analytics 4 is now the default experience for all new properties, so let’s get ready for the next generation of Analytics innovation!', 'ga_trans' ),
-				'new_welcome_desc2' => sprintf(
-				/* translators: %s: Link to GA4 page. */
-					__( 'To learn more about it, check out <a href="%s" target="_blank">What\'s new</a>.', 'ga_trans' ),
-					'https://blog.google/products/marketingplatform/analytics/new_google_analytics'
-				),
+				'new_welcome_desc'  => __( 'Another highly-requested feature to help you understand how your site users are engaging with your content.', 'ga_trans' ),
+				'new_welcome_desc2' => __( 'Real-Time allows you to monitor activity as it happens on your site. You can see how many people are on your site right now and wich devices (categorized as Desktops, Mobile, and Tablets) are being used.', 'ga_trans' ),
 			),
 		);
+	}
+
+	/**
+	 * Check if we need to hide doc links.
+	 *
+	 * From WPMUDEV Dash plugin, members can whitelabel Beehive
+	 * by removing link to WPMUDEV.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return bool
+	 */
+	public static function hide_doc_links() {
+		return apply_filters( 'wpmudev_branding_hide_doc_link', false );
 	}
 }

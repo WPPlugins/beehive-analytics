@@ -21,6 +21,7 @@ class Google_Service_PeopleService_CreateContactGroupRequest extends \Beehive\Go
 {
     protected $contactGroupType = 'Google_Service_PeopleService_ContactGroup';
     protected $contactGroupDataType = '';
+    public $readGroupFields;
     /**
      * @param Google_Service_PeopleService_ContactGroup
      */
@@ -34,6 +35,14 @@ class Google_Service_PeopleService_CreateContactGroupRequest extends \Beehive\Go
     public function getContactGroup()
     {
         return $this->contactGroup;
+    }
+    public function setReadGroupFields($readGroupFields)
+    {
+        $this->readGroupFields = $readGroupFields;
+    }
+    public function getReadGroupFields()
+    {
+        return $this->readGroupFields;
     }
 }
 /*

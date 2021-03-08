@@ -100,6 +100,21 @@ export default {
 		},
 
 		/**
+		 * Check if selected stats item is empty.
+		 *
+		 * @since 3.3.8
+		 *
+		 * @return {boolean}
+		 */
+		isSelectedEmpty() {
+			return (
+				this.isEmpty ||
+				!this.stats[this.selected] ||
+				this.stats[this.selected].length <= 0
+			)
+		},
+
+		/**
 		 * Check if we can get stats in anyway.
 		 *
 		 * @since 3.3.7
@@ -461,7 +476,7 @@ export default {
 		 */
 		changeStatsChart() {
 			// When data is empty.
-			if (this.isEmpty) {
+			if (this.isSelectedEmpty) {
 				this.chartData = {
 					labels: [],
 					datasets: [],
@@ -484,7 +499,7 @@ export default {
 			let colors = this.getSections[this.selected].color
 
 			// Get the title.
-			let title = this.getTitle(vm.selected)
+			let title = this.getTitle(this.selected)
 
 			let chartData = {
 				labels: [],
@@ -504,7 +519,7 @@ export default {
 			}
 
 			// Get stats item.
-			const stats = vm.stats[vm.selected].current
+			const stats = this.stats[this.selected].current
 
 			// Setup data set for the current period.
 			Object.keys(stats).forEach(function (key, idx, array) {

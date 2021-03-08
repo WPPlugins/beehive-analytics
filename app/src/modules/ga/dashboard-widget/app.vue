@@ -13,8 +13,8 @@
 
 <script>
 import { restGet } from '@/helpers/api'
-import WidgetBody from './components/widget-body'
-import WidgetHeader from './components/widget-header'
+import WidgetBody from './views/widget-body'
+import WidgetHeader from './views/widget-header'
 
 export default {
 	name: 'App',

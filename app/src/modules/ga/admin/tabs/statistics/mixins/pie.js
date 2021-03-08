@@ -47,6 +47,17 @@ export default {
 		},
 
 		/**
+		 * Check if we can show stats.
+		 *
+		 * @since 3.3.8
+		 *
+		 * @return {*}
+		 */
+		canGetStats() {
+			return this.$moduleVars.can_get_stats > 0
+		},
+
+		/**
 		 * Get the default chart options for mediums.
 		 *
 		 * @since 3.3.5

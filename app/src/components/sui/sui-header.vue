@@ -13,7 +13,7 @@
 			<a
 				v-if="showDocLink && !$vars.whitelabel.hide_doc_link"
 				class="sui-button sui-button-ghost"
-				href="https://premium.wpmudev.org/docs/wpmu-dev-plugins/beehive/"
+				href="https://wpmudev.com/docs/wpmu-dev-plugins/beehive/"
 				target="_blank"
 			>
 				<i class="sui-icon-academy"></i>

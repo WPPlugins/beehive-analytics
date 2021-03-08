@@ -2,7 +2,7 @@
 /**
  * Stats functionality REST endpoint.
  *
- * @link       http://premium.wpmudev.org
+ * @link       http://wpmudev.com
  * @since      3.2.0
  *
  * @author     Joel James <joel@incsub.com>
@@ -30,9 +30,9 @@ class Stats extends Endpoint {
 	/**
 	 * API endpoint for the current endpoint.
 	 *
-	 * @var string $endpoint
-	 *
 	 * @since 3.2.4
+	 *
+	 * @var string $endpoint
 	 */
 	private $endpoint = '/stats';
 
@@ -193,6 +193,26 @@ class Stats extends Endpoint {
 							'type'        => 'boolean',
 							'description' => __( 'Should force skip cache.', 'ga_trans' ),
 						),
+						'network' => array(
+							'required'    => false,
+							'type'        => 'boolean',
+							'description' => __( 'The network flag.', 'ga_trans' ),
+						),
+					),
+				),
+			)
+		);
+
+		// Route to get real time stats.
+		register_rest_route(
+			$this->get_namespace(),
+			$this->endpoint . '/realtime/',
+			array(
+				array(
+					'methods'             => WP_REST_Server::READABLE,
+					'callback'            => array( $this, 'realtime_stats' ),
+					'permission_callback' => array( $this, 'analytics_permission' ),
+					'args'                => array(
 						'network' => array(
 							'required'    => false,
 							'type'        => 'boolean',
@@ -402,6 +422,34 @@ class Stats extends Endpoint {
 
 		// Send response.
 		return $this->get_response( $list );
+	}
+
+	/**
+	 * Get the statistics page data.
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 *
+	 * @since 3.2.4
+	 *
+	 * @return WP_REST_Response
+	 */
+	public function realtime_stats( $request ) {
+		// Get the required params.
+		$network = $request->get_param( 'network' );
+
+		// Get the stats instance.
+		$stats = Google_Analytics\Stats::instance();
+
+		// Get realtime stats.
+		$stats = $stats->realtime( $network, $exception );
+
+		// Send response.
+		return $this->get_stats_response(
+			array(
+				'stats' => $stats,
+			),
+			$exception
+		);
 	}
 
 	/**

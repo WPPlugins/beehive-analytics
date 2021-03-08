@@ -128,6 +128,7 @@ export default {
 		 */
 		getNavs() {
 			let navs = {
+				'/general': this.$i18n.title.general,
 				'/data': this.$i18n.title.data_settings,
 			}
 

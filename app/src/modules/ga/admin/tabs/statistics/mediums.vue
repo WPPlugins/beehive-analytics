@@ -14,7 +14,10 @@
 				{{ $i18n.label.fetching_data }}
 			</p>
 
-			<p class="sui-description" v-if="!isConnected || isEmpty">
+			<p
+				class="sui-description"
+				v-if="(!isConnected && !canGetStats) || isEmpty"
+			>
 				{{ $i18n.label.no_information }}
 			</p>
 

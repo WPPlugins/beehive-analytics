@@ -2,7 +2,7 @@
 /**
  * The Google helper class.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -150,68 +150,6 @@ class Helper extends Base {
 		 * @since 3.2.0
 		 */
 		return apply_filters( 'beehive_google_auth_url', $url );
-	}
-
-	/**
-	 * Check if current site needs to reauthenticate with Google.
-	 *
-	 * Re-authentication is required when the logged in flag is 1.
-	 *
-	 * @param bool $network Network flag.
-	 *
-	 * @since 3.2.0
-	 *
-	 * @return bool
-	 */
-	public function reauth_required( $network = false ) {
-		// Try to get the login status.
-		$logged_in = (int) beehive_analytics()->settings->get( 'logged_in', 'google_login', $network );
-
-		/**
-		 * 2 - Logged in.
-		 * 1 - Re-auth required.
-		 * 0 - Not logged in.
-		 */
-		$required = ( 1 === $logged_in );
-
-		/**
-		 * Filter hook to modify reauth required status.
-		 *
-		 * @param bool $required Is reauth required?.
-		 *
-		 * @since 3.2.0
-		 */
-		return apply_filters( 'beehive_google_reauth_required', $required );
-	}
-
-	/**
-	 * Check if current site needs to setup with Google.
-	 *
-	 * This should be true only for the first time. If user logged
-	 * in with Google once, this should be false. We can check re-auth
-	 * for that.
-	 *
-	 * @param bool $network Network flag.
-	 *
-	 * @since 3.2.0
-	 *
-	 * @return bool
-	 */
-	public function setup_required( $network = false ) {
-		// Try to get the access token.
-		$token = beehive_analytics()->settings->get( 'access_token', 'google_login', $network );
-
-		// If token is empty, not logged in for the first time.
-		$required = empty( $token );
-
-		/**
-		 * Filter hook to modify setup required status.
-		 *
-		 * @param bool $required Is setup required?.
-		 *
-		 * @since 3.2.0
-		 */
-		return apply_filters( 'beehive_google_reauth_required', $required );
 	}
 
 	/**

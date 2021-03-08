@@ -10,7 +10,7 @@
 					role="button"
 					class="sui-button"
 					target="_blank"
-					href="https://premium.wpmudev.org/blog/tutorials/tutorial-category/beehive-pro/"
+					href="https://wpmudev.com/blog/tutorials/tutorial-category/beehive-pro/"
 				>
 					<span
 						class="sui-icon-open-new-window"

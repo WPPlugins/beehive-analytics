@@ -2,7 +2,7 @@
 /**
  * The Google general data class.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -47,6 +47,10 @@ class Data extends Google_API {
 			),
 			'600314239770-5huksonskhpspttt9euamsd2vfv3m0gr.apps.googleusercontent.com' => array(
 				'secret' => 'z02i4rsfhTLNC0hYjLJgn5P_',
+				'weight' => 5,
+			),
+			'928518476274-818pcuoanph73nduovspp3g9gvs8u3ho.apps.googleusercontent.com' => array(
+				'secret' => 'iG7m1aeBsZ7S1WWcrC_YUzNN',
 				'weight' => 5,
 			),
 		);

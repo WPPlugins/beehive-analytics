@@ -14,7 +14,10 @@
 				{{ $i18n.label.fetching_data }}
 			</p>
 
-			<p class="sui-description" v-if="!isConnected || isEmpty">
+			<p
+				class="sui-description"
+				v-if="(!isConnected && !canGetStats) || isEmpty"
+			>
 				{{ $i18n.label.no_information }}
 			</p>
 
@@ -65,6 +68,17 @@ export default {
 		 */
 		isEmpty() {
 			return Object.keys(this.stats).length <= 0 || !this.stats.pages
+		},
+
+		/**
+		 * Check if we can show stats.
+		 *
+		 * @since 3.3.8
+		 *
+		 * @return {*}
+		 */
+		canGetStats() {
+			return this.$moduleVars.can_get_stats > 0
 		},
 	},
 }

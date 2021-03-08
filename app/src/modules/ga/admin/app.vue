@@ -83,11 +83,11 @@
 <script>
 import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
-import { hasStatisticsAccess, hasSettingsAccess } from '@/helpers/utils'
 import SuiCheckbox from '@/components/sui/sui-checkbox'
 import MobileNav from '@/components/elements/mobile-nav'
 import RefreshButton from '@/components/elements/refresh-button'
 import SuiCalendarRange from '@/components/sui/sui-calendar-range'
+import { hasStatisticsAccess, hasSettingsAccess } from '@/helpers/utils'
 
 export default {
 	name: 'App',

@@ -11,84 +11,15 @@
 		<div class="beehive-tabs">
 			<div class="beehive-tabs-menu">
 				<div role="tablist" class="beehive-tabs-menu-wrapper">
-					<button
-						role="tab"
-						class="beehive-tab"
-						aria-controls="beehive-audience-chart"
+					<chart-button
 						v-for="(item, key) in sections"
 						:key="key"
-						:class="buttonClass(key)"
-						:aria-selected="ariaSelected(key)"
-						:tabindex="tabIndex(key)"
-						@click="changeTab(key)"
-					>
-						<span class="beehive-item-wrapper">
-							<span class="beehive-item-title">
-								{{ item.title }}
-							</span>
-							<span
-								class="beehive-item-value"
-								v-if="!isLoggedIn || isEmpty"
-							>
-								0
-							</span>
-							<span class="beehive-item-stats" v-else>
-								<span class="beehive-item-value">
-									{{ getValue(key) }}
-								</span>
-
-								<span
-									class="beehive-item-trend beehive-red"
-									v-if="
-										getTrendValue(key) > 0 &&
-										'bounce_rates' === key
-									"
-								>
-									<i
-										class="sui-icon-arrow-up sui-sm"
-										aria-hidden="true"
-									></i>
-									{{ Math.abs(getTrendValue(key)) }}%
-								</span>
-								<span
-									class="beehive-item-trend beehive-green"
-									v-else-if="getTrendValue(key) > 0"
-								>
-									<i
-										class="sui-icon-arrow-up sui-sm"
-										aria-hidden="true"
-									></i>
-									{{ Math.abs(getTrendValue(key)) }}%
-								</span>
-								<span
-									class="beehive-item-trend beehive-green"
-									v-else-if="
-										getTrendValue(key) < 0 &&
-										'bounce_rates' === key
-									"
-								>
-									<i
-										class="sui-icon-arrow-down sui-sm"
-										aria-hidden="true"
-									></i>
-									{{ Math.abs(getTrendValue(key)) }}%
-								</span>
-								<span
-									class="beehive-item-trend beehive-red"
-									v-else-if="getTrendValue(key) < 0"
-								>
-									<i
-										class="sui-icon-arrow-down sui-sm"
-										aria-hidden="true"
-									></i>
-									{{ Math.abs(getTrendValue(key)) }}%
-								</span>
-								<span class="beehive-item-trend" v-else>
-									0%
-								</span>
-							</span>
-						</span>
-					</button>
+						:title="item.title"
+						:name="key"
+						:stats="stats"
+						:selected-item="selectedTab"
+						@tabChange="changeTab"
+					/>
 				</div>
 			</div>
 			<div id="beehive-audience-chart" class="beehive-tab-panel">
@@ -96,7 +27,7 @@
 					class="beehive-chart"
 					role="img"
 					aria-hidden="true"
-					:id="lineChartId"
+					id="beehive-audience-line-chart"
 					:chart-data="chartData"
 					:options="getOptions"
 				/>
@@ -112,17 +43,10 @@
 				</sui-notice>
 
 				<sui-notice
-					v-else-if="!canGetStats && !isLoggedIn"
+					v-else-if="!canGetStats && !isConnected"
 					type="error"
 				>
-					<p
-						v-html="
-							sprintf(
-								$i18n.notice.auth_required,
-								$vars.urls.accounts
-							)
-						"
-					></p>
+					<p v-html="$i18n.notice.auth_required"></p>
 				</sui-notice>
 			</div>
 		</div>
@@ -132,26 +56,29 @@
 <script>
 import moment from 'moment'
 import UsersDonut from './audience/users-donut'
+import ChartButton from './audience/chart-button'
 import SuiNotice from '@/components/sui/sui-notice'
 import LineChart from '@/components/charts/line-chart'
 
 export default {
 	name: 'Audience',
 
-	props: ['stats', 'compare', 'selectedItem', 'activeTab'],
+	props: {
+		stats: Object | Array,
+		selectedItem: String,
+		activeTab: String,
+	},
 
 	components: {
-		UsersDonut,
 		LineChart,
 		SuiNotice,
+		UsersDonut,
+		ChartButton,
 	},
 
 	data() {
 		return {
-			pieChartId: 'beehive-audience-pie-chart',
-			lineChartId: 'beehive-audience-line-chart',
 			selectedTab: this.selectedItem, // Default item.
-
 			sections: {
 				sessions: {
 					color: '#17A8E3',
@@ -178,15 +105,91 @@ export default {
 					title: this.$i18n.label.bounce_rates,
 				},
 			},
-
 			chartData: {
 				labels: [],
 				datasets: [],
 			},
-
 			chartOptions: {},
+		}
+	},
 
-			defaultChartOptions: {
+	watch: {
+		// When stats change, update chart.
+		stats(newStats) {
+			this.changeStatsChart()
+		},
+
+		// When tab is changed, update the chart.
+		selectedTab(tab) {
+			this.changeStatsChart()
+		},
+
+		selectedItem(tab) {
+			this.selectedTab = tab
+		},
+	},
+
+	computed: {
+		/**
+		 * Check if stats are empty.
+		 *
+		 * @since 3.2.4
+		 *
+		 * @returns {boolean}
+		 */
+		isEmpty() {
+			return Object.keys(this.stats).length <= 0
+		},
+
+		/**
+		 * Check if user has logged in to Google.
+		 *
+		 * @since 3.2.4
+		 *
+		 * @returns {boolean}
+		 */
+		isConnected() {
+			return this.$store.state.helpers.google.logged_in
+		},
+
+		/**
+		 * Get the options for the chart.
+		 *
+		 * @since 3.2.4
+		 *
+		 * @returns {object}
+		 */
+		getOptions() {
+			if (this.isEmpty) {
+				return {
+					responsive: true,
+					maintainAspectRatio: false,
+				}
+			} else {
+				return this.chartOptions
+			}
+		},
+
+		/**
+		 * Check if we can get the stats.
+		 *
+		 * @since 3.2.4
+		 *
+		 * @returns {boolean}
+		 */
+		canGetStats() {
+			return this.$moduleVars.can_get_stats
+		},
+
+		/**
+		 * Get the default options for the chart.
+		 *
+		 * @since 3.3.8
+		 *
+		 * @return {*}
+		 */
+		defaultChartOptions() {
+			return {
 				legend: {
 					display: false,
 				},
@@ -240,120 +243,7 @@ export default {
 				},
 				responsive: true,
 				maintainAspectRatio: false,
-			},
-		}
-	},
-
-	watch: {
-		// When stats change, update chart.
-		stats(newStats) {
-			this.changeStatsChart()
-		},
-
-		// When tab is changed, update the chart.
-		selectedTab(tab) {
-			this.changeStatsChart()
-		},
-
-		selectedItem(tab) {
-			this.selectedTab = tab
-		},
-	},
-
-	computed: {
-		/**
-		 * Check if stats are empty.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {boolean}
-		 */
-		isEmpty() {
-			return Object.keys(this.stats).length <= 0
-		},
-
-		/**
-		 * Check if user has logged in to Google.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {boolean}
-		 */
-		isLoggedIn() {
-			return this.$store.state.helpers.google.logged_in
-		},
-
-		/**
-		 * Get tab button active class.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {object}
-		 */
-		buttonClass() {
-			return function (tab) {
-				return {
-					'beehive-active': this.selectedTab === tab,
-					'beehive-empty-tab': this.isEmpty,
-				}
 			}
-		},
-
-		/**
-		 * Get aria-selected attribute value.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {boolean}
-		 */
-		ariaSelected() {
-			return function (tab) {
-				// Should be string.
-				return tab === this.selectedTab ? 'true' : 'false'
-			}
-		},
-
-		/**
-		 * Get the tabindex value.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {int|boolean}
-		 */
-		tabIndex() {
-			return function (tab) {
-				// Should be string.
-				return tab === this.selectedTab ? -1 : false
-			}
-		},
-
-		/**
-		 * Get the options for the chart.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {object}
-		 */
-		getOptions() {
-			if (this.isEmpty) {
-				return {
-					responsive: true,
-					maintainAspectRatio: false,
-				}
-			} else {
-				return this.chartOptions
-			}
-		},
-
-		/**
-		 * Check if we can get the stats.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {boolean}
-		 */
-		canGetStats() {
-			return this.$moduleVars.can_get_stats
 		},
 	},
 
@@ -366,7 +256,7 @@ export default {
 		 * @returns {string}
 		 */
 		getTitle(name) {
-			return this.sections[name].title
+			return this.sections[name] ? this.sections[name].title : ''
 		},
 
 		/**
@@ -376,55 +266,8 @@ export default {
 		 *
 		 * @returns {void}
 		 */
-		changeTab(tab) {
-			this.selectedTab = tab
-		},
-
-		/**
-		 * Get the value of current section.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {mixed}
-		 */
-		getValue(key) {
-			let value = 0
-
-			if (
-				this.stats.summary &&
-				this.stats.summary[key] &&
-				this.stats.summary[key].value
-			) {
-				value = this.stats.summary[key].value
-			}
-
-			// Bounce rates should have %.
-			if ('bounce_rates' === key) {
-				value = value + '%'
-			}
-
-			return value
-		},
-
-		/**
-		 * Get the trend value of the item.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @returns {int}
-		 */
-		getTrendValue(key) {
-			let value = 0
-
-			if (
-				this.stats.summary &&
-				this.stats.summary[key] &&
-				this.stats.summary[key].trend
-			) {
-				value = this.stats.summary[key].trend
-			}
-
-			return value
+		changeTab(name) {
+			this.selectedTab = name
 		},
 
 		/**
@@ -441,6 +284,13 @@ export default {
 					datasets: [],
 				}
 
+				return
+			}
+
+			if (
+				!this.sections[this.selectedTab] ||
+				!this.stats[this.selectedTab]
+			) {
 				return
 			}
 

@@ -2,7 +2,7 @@
 /**
  * The internationalization class of the plugin.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.4
  *
  * @author  Joel James <joel@incsub.com>

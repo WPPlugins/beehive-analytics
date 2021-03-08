@@ -7,7 +7,7 @@
 			<advertising />
 			<pro-sites v-if="showProSites" />
 			<exclude-roles />
-			<post-type-statistics />
+			<post-type-statistics v-if="!isNetwork()" />
 		</div>
 		<box-footer :processing="processing" @submit="$emit('submit')" />
 	</div>

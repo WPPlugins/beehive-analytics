@@ -21,14 +21,13 @@
 
 		<summary-widget :stats="stats.summary" :loading="loading" />
 
-		<div class="sui-row" v-if="showTutorials">
-			<div class="sui-col">
-				<tutorials-slider
-					:title="$i18n.title.tutorials"
-					category="11229"
-					viewAll="https://premium.wpmudev.org/blog/tutorials/tutorial-category/beehive-pro/"
-				/>
-			</div>
+		<div class="beehive-tutorials-slider-box">
+			<tutorials-slider
+				:title="$i18n.title.tutorials"
+				category="11229"
+				viewAll="https://wpmudev.com/blog/tutorials/tutorial-category/beehive-pro/"
+				v-if="showTutorials"
+			/>
 		</div>
 
 		<div class="sui-row">

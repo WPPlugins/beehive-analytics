@@ -244,6 +244,7 @@ return array(
     'Beehive\\Google_Service_PeopleService_FileAs' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/FileAs.php',
     'Beehive\\Google_Service_PeopleService_Gender' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/Gender.php',
     'Beehive\\Google_Service_PeopleService_GetPeopleResponse' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/GetPeopleResponse.php',
+    'Beehive\\Google_Service_PeopleService_GroupClientData' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/GroupClientData.php',
     'Beehive\\Google_Service_PeopleService_ImClient' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/ImClient.php',
     'Beehive\\Google_Service_PeopleService_Interest' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/Interest.php',
     'Beehive\\Google_Service_PeopleService_ListConnectionsResponse' => $vendorDir . '/google/apiclient-services/src/Google/Service/PeopleService/ListConnectionsResponse.php',

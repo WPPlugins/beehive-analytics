@@ -14,13 +14,15 @@ $sui-image-path: '~@wpmudev/shared-ui/dist/images/';
 @import '../../../styles/components/chart-pie';
 @import '../../../styles/components/chart-tooltip';
 @import '../../../styles/components/chart-map';
+@import '../../../styles/components/chart-progress';
+@import '../../../styles/components/visitors';
 
 // Onboarding.
 @import '../../../styles/modals/onboarding';
 
 // Statistics.
-@import 'statistics/pages';
-@import 'statistics/actions';
-@import 'statistics/visitors';
-@import 'statistics/chart-tooltips';
-@import 'statistics/chart-legend';
+@import '../../../styles/statistics/pages';
+@import '../../../styles/statistics/actions';
+@import '../../../styles/statistics/visitors';
+@import '../../../styles/statistics/chart-tooltips';
+@import '../../../styles/statistics/chart-legend';

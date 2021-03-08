@@ -2,7 +2,7 @@
 /**
  * The Google API request setup class.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -15,14 +15,17 @@ namespace Beehive\Core\Modules\Google_Analytics\Stats;
 defined( 'WPINC' ) || die;
 
 use Exception;
+use Google_Service_Exception;
 use Beehive\Core\Helpers\General;
 use Beehive\Core\Utils\Abstracts\Base;
+use Beehive\Core\Modules\Google_Auth\Auth;
 use Beehive\Core\Modules\Google_Analytics\Data;
 use Beehive\Core\Modules\Google_Analytics\Helper;
 use Beehive\Google_Service_AnalyticsReporting_Metric;
 use Beehive\Google_Service_AnalyticsReporting_OrderBy;
 use Beehive\Google_Service_AnalyticsReporting_Dimension;
 use Beehive\Google_Service_AnalyticsReporting_DateRange;
+use Beehive\Google_Service_Analytics as Google_Analytics;
 use Beehive\Google_Service_AnalyticsReporting_ReportRequest;
 use Beehive\Google_Service_AnalyticsReporting_DimensionFilter;
 use Beehive\Google_Service_AnalyticsReporting_MetricFilterClause;
@@ -38,54 +41,54 @@ class Request extends Base {
 	/**
 	 * GA account id to get reports for.
 	 *
-	 * @var string
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var string
 	 */
 	private $account;
 
 	/**
 	 * Get dimension based on the period.
 	 *
-	 * @var string $period_dimension
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var string $period_dimension
 	 */
 	private $period_dimension = 'date';
 
 	/**
 	 * Current period's date range object.
 	 *
-	 * @var Google_Service_AnalyticsReporting_DateRange $current_period
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var Google_Service_AnalyticsReporting_DateRange $current_period
 	 */
 	private $current_period;
 
 	/**
 	 * Previous period's date range object.
 	 *
-	 * @var Google_Service_AnalyticsReporting_DateRange $previous_period
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var Google_Service_AnalyticsReporting_DateRange $previous_period
 	 */
 	private $previous_period;
 
 	/**
 	 * Network flag for the request.
 	 *
-	 * @var bool $network
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var bool $network
 	 */
 	private $network = false;
 
 	/**
 	 * API class instance.
 	 *
-	 * @var API $api
-	 *
 	 * @since 3.2.0
+	 *
+	 * @var API $api
 	 */
 	private $api;
 
@@ -198,6 +201,63 @@ class Request extends Base {
 		}
 
 		return $requests;
+	}
+
+	/**
+	 * Set API request for the realtime stats and get stats.
+	 *
+	 * Note: This method doesn't cache anything.
+	 *
+	 * @param bool            $network   Network flag.
+	 * @param \Exception|bool $exception Exception if any.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return array $requests
+	 */
+	public function realtime( $network = false, &$exception = false ) {
+		// Setup account.
+		$this->setup_account( $network );
+
+		// Setup login.
+		Api::instance()->setup( $network );
+
+		// Analytics V3 instance.
+		$analytics = new Google_Analytics( Auth::instance()->client() );
+
+		try {
+			// Get the stats.
+			$results = $analytics->data_realtime->get(
+				'ga:' . $this->account,
+				'rt:activeUsers',
+				array(
+					'dimensions' => 'rt:deviceCategory',
+				)
+			);
+
+			// Format the stats data for the requested type.
+			$stats = Format::instance()->format_realtime( $results );
+		} catch ( Google_Service_Exception $e ) {
+			// Default value.
+			$stats = array(
+				'total'        => 0,
+				'total_simple' => 0,
+				'devices'      => array(),
+			);
+
+			$exception = $e;
+		} catch ( Exception $e ) {
+			// Default value.
+			$stats = array(
+				'total'        => 0,
+				'total_simple' => 0,
+				'devices'      => array(),
+			);
+
+			$exception = $e;
+		}
+
+		return $stats;
 	}
 
 	/**
@@ -482,10 +542,20 @@ class Request extends Base {
 
 		$dimensions = $this->get_dimensions( array( 'socialNetwork' ) );
 
+		// Filter only social channels.
+		$dimension_filters[] = $this->get_dimension_filter(
+			array(
+				'channelGrouping' => array(
+					'value'    => 'Social',
+					'operator' => 'EXACT',
+				),
+			)
+		);
+
 		// Order by sessions.
 		$orders = $this->get_orders( array( 'sessions' ) );
 
-		return $this->get_request( $periods, $metrics, $dimensions, $orders );
+		return $this->get_request( $periods, $metrics, $dimensions, $orders, $dimension_filters );
 	}
 
 	/**
@@ -771,7 +841,7 @@ class Request extends Base {
 	 * @return Google_Service_AnalyticsReporting_OrderBy[]
 	 */
 	public function get_orders( $fields = array() ) {
-		// Empty the sortings.
+		// Empty the sorting.
 		$orders = array();
 
 		// Only when fields are not empty.
@@ -1010,7 +1080,7 @@ class Request extends Base {
 	 * Set url filter for the single site stats.
 	 *
 	 * When stats are loaded using the login from network
-	 * admin, we need to show stats only for the currently viewing
+	 * setup, we need to show stats only for the currently viewing
 	 * single site.
 	 *
 	 * @since 3.2.0
@@ -1042,7 +1112,7 @@ class Request extends Base {
 		// Remove the protocols.
 		$url_parts = explode( '/', str_replace( array( 'http://', 'https://' ), '', $url ) );
 
-		// Incase it is empty, try site url.
+		// In case it is empty, try site url.
 		if ( ! $url_parts ) {
 			$url_parts = explode( '/', str_replace( array( 'http://', 'https://' ), '', site_url() ) );
 		}

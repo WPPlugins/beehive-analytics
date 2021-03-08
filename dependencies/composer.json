@@ -1,6 +1,6 @@
 {
     "name": "incsub\/google-analytics-async",
-    "version": "3.3.7",
+    "version": "3.3.8",
     "description": "Beehive Analytics",
     "keywords": [
         "google",
@@ -8,12 +8,12 @@
         "google-analytics",
         "statistics"
     ],
-    "homepage": "https:\/\/premium.wpmudev.org\/project\/beehive-analytics-pro\/",
+    "homepage": "https:\/\/wpmudev.com\/project\/beehive-analytics-pro\/",
     "license": "GPL-2.0+",
     "authors": [
         {
             "name": "Incsub",
-            "homepage": "https:\/\/premium.wpmudev.org"
+            "homepage": "https:\/\/wpmudev.com"
         }
     ],
     "type": "wordpress-plugin",

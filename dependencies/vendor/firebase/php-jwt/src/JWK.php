@@ -3,6 +3,7 @@
 namespace Beehive\Firebase\JWT;
 
 use DomainException;
+use InvalidArgumentException;
 use UnexpectedValueException;
 /**
  * JSON Web Key implementation, based on this spec:
@@ -38,7 +39,7 @@ class JWK
             throw new \UnexpectedValueException('"keys" member must exist in the JWK Set');
         }
         if (empty($jwks['keys'])) {
-            throw new \Beehive\Firebase\JWT\InvalidArgumentException('JWK Set did not contain any keys');
+            throw new \InvalidArgumentException('JWK Set did not contain any keys');
         }
         foreach ($jwks['keys'] as $k => $v) {
             $kid = isset($v['kid']) ? $v['kid'] : $k;
@@ -67,7 +68,7 @@ class JWK
     private static function parseKey(array $jwk)
     {
         if (empty($jwk)) {
-            throw new \Beehive\Firebase\JWT\InvalidArgumentException('JWK must not be empty');
+            throw new \InvalidArgumentException('JWK must not be empty');
         }
         if (!isset($jwk['kty'])) {
             throw new \UnexpectedValueException('JWK must contain a "kty" parameter');

@@ -2,7 +2,7 @@
 /**
  * The Google API setup class.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -153,7 +153,7 @@ class API extends Google_API {
 	 *
 	 * @since 3.2.0
 	 */
-	private function setup( $network = false ) {
+	public function setup( $network = false ) {
 		// Set auth data.
 		Google_Auth\Helper::instance()->setup_auth( $network );
 

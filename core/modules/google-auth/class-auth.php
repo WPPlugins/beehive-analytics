@@ -2,7 +2,7 @@
 /**
  * The Google auth class.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -31,9 +31,9 @@ class Auth extends Base {
 	/**
 	 * Google client instance.
 	 *
+	 * @since 3.2.0
 	 * @var Google_Client
 	 *
-	 * @since 3.2.0
 	 */
 	private $client;
 
@@ -163,13 +163,13 @@ class Auth extends Base {
 	/**
 	 * Setup the Google Client instance using default API keys.
 	 *
-	 * This is not a recommeded method. But if user would like to
+	 * This is not a recommended method. But if user would like to
 	 * connect with Google without API keys, we could let them using
 	 * the default hardcoded API keys.
-	 * If client ID is specificed, we will use that client ID and it's
+	 * If client ID is specified, we will use that client ID and it's
 	 * client secret pair.
 	 *
-	 * @param bool   $network Network flag.
+	 * @param bool   $network   Network flag.
 	 * @param string $client_id Client ID.
 	 *
 	 * @since 3.2.0
@@ -201,19 +201,21 @@ class Auth extends Base {
 		 * Filter to change default client ID.
 		 *
 		 * @param string $default_client_id Default client ID.
+		 * @param bool   $network           Network flag.
 		 *
 		 * @since 3.0.0
 		 */
-		$default_client_id = apply_filters( 'beehive_google_default_client_id', $credential['client_id'] );
+		$default_client_id = apply_filters( 'beehive_google_default_client_id', $credential['client_id'], $network );
 
 		/**
 		 * Filter to change default client secret.
 		 *
 		 * @param string $default_client_secret Default client secret.
+		 * @param bool   $network               Network flag.
 		 *
 		 * @since 3.0.0
 		 */
-		$default_client_secret = apply_filters( 'beehive_google_default_client_secret', $credential['client_secret'] );
+		$default_client_secret = apply_filters( 'beehive_google_default_client_secret', $credential['client_secret'], $network );
 
 		// Setup using default credentials.
 		$this->setup( $network, $default_client_id, $default_client_secret );
@@ -357,7 +359,7 @@ class Auth extends Base {
 		// Prepare for the random selection.
 		foreach ( $client_ids as $key => $client_id ) {
 			if ( isset( $default_creds[ $client_id ]['weight'] ) ) {
-				for ( $i = 0; $i < $default_creds[ $client_id ]['weight']; $i++ ) {
+				for ( $i = 0; $i < $default_creds[ $client_id ]['weight']; $i ++ ) {
 					$keys[] = $key;
 				}
 			}

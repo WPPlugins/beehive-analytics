@@ -6,8 +6,8 @@ $loader = require_once __DIR__.'/autoload.php';
 
 // Aliases for the whitelisted classes. For more information see:
 // https://github.com/humbug/php-scoper/blob/master/README.md#class-whitelisting
-if (!class_exists('ComposerAutoloaderInit7cf6a135cb77cf1a694b9d73ef7a883e', false)) {
-    class_exists('Beehive\ComposerAutoloaderInit7cf6a135cb77cf1a694b9d73ef7a883e');
+if (!class_exists('ComposerAutoloaderInit4f2334bd66375847caf3dbedc20023df', false)) {
+    class_exists('Beehive\ComposerAutoloaderInit4f2334bd66375847caf3dbedc20023df');
 }
 if (!class_exists('Google_Service_AnalyticsReporting_PageviewData', false)) {
     class_exists('Beehive\Google_Service_AnalyticsReporting_PageviewData');
@@ -206,6 +206,9 @@ if (!class_exists('Google_Service_PeopleService_CalendarUrl', false)) {
 }
 if (!class_exists('Google_Service_PeopleService_ContactGroupResponse', false)) {
     class_exists('Beehive\Google_Service_PeopleService_ContactGroupResponse');
+}
+if (!class_exists('Google_Service_PeopleService_GroupClientData', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_GroupClientData');
 }
 if (!class_exists('Google_Service_PeopleService_Status', false)) {
     class_exists('Beehive\Google_Service_PeopleService_Status');
@@ -883,9 +886,9 @@ if (!function_exists('phpseclib_safe_serialize')) {
         return \Beehive\phpseclib_safe_serialize(...func_get_args());
     }
 }
-if (!function_exists('composerRequire7cf6a135cb77cf1a694b9d73ef7a883e')) {
-    function composerRequire7cf6a135cb77cf1a694b9d73ef7a883e() {
-        return \Beehive\composerRequire7cf6a135cb77cf1a694b9d73ef7a883e(...func_get_args());
+if (!function_exists('composerRequire4f2334bd66375847caf3dbedc20023df')) {
+    function composerRequire4f2334bd66375847caf3dbedc20023df() {
+        return \Beehive\composerRequire4f2334bd66375847caf3dbedc20023df(...func_get_args());
     }
 }
 if (!function_exists('zend_monitor_custom_event')) {

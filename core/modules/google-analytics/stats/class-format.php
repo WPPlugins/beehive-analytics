@@ -6,7 +6,7 @@
  * response is really complex. We need to properly format the response.
  * Modify with caution.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -19,6 +19,7 @@ namespace Beehive\Core\Modules\Google_Analytics\Stats;
 defined( 'WPINC' ) || die;
 
 use Beehive\Core\Utils\Abstracts\Base;
+use Beehive\Google_Service_Analytics_RealtimeData;
 
 /**
  * Class Format
@@ -89,6 +90,64 @@ class Format extends Base {
 			default:
 				$stats = array();
 				break;
+		}
+
+		return $stats;
+	}
+
+	/**
+	 * Format the API request response data for realtime stats.
+	 *
+	 * We are getting all the stats data in a weired format.
+	 *
+	 * @param Google_Service_Analytics_RealtimeData $reports Report data.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return array
+	 */
+	public function format_realtime( $reports ) {
+		// Default stats.
+		$stats = array(
+			'total'        => 0,
+			'total_simple' => 0,
+			'devices'      => array(
+				'desktop' => array(
+					'device' => __( 'Desktop', 'ga_trans' ),
+					'users'  => 0,
+				),
+				'mobile'  => array(
+					'device' => __( 'Mobile', 'ga_trans' ),
+					'users'  => 0,
+				),
+				'tablet'  => array(
+					'device' => __( 'Tablet', 'ga_trans' ),
+					'users'  => 0,
+				),
+			),
+		);
+
+		if ( ! empty( $reports ) ) {
+			// Report data.
+			$rows = $reports->getRows();
+			// Total values.
+			$total = $reports->getTotalsForAllResults();
+
+			// Set total value.
+			$stats['total']        = empty( $total['rt:activeUsers'] ) ? 0 : $total['rt:activeUsers'];
+			$stats['total_simple'] = empty( $total['rt:activeUsers'] ) ? 0 : $this->number_to_simple_text( $total['rt:activeUsers'] );
+
+			if ( ! empty( $rows ) ) {
+				foreach ( $rows as $row ) {
+					// Get the device name.
+					$name = strtolower( $row[0] );
+					// Set stats.
+					$stats['devices'][ $name ] = array(
+						'device' => ucwords( $name ),
+						'users'  => $row[1],
+					);
+				}
+			}
 		}
 
 		return $stats;
@@ -1076,5 +1135,42 @@ class Format extends Base {
 		}
 
 		return isset( $data[ $dimension ] ) ? $data[ $dimension ] : '';
+	}
+
+	/**
+	 * Format the numeric number to a simplest form (1k, 1m).
+	 *
+	 * @param int $number Number.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return string
+	 */
+	public function number_to_simple_text( $number ) {
+		// Suffixes.
+		$suffixes = array( '', 'k', 'm', 'g', 't' );
+
+		$index = 0;
+
+		while ( abs( $number ) >= 1000 && $index < 5 ) {
+			$index ++;
+			$number /= 1000;
+		}
+
+		// Get the number.
+		$output = $number > 0 ? floor( $number * 1000 ) / 1000 : ceil( $number * 1000 ) / 1000;
+
+		// Add suffix.
+		$output = $output . $suffixes[ $index ];
+
+		/**
+		 * Filter to modify the number to simple text output.
+		 *
+		 * @param string $output Output.
+		 * @param int    $number Number.
+		 *
+		 * @since 3.3.8
+		 */
+		return apply_filters( 'beehive_number_to_simple_text', $output, $number );
 	}
 }

@@ -12,6 +12,7 @@ import {
 	isMultisite,
 	isSubsite,
 	isNetworkWide,
+	hideDocLinks,
 } from '@/helpers/utils'
 
 Vue.config.productionTip = false
@@ -27,6 +28,7 @@ Vue.mixin({
 		isMultisite,
 		isSubsite,
 		isNetworkWide,
+		hideDocLinks,
 	},
 })
 

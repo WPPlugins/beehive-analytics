@@ -2,7 +2,7 @@
 /**
  * The Google analytics stats class.
  *
- * @link    http://premium.wpmudev.org
+ * @link    http://wpmudev.com
  * @since   3.2.0
  *
  * @author  Joel James <joel@incsub.com>
@@ -77,6 +77,47 @@ class Stats extends Google_API {
 		 * @since 3.2.0
 		 */
 		return apply_filters( 'beehive_google_stats', $stats, $from, $to, $network );
+	}
+
+	/**
+	 * Get realtime stats data.
+	 *
+	 * Call this method only when necessary. We will make one API
+	 * request to Google everytime.
+	 *
+	 * @param bool            $network   Network flag.
+	 * @param \Exception|bool $exception Exception if any.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return array
+	 */
+	public function realtime( $network = false, &$exception = false ) {
+		// Default value.
+		$stats = array(
+			'total'        => 0,
+			'total_simple' => 0,
+			'devices'      => array(),
+		);
+
+		// Check if logged in.
+		if ( Helper::instance()->can_get_stats( $network, $exception ) ) {
+			// Request instance.
+			$request = Request::instance();
+
+			// If cache data is empty set request.
+			$stats = $request->realtime( $network, $exception );
+		}
+
+		/**
+		 * Alter the realtime stats data.
+		 *
+		 * @param array $stats   Stats data.
+		 * @param bool  $network Network flag.
+		 *
+		 * @since 3.3.8
+		 */
+		return apply_filters( 'beehive_google_realtime_stats', $stats, $network );
 	}
 
 	/**

@@ -1,5 +1,6 @@
 <template>
 	<image-tag
+		class="beehive-rebranded-logo"
 		:src="rebrandedImage"
 		:srcset="false"
 		:alt="alt"

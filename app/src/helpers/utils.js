@@ -290,3 +290,16 @@ export function hasSettingsAccess() {
 export function hasPermissionsAccess() {
 	return window.beehiveModuleVars.show_permissions > 0
 }
+
+/**
+ * Check if the whitelabel hide docs option is active.
+ *
+ * We will use the localized var from PHP.
+ *
+ * @since 3.3.8
+ *
+ * @return {boolean}
+ */
+export function hideDocLinks() {
+	return window.beehiveVars.whitelabel.hide_doc_link > 0
+}

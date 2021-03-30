@@ -5,7 +5,7 @@
 		<fragment v-if="!$vars.whitelabel.hide_branding">
 			<ul v-if="$vars.flags.is_pro" class="sui-footer-nav">
 				<li>
-					<a href="https://wpmudev.com/hub/" target="_blank">
+					<a href="https://wpmudev.com/hub2/" target="_blank">
 						{{ $i18n.footer.hub }}
 					</a>
 				</li>

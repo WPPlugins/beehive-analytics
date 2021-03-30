@@ -1,15 +1,15 @@
 === Beehive Analytics - Google Analytics Dashboard ===
 Plugin Name: Beehive Analytics - Google Analytics Dashboard
-Version: 3.3.8
+Version: 3.3.9
 Plugin URI: https://wpmudev.com/project/beehive-analytics-pro/
 Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
 Author URI: https://wpmudev.com/
 Author: WPMU DEV
 Contributors: WPMUDEV
-Requires at least: 4.6
+Requires at least: 5.2
 Tested up to: 5.7
 Requires PHP: 5.4
-Stable tag: 3.3.8
+Stable tag: 3.3.9
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -94,7 +94,7 @@ Hey! This is Beehive, your trusted analytics dashboard and reporting for WordPre
 - [Defender](https://wordpress.org/plugins/defender-security/) - Security, Monitoring and Hack Protection
 - [SmartCrawl](https://wordpress.org/plugins/smartcrawl-seo/) - SEO Checker, Analyzer, and Optimizer
 
-And if you need ALL our Pro plugins, services, AND 24/7 WordPress support, get WPMU DEV membership! You can try it free for 30 days: [wpmudev.com](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=link_wpmudev#trial)
+And if you need ALL our Pro plugins, services, AND 24/7 WordPress support, get WPMU DEV membership! You can try it free for 7 days: [wpmudev.com](https://wpmudev.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=beehive-readme&utm_content=link_wpmudev#trial)
 
 My superhero friends run the WPMU DEV Blog, your source for the very best WordPress tutorials. If you need to be in the know about WordPress, check it out.
 
@@ -124,6 +124,12 @@ Beehive includes tools that make it easy for you to comply with data protection 
 6. Give capabilities based on user role
 
 == Changelog ==
+
+= 3.3.9 ( 2021-03-16 ) =
+
+- Enhance: Update links to wpmudev.com.
+- Fix: Tutorials are not loading.
+- Fix: Submodule is not initialized.
 
 = 3.3.8 ( 2021-03-04 ) =
 

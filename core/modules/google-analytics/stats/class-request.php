@@ -286,11 +286,21 @@ class Request extends Base {
 			);
 
 			// If the current page is home page.
-			if ( trailingslashit( network_site_url() ) === trailingslashit( $url ) ) {
+			if ( trailingslashit( network_home_url() ) === trailingslashit( $url ) ) {
 				$url = '/';
 			} else {
+				// Remove protocol first.
+				$clean_url = str_replace( array( 'http://', 'https://' ), '', $url );
+
+				// Explode URL parts by "/".
+				$url_parts = explode( '/', $clean_url );
+
 				// Get the url part without domain name.
-				$url = str_replace( untrailingslashit( network_site_url() ), '', $url );
+				if ( isset( $url_parts[0] ) ) {
+					$url = str_replace( untrailingslashit( $url_parts[0] ), '', $clean_url );
+				} else {
+					$url = str_replace( untrailingslashit( network_home_url() ), '', $url );
+				}
 			}
 
 			// Setup account.

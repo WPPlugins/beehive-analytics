@@ -114,7 +114,7 @@ final class Beehive extends Base {
 	private function define() {
 		// Shared UI version.
 		if ( ! defined( 'BEEHIVE_SUI_VERSION' ) ) {
-			define( 'BEEHIVE_SUI_VERSION', '2.10.1' );
+			define( 'BEEHIVE_SUI_VERSION', '2.10.7' );
 		}
 
 		// Plugin directory.

@@ -1089,7 +1089,7 @@ class Format extends Base {
 			),
 			'user_sessions'    => array(
 				'new'       => isset( $summary['percentNewSessions'][0] ) ? (float) $summary['percentNewSessions'][0] : 0,
-				'returning' => isset( $summary['percentNewSessions'][1] ) ? (float) ( 100 - $summary['percentNewSessions'][1] ) : 0,
+				'returning' => isset( $summary['percentNewSessions'][0] ) ? (float) ( 100 - $summary['percentNewSessions'][0] ) : 0,
 			),
 			'new_users'        => array(
 				'value'    => isset( $summary['newUsers'][0] ) ? $summary['newUsers'][0] : 0,

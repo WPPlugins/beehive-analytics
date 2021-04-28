@@ -5,6 +5,7 @@ namespace Beehive\GuzzleHttp\Psr7;
 use Beehive\Psr\Http\Message\StreamInterface;
 /**
  * Stream decorator trait
+ *
  * @property StreamInterface stream
  */
 trait StreamDecoratorTrait

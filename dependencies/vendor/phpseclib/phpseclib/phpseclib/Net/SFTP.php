@@ -858,7 +858,7 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
         if (\count($this->sortOptions)) {
             \uasort($contents, array(&$this, '_comparator'));
         }
-        return $raw ? $contents : \array_keys($contents);
+        return $raw ? $contents : \array_map('strval', \array_keys($contents));
     }
     /**
      * Compares two rawlist entries using parameters set by setListOrder()
@@ -2644,9 +2644,17 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
         if (\defined('NET_SFTP_LOGGING')) {
             $packet_type = '-> ' . $this->packet_types[$type] . ' (' . \round($stop - $start, 4) . 's)';
             if (NET_SFTP_LOGGING == self::LOG_REALTIME) {
-                echo "<pre>\r\n" . $this->_format_log(array($data), array($packet_type)) . "\r\n</pre>\r\n";
-                \flush();
-                \ob_flush();
+                switch (\PHP_SAPI) {
+                    case 'cli':
+                        $start = $stop = "\r\n";
+                        break;
+                    default:
+                        $start = '<pre>';
+                        $stop = '</pre>';
+                }
+                echo $start . $this->_format_log(array($data), array($packet_type)) . $stop;
+                @\flush();
+                @\ob_flush();
             } else {
                 $this->packet_type_log[] = $packet_type;
                 if (NET_SFTP_LOGGING == self::LOG_COMPLEX) {
@@ -2742,9 +2750,17 @@ class SFTP extends \Beehive\phpseclib\Net\SSH2
         if (\defined('NET_SFTP_LOGGING')) {
             $packet_type = '<- ' . $this->packet_types[$this->packet_type] . ' (' . \round($stop - $start, 4) . 's)';
             if (NET_SFTP_LOGGING == self::LOG_REALTIME) {
-                echo "<pre>\r\n" . $this->_format_log(array($packet), array($packet_type)) . "\r\n</pre>\r\n";
-                \flush();
-                \ob_flush();
+                switch (\PHP_SAPI) {
+                    case 'cli':
+                        $start = $stop = "\r\n";
+                        break;
+                    default:
+                        $start = '<pre>';
+                        $stop = '</pre>';
+                }
+                echo $start . $this->_format_log(array($packet), array($packet_type)) . $stop;
+                @\flush();
+                @\ob_flush();
             } else {
                 $this->packet_type_log[] = $packet_type;
                 if (NET_SFTP_LOGGING == self::LOG_COMPLEX) {

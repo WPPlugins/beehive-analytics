@@ -32,8 +32,8 @@ class Auth extends Base {
 	 * Google client instance.
 	 *
 	 * @since 3.2.0
-	 * @var Google_Client
 	 *
+	 * @var Google_Client
 	 */
 	private $client;
 

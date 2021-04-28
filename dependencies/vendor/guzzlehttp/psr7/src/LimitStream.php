@@ -4,7 +4,9 @@ namespace Beehive\GuzzleHttp\Psr7;
 
 use Beehive\Psr\Http\Message\StreamInterface;
 /**
- * Decorator used to return only a subset of a stream
+ * Decorator used to return only a subset of a stream.
+ *
+ * @final
  */
 class LimitStream implements \Beehive\Psr\Http\Message\StreamInterface
 {

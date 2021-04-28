@@ -4,9 +4,9 @@ namespace Beehive\GuzzleHttp\Psr7;
 
 use InvalidArgumentException;
 use Beehive\Psr\Http\Message\ServerRequestInterface;
-use Beehive\Psr\Http\Message\UriInterface;
 use Beehive\Psr\Http\Message\StreamInterface;
 use Beehive\Psr\Http\Message\UploadedFileInterface;
+use Beehive\Psr\Http\Message\UriInterface;
 /**
  * Server-side HTTP request
  *
@@ -32,7 +32,7 @@ class ServerRequest extends \Beehive\GuzzleHttp\Psr7\Request implements \Beehive
      */
     private $cookieParams = [];
     /**
-     * @var null|array|object
+     * @var array|object|null
      */
     private $parsedBody;
     /**
@@ -51,7 +51,7 @@ class ServerRequest extends \Beehive\GuzzleHttp\Psr7\Request implements \Beehive
      * @param string                               $method       HTTP method
      * @param string|UriInterface                  $uri          URI
      * @param array                                $headers      Request headers
-     * @param string|null|resource|StreamInterface $body         Request body
+     * @param string|resource|StreamInterface|null $body         Request body
      * @param string                               $version      Protocol version
      * @param array                                $serverParams Typically the $_SERVER superglobal
      */
@@ -93,6 +93,7 @@ class ServerRequest extends \Beehive\GuzzleHttp\Psr7\Request implements \Beehive
      * delegate to normalizeNestedFileSpec() and return that return value.
      *
      * @param array $value $_FILES struct
+     *
      * @return array|UploadedFileInterface
      */
     private static function createUploadedFileFromSpec(array $value)
@@ -109,6 +110,7 @@ class ServerRequest extends \Beehive\GuzzleHttp\Psr7\Request implements \Beehive
      * UploadedFileInterface instances.
      *
      * @param array $files
+     *
      * @return UploadedFileInterface[]
      */
     private static function normalizeNestedFileSpec(array $files = [])

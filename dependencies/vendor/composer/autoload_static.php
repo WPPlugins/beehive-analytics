@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit4f2334bd66375847caf3dbedc20023df
+class ComposerStaticInitaa2414a437aa545d27011870c3b581e5
 {
     public static $files = array (
         'aad155f8f1cf0d418fe49e248db8c661b' => __DIR__ . '/..' . '/react/promise/src/functions_include.php',
@@ -298,7 +298,12 @@ class ComposerStaticInit4f2334bd66375847caf3dbedc20023df
         'Beehive\\Google_Service_PeopleService' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService.php',
         'Beehive\\Google_Service_PeopleService_Address' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Address.php',
         'Beehive\\Google_Service_PeopleService_AgeRangeType' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/AgeRangeType.php',
+        'Beehive\\Google_Service_PeopleService_BatchCreateContactsRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BatchCreateContactsRequest.php',
+        'Beehive\\Google_Service_PeopleService_BatchCreateContactsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BatchCreateContactsResponse.php',
+        'Beehive\\Google_Service_PeopleService_BatchDeleteContactsRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BatchDeleteContactsRequest.php',
         'Beehive\\Google_Service_PeopleService_BatchGetContactGroupsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BatchGetContactGroupsResponse.php',
+        'Beehive\\Google_Service_PeopleService_BatchUpdateContactsRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BatchUpdateContactsRequest.php',
+        'Beehive\\Google_Service_PeopleService_BatchUpdateContactsResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BatchUpdateContactsResponse.php',
         'Beehive\\Google_Service_PeopleService_Biography' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Biography.php',
         'Beehive\\Google_Service_PeopleService_Birthday' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Birthday.php',
         'Beehive\\Google_Service_PeopleService_BraggingRights' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/BraggingRights.php',
@@ -308,6 +313,7 @@ class ComposerStaticInit4f2334bd66375847caf3dbedc20023df
         'Beehive\\Google_Service_PeopleService_ContactGroupMembership' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroupMembership.php',
         'Beehive\\Google_Service_PeopleService_ContactGroupMetadata' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroupMetadata.php',
         'Beehive\\Google_Service_PeopleService_ContactGroupResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactGroupResponse.php',
+        'Beehive\\Google_Service_PeopleService_ContactToCreate' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/ContactToCreate.php',
         'Beehive\\Google_Service_PeopleService_CopyOtherContactToMyContactsGroupRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CopyOtherContactToMyContactsGroupRequest.php',
         'Beehive\\Google_Service_PeopleService_CoverPhoto' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CoverPhoto.php',
         'Beehive\\Google_Service_PeopleService_CreateContactGroupRequest' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/CreateContactGroupRequest.php',
@@ -355,6 +361,8 @@ class ComposerStaticInit4f2334bd66375847caf3dbedc20023df
         'Beehive\\Google_Service_PeopleService_Resource_People' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/People.php',
         'Beehive\\Google_Service_PeopleService_Resource_PeopleConnections' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Resource/PeopleConnections.php',
         'Beehive\\Google_Service_PeopleService_SearchDirectoryPeopleResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/SearchDirectoryPeopleResponse.php',
+        'Beehive\\Google_Service_PeopleService_SearchResponse' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/SearchResponse.php',
+        'Beehive\\Google_Service_PeopleService_SearchResult' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/SearchResult.php',
         'Beehive\\Google_Service_PeopleService_SipAddress' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/SipAddress.php',
         'Beehive\\Google_Service_PeopleService_Skill' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Skill.php',
         'Beehive\\Google_Service_PeopleService_Source' => __DIR__ . '/..' . '/google/apiclient-services/src/Google/Service/PeopleService/Source.php',
@@ -376,9 +384,9 @@ class ComposerStaticInit4f2334bd66375847caf3dbedc20023df
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit4f2334bd66375847caf3dbedc20023df::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit4f2334bd66375847caf3dbedc20023df::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit4f2334bd66375847caf3dbedc20023df::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitaa2414a437aa545d27011870c3b581e5::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitaa2414a437aa545d27011870c3b581e5::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitaa2414a437aa545d27011870c3b581e5::$classMap;
 
         }, null, ClassLoader::class);
     }

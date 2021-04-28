@@ -109,13 +109,13 @@ class Helper extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return bool
+	 * @return string
 	 */
 	public function login_source( $network = false ) {
 		// Default source is single site.
 		$source = 'single';
 
-		// Only valid if mutisite.
+		// Only valid if multisite.
 		if ( is_multisite() ) {
 			// Network admin always require network credentials.
 			if ( $network ) {

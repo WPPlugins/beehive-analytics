@@ -93,7 +93,7 @@ class Helper extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return bool
+	 * @return string
 	 */
 	public function login_method( $network = false ) {
 		$method = '';
@@ -112,6 +112,34 @@ class Helper extends Base {
 		 * @since 3.2.0
 		 */
 		return apply_filters( 'beehive_google_login_method', $method );
+	}
+
+	/**
+	 * Check if current subsite is using network login.
+	 *
+	 * When subsites can reuse network API project credentials.
+	 *
+	 * @since 3.3.9
+	 *
+	 * @return bool
+	 */
+	public function using_network_login() {
+		$network_login = false;
+
+		// Only in multisite.
+		if ( is_multisite() ) {
+			// If logged in using API method in network.
+			$network_login = 'network_connect' === $this->login_method() || ( $this->is_logged_in( true ) && 'api' === $this->login_method( true ) );
+		}
+
+		/**
+		 * Filter hook to modify using network login flag.
+		 *
+		 * @param bool $network_login Login method.
+		 *
+		 * @since 3.3.9
+		 */
+		return apply_filters( 'beehive_google_using_network_login', $network_login );
 	}
 
 	/**
@@ -271,7 +299,7 @@ class Helper extends Base {
 		if ( empty( $id ) ) {
 			// If already logged in by network admin, get the network client id.
 			if ( ! $network && is_multisite() ) {
-				$network = $this->is_logged_in( true ) || 'network_connect' === $this->login_method();
+				$network = $this->using_network_login();
 			}
 
 			$id = beehive_analytics()->settings->get( 'client_id', 'google', $network );
@@ -302,7 +330,7 @@ class Helper extends Base {
 		if ( empty( $secret ) ) {
 			// If already logged in by network admin, get the network client secret.
 			if ( ! $network && is_multisite() ) {
-				$network = $this->is_logged_in( true ) || 'network_connect' === $this->login_method();
+				$network = $this->using_network_login();
 			}
 
 			$secret = beehive_analytics()->settings->get( 'client_secret', 'google', $network );

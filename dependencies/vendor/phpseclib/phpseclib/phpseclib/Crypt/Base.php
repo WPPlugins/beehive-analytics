@@ -720,12 +720,13 @@ abstract class Base
             }
         }
         if ($this->engine === self::ENGINE_MCRYPT) {
+            \set_error_handler(array($this, 'do_nothing'));
             if ($this->changed) {
                 $this->_setupMcrypt();
                 $this->changed = \false;
             }
             if ($this->enchanged) {
-                @\mcrypt_generic_init($this->enmcrypt, $this->key, $this->encryptIV);
+                \mcrypt_generic_init($this->enmcrypt, $this->key, $this->encryptIV);
                 $this->enchanged = \false;
             }
             // re: {@link http://phpseclib.sourceforge.net/cfb-demo.phps}
@@ -757,15 +758,15 @@ abstract class Base
                 if ($len >= $block_size) {
                     if ($this->enbuffer['enmcrypt_init'] === \false || $len > $this->cfb_init_len) {
                         if ($this->enbuffer['enmcrypt_init'] === \true) {
-                            @\mcrypt_generic_init($this->enmcrypt, $this->key, $iv);
+                            \mcrypt_generic_init($this->enmcrypt, $this->key, $iv);
                             $this->enbuffer['enmcrypt_init'] = \false;
                         }
-                        $ciphertext .= @\mcrypt_generic($this->enmcrypt, \substr($plaintext, $i, $len - $len % $block_size));
+                        $ciphertext .= \mcrypt_generic($this->enmcrypt, \substr($plaintext, $i, $len - $len % $block_size));
                         $iv = \substr($ciphertext, -$block_size);
                         $len %= $block_size;
                     } else {
                         while ($len >= $block_size) {
-                            $iv = @\mcrypt_generic($this->ecb, $iv) ^ \substr($plaintext, $i, $block_size);
+                            $iv = \mcrypt_generic($this->ecb, $iv) ^ \substr($plaintext, $i, $block_size);
                             $ciphertext .= $iv;
                             $len -= $block_size;
                             $i += $block_size;
@@ -773,18 +774,20 @@ abstract class Base
                     }
                 }
                 if ($len) {
-                    $iv = @\mcrypt_generic($this->ecb, $iv);
+                    $iv = \mcrypt_generic($this->ecb, $iv);
                     $block = $iv ^ \substr($plaintext, -$len);
                     $iv = \substr_replace($iv, $block, 0, $len);
                     $ciphertext .= $block;
                     $pos = $len;
                 }
+                \restore_error_handler();
                 return $ciphertext;
             }
-            $ciphertext = @\mcrypt_generic($this->enmcrypt, $plaintext);
+            $ciphertext = \mcrypt_generic($this->enmcrypt, $plaintext);
             if (!$this->continuousBuffer) {
-                @\mcrypt_generic_init($this->enmcrypt, $this->key, $this->encryptIV);
+                \mcrypt_generic_init($this->enmcrypt, $this->key, $this->encryptIV);
             }
+            \restore_error_handler();
             return $ciphertext;
         }
         if ($this->changed) {
@@ -1044,13 +1047,14 @@ abstract class Base
             return $this->paddable ? $this->_unpad($plaintext) : $plaintext;
         }
         if ($this->engine === self::ENGINE_MCRYPT) {
+            \set_error_handler(array($this, 'do_nothing'));
             $block_size = $this->block_size;
             if ($this->changed) {
                 $this->_setupMcrypt();
                 $this->changed = \false;
             }
             if ($this->dechanged) {
-                @\mcrypt_generic_init($this->demcrypt, $this->key, $this->decryptIV);
+                \mcrypt_generic_init($this->demcrypt, $this->key, $this->decryptIV);
                 $this->dechanged = \false;
             }
             if ($this->mode == self::MODE_CFB && $this->continuousBuffer) {
@@ -1077,22 +1081,24 @@ abstract class Base
                 }
                 if ($len >= $block_size) {
                     $cb = \substr($ciphertext, $i, $len - $len % $block_size);
-                    $plaintext .= @\mcrypt_generic($this->ecb, $iv . $cb) ^ $cb;
+                    $plaintext .= \mcrypt_generic($this->ecb, $iv . $cb) ^ $cb;
                     $iv = \substr($cb, -$block_size);
                     $len %= $block_size;
                 }
                 if ($len) {
-                    $iv = @\mcrypt_generic($this->ecb, $iv);
+                    $iv = \mcrypt_generic($this->ecb, $iv);
                     $plaintext .= $iv ^ \substr($ciphertext, -$len);
                     $iv = \substr_replace($iv, \substr($ciphertext, -$len), 0, $len);
                     $pos = $len;
                 }
+                \restore_error_handler();
                 return $plaintext;
             }
-            $plaintext = @\mdecrypt_generic($this->demcrypt, $ciphertext);
+            $plaintext = \mdecrypt_generic($this->demcrypt, $ciphertext);
             if (!$this->continuousBuffer) {
-                @\mcrypt_generic_init($this->demcrypt, $this->key, $this->decryptIV);
+                \mcrypt_generic_init($this->demcrypt, $this->key, $this->decryptIV);
             }
+            \restore_error_handler();
             return $this->paddable ? $this->_unpad($plaintext) : $plaintext;
         }
         if ($this->changed) {
@@ -1538,7 +1544,10 @@ abstract class Base
                 }
                 return \false;
             case self::ENGINE_MCRYPT:
-                return $this->cipher_name_mcrypt && \extension_loaded('mcrypt') && \in_array($this->cipher_name_mcrypt, @\mcrypt_list_algorithms());
+                \set_error_handler(array($this, 'do_nothing'));
+                $result = $this->cipher_name_mcrypt && \extension_loaded('mcrypt') && \in_array($this->cipher_name_mcrypt, \mcrypt_list_algorithms());
+                \restore_error_handler();
+                return $result;
             case self::ENGINE_INTERNAL:
                 return \true;
         }
@@ -1604,16 +1613,18 @@ abstract class Base
             $this->engine = self::ENGINE_INTERNAL;
         }
         if ($this->engine != self::ENGINE_MCRYPT && $this->enmcrypt) {
+            \set_error_handler(array($this, 'do_nothing'));
             // Closing the current mcrypt resource(s). _mcryptSetup() will, if needed,
             // (re)open them with the module named in $this->cipher_name_mcrypt
-            @\mcrypt_module_close($this->enmcrypt);
-            @\mcrypt_module_close($this->demcrypt);
+            \mcrypt_module_close($this->enmcrypt);
+            \mcrypt_module_close($this->demcrypt);
             $this->enmcrypt = null;
             $this->demcrypt = null;
             if ($this->ecb) {
-                @\mcrypt_module_close($this->ecb);
+                \mcrypt_module_close($this->ecb);
                 $this->ecb = null;
             }
+            \restore_error_handler();
         }
         $this->changed = \true;
     }
@@ -1709,18 +1720,18 @@ abstract class Base
         $this->enchanged = $this->dechanged = \true;
         if (!isset($this->enmcrypt)) {
             static $mcrypt_modes = array(self::MODE_CTR => 'ctr', self::MODE_ECB => \MCRYPT_MODE_ECB, self::MODE_CBC => \MCRYPT_MODE_CBC, self::MODE_CFB => 'ncfb', self::MODE_CFB8 => \MCRYPT_MODE_CFB, self::MODE_OFB => \MCRYPT_MODE_NOFB, self::MODE_STREAM => \MCRYPT_MODE_STREAM);
-            $this->demcrypt = @\mcrypt_module_open($this->cipher_name_mcrypt, '', $mcrypt_modes[$this->mode], '');
-            $this->enmcrypt = @\mcrypt_module_open($this->cipher_name_mcrypt, '', $mcrypt_modes[$this->mode], '');
+            $this->demcrypt = \mcrypt_module_open($this->cipher_name_mcrypt, '', $mcrypt_modes[$this->mode], '');
+            $this->enmcrypt = \mcrypt_module_open($this->cipher_name_mcrypt, '', $mcrypt_modes[$this->mode], '');
             // we need the $ecb mcrypt resource (only) in MODE_CFB with enableContinuousBuffer()
             // to workaround mcrypt's broken ncfb implementation in buffered mode
             // see: {@link http://phpseclib.sourceforge.net/cfb-demo.phps}
             if ($this->mode == self::MODE_CFB) {
-                $this->ecb = @\mcrypt_module_open($this->cipher_name_mcrypt, '', \MCRYPT_MODE_ECB, '');
+                $this->ecb = \mcrypt_module_open($this->cipher_name_mcrypt, '', \MCRYPT_MODE_ECB, '');
             }
         }
         // else should mcrypt_generic_deinit be called?
         if ($this->mode == self::MODE_CFB) {
-            @\mcrypt_generic_init($this->ecb, $this->key, \str_repeat("\0", $this->block_size));
+            \mcrypt_generic_init($this->ecb, $this->key, \str_repeat("\0", $this->block_size));
         }
     }
     /**
@@ -2517,5 +2528,13 @@ abstract class Base
                 $safeint = '(is_int($temp = %s) ? $temp : (fmod($temp, 0x80000000) & 0x7FFFFFFF) | ';
                 return $safeint . '((fmod(floor($temp / 0x80000000), 2) & 1) << 31))';
         }
+    }
+    /**
+     * Dummy error handler to suppress mcrypt errors
+     *
+     * @access private
+     */
+    function do_nothing()
+    {
     }
 }

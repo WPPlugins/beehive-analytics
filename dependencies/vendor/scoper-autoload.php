@@ -6,8 +6,8 @@ $loader = require_once __DIR__.'/autoload.php';
 
 // Aliases for the whitelisted classes. For more information see:
 // https://github.com/humbug/php-scoper/blob/master/README.md#class-whitelisting
-if (!class_exists('ComposerAutoloaderInit4f2334bd66375847caf3dbedc20023df', false)) {
-    class_exists('Beehive\ComposerAutoloaderInit4f2334bd66375847caf3dbedc20023df');
+if (!class_exists('ComposerAutoloaderInitaa2414a437aa545d27011870c3b581e5', false)) {
+    class_exists('Beehive\ComposerAutoloaderInitaa2414a437aa545d27011870c3b581e5');
 }
 if (!class_exists('Google_Service_AnalyticsReporting_PageviewData', false)) {
     class_exists('Beehive\Google_Service_AnalyticsReporting_PageviewData');
@@ -228,6 +228,9 @@ if (!class_exists('Google_Service_PeopleService_FieldMetadata', false)) {
 if (!class_exists('Google_Service_PeopleService_Source', false)) {
     class_exists('Beehive\Google_Service_PeopleService_Source');
 }
+if (!class_exists('Google_Service_PeopleService_BatchCreateContactsRequest', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_BatchCreateContactsRequest');
+}
 if (!class_exists('Google_Service_PeopleService_CopyOtherContactToMyContactsGroupRequest', false)) {
     class_exists('Beehive\Google_Service_PeopleService_CopyOtherContactToMyContactsGroupRequest');
 }
@@ -261,6 +264,9 @@ if (!class_exists('Google_Service_PeopleService_SearchDirectoryPeopleResponse', 
 if (!class_exists('Google_Service_PeopleService_Locale', false)) {
     class_exists('Beehive\Google_Service_PeopleService_Locale');
 }
+if (!class_exists('Google_Service_PeopleService_BatchCreateContactsResponse', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_BatchCreateContactsResponse');
+}
 if (!class_exists('Google_Service_PeopleService_Name', false)) {
     class_exists('Beehive\Google_Service_PeopleService_Name');
 }
@@ -279,14 +285,23 @@ if (!class_exists('Google_Service_PeopleService_Tagline', false)) {
 if (!class_exists('Google_Service_PeopleService_ClientData', false)) {
     class_exists('Beehive\Google_Service_PeopleService_ClientData');
 }
+if (!class_exists('Google_Service_PeopleService_SearchResponse', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_SearchResponse');
+}
 if (!class_exists('Google_Service_PeopleService_RelationshipStatus', false)) {
     class_exists('Beehive\Google_Service_PeopleService_RelationshipStatus');
+}
+if (!class_exists('Google_Service_PeopleService_BatchDeleteContactsRequest', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_BatchDeleteContactsRequest');
 }
 if (!class_exists('Google_Service_PeopleService_UpdateContactPhotoRequest', false)) {
     class_exists('Beehive\Google_Service_PeopleService_UpdateContactPhotoRequest');
 }
 if (!class_exists('Google_Service_PeopleService_GetPeopleResponse', false)) {
     class_exists('Beehive\Google_Service_PeopleService_GetPeopleResponse');
+}
+if (!class_exists('Google_Service_PeopleService_BatchUpdateContactsRequest', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_BatchUpdateContactsRequest');
 }
 if (!class_exists('Google_Service_PeopleService_RelationshipInterest', false)) {
     class_exists('Beehive\Google_Service_PeopleService_RelationshipInterest');
@@ -299,6 +314,9 @@ if (!class_exists('Google_Service_PeopleService_Membership', false)) {
 }
 if (!class_exists('Google_Service_PeopleService_EmailAddress', false)) {
     class_exists('Beehive\Google_Service_PeopleService_EmailAddress');
+}
+if (!class_exists('Google_Service_PeopleService_BatchUpdateContactsResponse', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_BatchUpdateContactsResponse');
 }
 if (!class_exists('Google_Service_PeopleService_Date', false)) {
     class_exists('Beehive\Google_Service_PeopleService_Date');
@@ -345,6 +363,9 @@ if (!class_exists('Google_Service_PeopleService_Organization', false)) {
 if (!class_exists('Google_Service_PeopleService_PersonMetadata', false)) {
     class_exists('Beehive\Google_Service_PeopleService_PersonMetadata');
 }
+if (!class_exists('Google_Service_PeopleService_SearchResult', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_SearchResult');
+}
 if (!class_exists('Google_Service_PeopleService_ModifyContactGroupMembersRequest', false)) {
     class_exists('Beehive\Google_Service_PeopleService_ModifyContactGroupMembersRequest');
 }
@@ -377,6 +398,9 @@ if (!class_exists('Google_Service_PeopleService_Residence', false)) {
 }
 if (!class_exists('Google_Service_PeopleService_Location', false)) {
     class_exists('Beehive\Google_Service_PeopleService_Location');
+}
+if (!class_exists('Google_Service_PeopleService_ContactToCreate', false)) {
+    class_exists('Beehive\Google_Service_PeopleService_ContactToCreate');
 }
 if (!class_exists('Google_Service_PeopleService_MiscKeyword', false)) {
     class_exists('Beehive\Google_Service_PeopleService_MiscKeyword');
@@ -886,9 +910,9 @@ if (!function_exists('phpseclib_safe_serialize')) {
         return \Beehive\phpseclib_safe_serialize(...func_get_args());
     }
 }
-if (!function_exists('composerRequire4f2334bd66375847caf3dbedc20023df')) {
-    function composerRequire4f2334bd66375847caf3dbedc20023df() {
-        return \Beehive\composerRequire4f2334bd66375847caf3dbedc20023df(...func_get_args());
+if (!function_exists('composerRequireaa2414a437aa545d27011870c3b581e5')) {
+    function composerRequireaa2414a437aa545d27011870c3b581e5() {
+        return \Beehive\composerRequireaa2414a437aa545d27011870c3b581e5(...func_get_args());
     }
 }
 if (!function_exists('zend_monitor_custom_event')) {

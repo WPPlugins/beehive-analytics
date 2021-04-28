@@ -24,6 +24,7 @@ class Google_Service_PeopleService_ListOtherContactsResponse extends \Beehive\Go
     public $nextSyncToken;
     protected $otherContactsType = 'Google_Service_PeopleService_Person';
     protected $otherContactsDataType = 'array';
+    public $totalSize;
     public function setNextPageToken($nextPageToken)
     {
         $this->nextPageToken = $nextPageToken;
@@ -53,6 +54,14 @@ class Google_Service_PeopleService_ListOtherContactsResponse extends \Beehive\Go
     public function getOtherContacts()
     {
         return $this->otherContacts;
+    }
+    public function setTotalSize($totalSize)
+    {
+        $this->totalSize = $totalSize;
+    }
+    public function getTotalSize()
+    {
+        return $this->totalSize;
     }
 }
 /*

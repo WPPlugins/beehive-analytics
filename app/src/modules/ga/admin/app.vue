@@ -1,6 +1,8 @@
 <template>
 	<!-- Open sui-wrap -->
 	<div class="sui-wrap" id="beehive-wrap">
+		<black-friday-notice/>
+
 		<sui-header
 			:title="$i18n.title.google_analytics"
 			:show-doc-link="!isStatsPage"
@@ -63,7 +65,7 @@
 						</router-link>
 					</ul>
 
-					<mobile-nav :selected="$route.path" :paths="getNavs" />
+					<mobile-nav :selected="$route.path" :paths="getNavs"/>
 				</div>
 			</div>
 
@@ -75,7 +77,7 @@
 			/>
 		</section>
 
-		<sui-footer />
+		<sui-footer/>
 	</div>
 	<!-- Close sui-wrap -->
 </template>
@@ -87,7 +89,8 @@ import SuiCheckbox from '@/components/sui/sui-checkbox'
 import MobileNav from '@/components/elements/mobile-nav'
 import RefreshButton from '@/components/elements/refresh-button'
 import SuiCalendarRange from '@/components/sui/sui-calendar-range'
-import { hasStatisticsAccess, hasSettingsAccess } from '@/helpers/utils'
+import {hasStatisticsAccess, hasSettingsAccess} from '@/helpers/utils'
+import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -99,6 +102,7 @@ export default {
 		SuiCheckbox,
 		RefreshButton,
 		SuiCalendarRange,
+		BlackFridayNotice,
 	},
 
 	data() {
@@ -159,7 +163,7 @@ export default {
 			// Add statistics menu if required.
 			if (this.canShowStatisticsMenu) {
 				navs = Object.assign(
-					{ '/statistics': this.$i18n.title.statistics },
+					{'/statistics': this.$i18n.title.statistics},
 					navs
 				)
 			}

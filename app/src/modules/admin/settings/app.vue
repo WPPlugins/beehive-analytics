@@ -1,7 +1,9 @@
 <template>
 	<!-- Open sui-wrap -->
 	<div class="sui-wrap" id="beehive-wrap">
-		<sui-header :title="$i18n.title.settings" />
+		<black-friday-notice/>
+
+		<sui-header :title="$i18n.title.settings"/>
 
 		<div class="sui-row-with-sidenav">
 			<div class="sui-sidenav" role="navigation">
@@ -31,24 +33,24 @@
 						</router-link>
 					</ul>
 
-					<mobile-nav :selected="$route.path" :paths="getNavs" />
+					<mobile-nav :selected="$route.path" :paths="getNavs"/>
 				</div>
 			</div>
 
-			<router-view :processing="processing" @submit="saveSettings" />
+			<router-view :processing="processing" @submit="saveSettings"/>
 		</div>
 
-		<sui-footer />
+		<sui-footer/>
 
 		<!-- Onboarding start -->
-		<onboarding v-if="showOnboarding" />
+		<onboarding v-if="showOnboarding"/>
 		<!-- Onboarding end -->
 		<!-- Welcome modal -->
-		<welcome-modal v-else-if="showWelcome" />
+		<welcome-modal v-else-if="showWelcome"/>
 		<!-- welcome modal end -->
 
 		<!-- Reset confirmation modal -->
-		<reset-confirmation />
+		<reset-confirmation/>
 	</div>
 	<!-- Close sui-wrap -->
 </template>
@@ -57,10 +59,11 @@
 import Onboarding from './../onboarding/onboarding'
 import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
-import { hasPermissionsAccess } from '@/helpers/utils'
+import {hasPermissionsAccess} from '@/helpers/utils'
 import MobileNav from '@/components/elements/mobile-nav'
 import WelcomeModal from '@/components/elements/modals/welcome-modal'
 import ResetConfirmation from './tabs/data/modals/reset-confirmation'
+import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -72,6 +75,7 @@ export default {
 		Onboarding,
 		WelcomeModal,
 		ResetConfirmation,
+		BlackFridayNotice,
 	},
 
 	data() {

@@ -131,8 +131,8 @@ class Admin extends View {
 		?>
 		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
 			<path
-					d="M0 14.1v-.5c0-.3.1-.6.4-.8l4.3-3.7c.9-.7 2-.9 3.1-.5l.8.4c1.2.5 2.5.2 3.3-.8l3.2-3.5c.2-.2.5-.2.7 0a.76.76 0 0 1 .2.4V13c0 1.1-.9 2-2 2H.9c-.5 0-.9-.4-.9-.9zm5-7L1.6 9.8c-.4.3-1.1.3-1.4-.2s-.3-1.1.2-1.4l4.1-3.3c.9-.7 2.2-.9 3.2-.3l1.2.6c.4.2.9.1 1.2-.2L14.2.4c.3-.4.9-.6 1.4-.2.4.3.6.9.2 1.4l-4.3 4.9c-.9 1-2.3 1.3-3.5.7l-.8-.4c-.7-.3-1.6-.2-2.2.3z"
-					fill="#fff"/>
+				d="M0 14.1v-.5c0-.3.1-.6.4-.8l4.3-3.7c.9-.7 2-.9 3.1-.5l.8.4c1.2.5 2.5.2 3.3-.8l3.2-3.5c.2-.2.5-.2.7 0a.76.76 0 0 1 .2.4V13c0 1.1-.9 2-2 2H.9c-.5 0-.9-.4-.9-.9zm5-7L1.6 9.8c-.4.3-1.1.3-1.4-.2s-.3-1.1.2-1.4l4.1-3.3c.9-.7 2.2-.9 3.2-.3l1.2.6c.4.2.9.1 1.2-.2L14.2.4c.3-.4.9-.6 1.4-.2.4.3.6.9.2 1.4l-4.3 4.9c-.9 1-2.3 1.3-3.5.7l-.8-.4c-.7-.3-1.6-.2-2.2.3z"
+				fill="#fff"/>
 		</svg>
 		<?php
 		$svg = ob_get_clean();
@@ -252,6 +252,7 @@ class Admin extends View {
 				'plugins'  => is_multisite() ? network_admin_url( 'plugins.php' ) : admin_url( 'plugins.php' ),
 				'settings' => Helpers\Template::settings_url( 'permissions', $this->is_network() ),
 				'accounts' => Helpers\Template::accounts_url( 'google', $this->is_network() ),
+				'bf'       => 'https://wpmudev.com/black-friday/?coupon=BFP-2021&utm_source=beehive_' . ( beehive_analytics()->is_pro() ? 'pro' : 'free' ) . '&utm_medium=referral&utm_campaign=bf2021',
 			);
 
 			// Flags.
@@ -262,6 +263,7 @@ class Admin extends View {
 				'admin'       => Helpers\Permission::is_admin_user( $this->is_network() ) ? 1 : 0,
 				'super_admin' => is_multisite() && current_user_can( 'manage_network' ) ? 1 : 0,
 				'is_pro'      => beehive_analytics()->is_pro(),
+				'show_bf'     => $this->show_bf_notice(),
 			);
 
 			$vars['dates'] = array(
@@ -461,5 +463,47 @@ class Admin extends View {
 		 * @since  3.3.5
 		 */
 		return apply_filters( 'beehive_settings_can_show_permissions', $can );
+	}
+
+	/**
+	 * Check if we need to show Black Friday banner.
+	 *
+	 * @since 3.3.11
+	 *
+	 * @return bool
+	 */
+	private function show_bf_notice() {
+		// Is the plugin active networkwide.
+		$network = Helpers\General::is_networkwide();
+
+		// Only show to super admins on multisite.
+		if ( $network && ! current_user_can( 'manage_network' ) ) {
+			return false;
+		}
+
+		// Only show to admins on single sites.
+		if ( ! $network && ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+
+		// If dismissed already.
+		if ( beehive_analytics()->settings->get( 'hide_bf_notice', 'misc', $network, false ) ) {
+			return false;
+		}
+
+		// Don't show before Nov 1st.
+		if ( date_create( date_i18n( 'd-m-Y' ) ) < date_create( date_i18n( '01-11-Y' ) ) ) {
+			return false;
+		}
+
+		// Don't show after Dec 6th.
+		if ( date_create( date_i18n( 'd-m-Y' ) ) >= date_create( date_i18n( '06-12-Y' ) ) ) {
+			// Set the flag.
+			beehive_analytics()->settings->update( 'hide_bf_notice', true, 'misc', $network );
+
+			return false;
+		}
+
+		return true;
 	}
 }

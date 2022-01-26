@@ -90,6 +90,7 @@ class Settings extends Base {
 			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
 			'hide_tutorials'  => false, // To show tutorials.
+			'hide_bf_notice'  => false, // To show tutorials.
 		),
 		'data'         => array(
 			'settings' => true,

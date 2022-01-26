@@ -1,7 +1,9 @@
 <template>
 	<!-- Open sui-wrap -->
 	<div class="sui-wrap" id="beehive-wrap">
-		<sui-header :title="$i18n.title.tag_manager" />
+		<black-friday-notice/>
+
+		<sui-header :title="$i18n.title.tag_manager"/>
 
 		<div class="sui-row-with-sidenav" v-if="isActive">
 			<div role="navigation" class="sui-sidenav">
@@ -24,14 +26,14 @@
 						</router-link>
 					</ul>
 
-					<mobile-nav :selected="$route.path" :paths="nav" />
+					<mobile-nav :selected="$route.path" :paths="nav"/>
 				</div>
 			</div>
-			<router-view @submit="saveSettings" />
+			<router-view @submit="saveSettings"/>
 		</div>
-		<activation-box v-else />
+		<activation-box v-else/>
 
-		<sui-footer />
+		<sui-footer/>
 	</div>
 	<!-- Close sui-wrap -->
 </template>
@@ -42,6 +44,7 @@ import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
 import SuiSelect from '@/components/sui/sui-select'
 import MobileNav from '@/components/elements/mobile-nav'
+import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -52,6 +55,7 @@ export default {
 		SuiSelect,
 		MobileNav,
 		ActivationBox,
+		BlackFridayNotice,
 	},
 
 	data() {

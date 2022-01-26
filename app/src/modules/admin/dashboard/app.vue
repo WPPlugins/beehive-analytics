@@ -1,5 +1,7 @@
 <template>
 	<div class="sui-wrap" id="beehive-wrap">
+		<black-friday-notice/>
+
 		<sui-header :title="$i18n.title.dashboard">
 			<template v-slot:right>
 				<!-- Button to clear the cached data -->
@@ -19,7 +21,7 @@
 			</template>
 		</sui-header>
 
-		<summary-widget :stats="stats.summary" :loading="loading" />
+		<summary-widget :stats="stats.summary" :loading="loading"/>
 
 		<div class="beehive-tutorials-slider-box">
 			<tutorials-slider
@@ -32,36 +34,37 @@
 
 		<div class="sui-row">
 			<div class="sui-col-md-6">
-				<statistics-widget :stats="stats.list" :loading="loading" />
+				<statistics-widget :stats="stats.list" :loading="loading"/>
 			</div>
 			<div class="sui-col-md-6">
-				<gtm-widget />
+				<gtm-widget/>
 			</div>
 		</div>
 
-		<sui-footer />
+		<sui-footer/>
 
 		<!-- Onboarding start -->
-		<onboarding v-if="showOnboarding" />
+		<onboarding v-if="showOnboarding"/>
 		<!-- Onboarding end -->
 		<!-- Welcome modal -->
-		<welcome-modal v-else-if="showWelcome" />
+		<welcome-modal v-else-if="showWelcome"/>
 		<!-- welcome modal end -->
 	</div>
 </template>
 
 <script>
-import { restGet } from '@/helpers/api'
+import {restGet} from '@/helpers/api'
 import GtmWidget from './widgets/gtm-widget'
 import Onboarding from './../onboarding/onboarding'
 import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
 import SummaryWidget from './widgets/summary-widget'
 import StatisticsWidget from './widgets/statistics-widget'
-import { TutorialsSlider } from '@wpmudev/react-tutorials'
+import {TutorialsSlider} from '@wpmudev/react-tutorials'
 import RefreshButton from '@/components/elements/refresh-button'
 import SuiCalendarRange from '@/components/sui/sui-calendar-range'
 import WelcomeModal from '@/components/elements/modals/welcome-modal'
+import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -77,6 +80,7 @@ export default {
 		StatisticsWidget,
 		SuiCalendarRange,
 		TutorialsSlider,
+		BlackFridayNotice
 	},
 
 	data() {

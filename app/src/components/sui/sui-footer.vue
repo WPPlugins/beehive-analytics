@@ -41,11 +41,6 @@
 					</a>
 				</li>
 				<li>
-					<a href="https://wpmudev.com/academy/" target="_blank">
-						{{ $i18n.footer.academy }}
-					</a>
-				</li>
-				<li>
 					<a
 						href="https://wpmudev.com/terms-of-service/"
 						target="_blank"

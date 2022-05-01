@@ -19,7 +19,7 @@ use Beehive\Monolog\Utils;
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  */
-class StreamHandler extends \Beehive\Monolog\Handler\AbstractProcessingHandler
+class StreamHandler extends AbstractProcessingHandler
 {
     protected $stream;
     protected $url;
@@ -37,13 +37,13 @@ class StreamHandler extends \Beehive\Monolog\Handler\AbstractProcessingHandler
      * @throws \Exception                If a missing directory is not buildable
      * @throws \InvalidArgumentException If stream is not a resource or string
      */
-    public function __construct($stream, $level = \Beehive\Monolog\Logger::DEBUG, $bubble = \true, $filePermission = null, $useLocking = \false)
+    public function __construct($stream, $level = Logger::DEBUG, $bubble = \true, $filePermission = null, $useLocking = \false)
     {
         parent::__construct($level, $bubble);
         if (\is_resource($stream)) {
             $this->stream = $stream;
         } elseif (\is_string($stream)) {
-            $this->url = \Beehive\Monolog\Utils::canonicalizePath($stream);
+            $this->url = Utils::canonicalizePath($stream);
         } else {
             throw new \InvalidArgumentException('A stream must either be a resource or a string.');
         }

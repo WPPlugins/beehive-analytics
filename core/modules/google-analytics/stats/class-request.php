@@ -21,15 +21,15 @@ use Beehive\Core\Utils\Abstracts\Base;
 use Beehive\Core\Modules\Google_Auth\Auth;
 use Beehive\Core\Modules\Google_Analytics\Data;
 use Beehive\Core\Modules\Google_Analytics\Helper;
-use Beehive\Google_Service_AnalyticsReporting_Metric;
-use Beehive\Google_Service_AnalyticsReporting_OrderBy;
-use Beehive\Google_Service_AnalyticsReporting_Dimension;
-use Beehive\Google_Service_AnalyticsReporting_DateRange;
-use Beehive\Google_Service_Analytics as Google_Analytics;
-use Beehive\Google_Service_AnalyticsReporting_ReportRequest;
-use Beehive\Google_Service_AnalyticsReporting_DimensionFilter;
-use Beehive\Google_Service_AnalyticsReporting_MetricFilterClause;
-use Beehive\Google_Service_AnalyticsReporting_DimensionFilterClause;
+use Beehive\Google\Service\AnalyticsReporting\Metric;
+use Beehive\Google\Service\AnalyticsReporting\OrderBy;
+use Beehive\Google\Service\AnalyticsReporting\Dimension;
+use Beehive\Google\Service\AnalyticsReporting\DateRange;
+use Beehive\Google\Service\Analytics as Google_Analytics;
+use Beehive\Google\Service\AnalyticsReporting\ReportRequest;
+use Beehive\Google\Service\AnalyticsReporting\DimensionFilter;
+use Beehive\Google\Service\AnalyticsReporting\MetricFilterClause;
+use Beehive\Google\Service\AnalyticsReporting\DimensionFilterClause;
 
 /**
  * Class Request
@@ -61,7 +61,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @var Google_Service_AnalyticsReporting_DateRange $current_period
+	 * @var DateRange $current_period
 	 */
 	private $current_period;
 
@@ -70,7 +70,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @var Google_Service_AnalyticsReporting_DateRange $previous_period
+	 * @var DateRange $previous_period
 	 */
 	private $previous_period;
 
@@ -269,7 +269,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest[]
+	 * @return ReportRequest[]
 	 */
 	public function post( $post_id, $from, $to ) {
 		$requests = array();
@@ -342,7 +342,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function summary() {
 		// Setup dates.
@@ -383,7 +383,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function popular_pages( $page_size = 0 ) {
 		// Setup dates.
@@ -420,7 +420,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function top_pages( $page_size = 25 ) {
 		// Setup dates.
@@ -463,7 +463,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function top_countries( $current = true, $page_size = 25 ) {
 		// Setup dates.
@@ -501,7 +501,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function mediums( $current = true, $page_size = 0 ) {
 		// Setup dates.
@@ -538,7 +538,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function social_networks( $current = true ) {
 		// Setup dates.
@@ -575,7 +575,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function sessions( $current = true ) {
 		// Setup dates.
@@ -602,7 +602,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function search_engines( $current = true, $page_size = 0 ) {
 		// Setup dates.
@@ -648,7 +648,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function users( $current = true ) {
 		// Setup dates.
@@ -674,7 +674,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function pageviews( $current = true ) {
 		// Setup dates.
@@ -700,7 +700,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function page_sessions( $current = true ) {
 		// Setup dates.
@@ -726,7 +726,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function average_sessions( $current = true ) {
 		// Setup dates.
@@ -752,7 +752,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function bounce_rates( $current = true ) {
 		// Setup dates.
@@ -784,7 +784,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_Metric[]
+	 * @return Metric[]
 	 */
 	public function get_metrics( $metrics = array(), $alias = 'beehive' ) {
 		// Empty the metrics.
@@ -793,7 +793,7 @@ class Request extends Base {
 		// Set each metrics.
 		foreach ( (array) $metrics as $type ) {
 			// Create the Metrics object.
-			$metric = new Google_Service_AnalyticsReporting_Metric();
+			$metric = new Metric();
 			// Set metrics type.
 			$metric->setExpression( "ga:{$type}" );
 			// Set custom alias to identify the data.
@@ -818,7 +818,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_Dimension[]
+	 * @return Dimension[]
 	 */
 	public function get_dimensions( $dimensions = array() ) {
 		// Empty the dimensions.
@@ -827,7 +827,7 @@ class Request extends Base {
 		// Set each metrics.
 		foreach ( (array) $dimensions as $type ) {
 			// Create the Metrics object.
-			$dimension = new Google_Service_AnalyticsReporting_Dimension();
+			$dimension = new Dimension();
 			// Set dimension type.
 			$dimension->setName( "ga:{$type}" );
 
@@ -848,7 +848,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_OrderBy[]
+	 * @return OrderBy[]
 	 */
 	public function get_orders( $fields = array() ) {
 		// Empty the sorting.
@@ -859,7 +859,7 @@ class Request extends Base {
 			// Set each metrics.
 			foreach ( (array) $fields as $field ) {
 				// Create sorting object.
-				$sorting = new Google_Service_AnalyticsReporting_OrderBy();
+				$sorting = new OrderBy();
 				// Set sorting field.
 				$sorting->setFieldName( "ga:{$field}" );
 				// Set order.
@@ -883,16 +883,16 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_DimensionFilterClause
+	 * @return DimensionFilterClause
 	 */
 	public function get_dimension_filter( $filter_params, $operator = 'AND' ) {
 		// Create filter clause object.
-		$filter_clause = new Google_Service_AnalyticsReporting_DimensionFilterClause();
+		$filter_clause = new DimensionFilterClause();
 
 		// Set each fields.
 		foreach ( (array) $filter_params as $field => $data ) {
 			// Create filter object.
-			$filter = new Google_Service_AnalyticsReporting_DimensionFilter();
+			$filter = new DimensionFilter();
 			// Set dimension name.
 			$filter->setDimensionName( "ga:{$field}" );
 			// Set value.
@@ -925,7 +925,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_DateRange
+	 * @return DateRange
 	 */
 	public function get_period( $from, $to ) {
 		try {
@@ -954,7 +954,7 @@ class Request extends Base {
 		}
 
 		// Create the DateRange object.
-		$date = new Google_Service_AnalyticsReporting_DateRange();
+		$date = new DateRange();
 		// Set start date.
 		$date->setStartDate( $from );
 		// Set end date.
@@ -974,7 +974,7 @@ class Request extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_DateRange
+	 * @return DateRange
 	 */
 	public function get_previous_period( $from, $to ) {
 		$date = false;
@@ -984,7 +984,7 @@ class Request extends Base {
 
 		// Create the DateRange object.
 		if ( ! empty( $period['from'] ) ) {
-			$date = new Google_Service_AnalyticsReporting_DateRange();
+			$date = new DateRange();
 			// Set start date.
 			$date->setStartDate( $period['from'] );
 			// Set end date.
@@ -1000,21 +1000,21 @@ class Request extends Base {
 	 * You can query multiple dimensions by passing metric name as an array.
 	 * Do not append ga: prefix, it will be handled within the method.
 	 *
-	 * @param Google_Service_AnalyticsReporting_DateRange[]             $periods           Date range periods.
-	 * @param Google_Service_AnalyticsReporting_Metric[]                $metrics           Metrics array.
-	 * @param Google_Service_AnalyticsReporting_Dimension[]             $dimensions        Dimensions array.
-	 * @param Google_Service_AnalyticsReporting_OrderBy[]               $orders            Sorting order array.
-	 * @param Google_Service_AnalyticsReporting_DimensionFilterClause[] $dimention_filters Dimension filters.
-	 * @param Google_Service_AnalyticsReporting_MetricFilterClause[]    $metrics_filters   Metric filters (currently not used).
-	 * @param int                                                       $page_size         Maximum no. of items.
+	 * @param DateRange[]             $periods           Date range periods.
+	 * @param Metric[]                $metrics           Metrics array.
+	 * @param Dimension[]             $dimensions        Dimensions array.
+	 * @param OrderBy[]               $orders            Sorting order array.
+	 * @param DimensionFilterClause[] $dimention_filters Dimension filters.
+	 * @param MetricFilterClause[]    $metrics_filters   Metric filters (currently not used).
+	 * @param int                     $page_size         Maximum no. of items.
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_AnalyticsReporting_ReportRequest
+	 * @return ReportRequest
 	 */
 	public function get_request( $periods, $metrics, $dimensions = array(), $orders = array(), $dimention_filters = array(), $metrics_filters = array(), $page_size = 0 ) {
 		// Create the ReportRequest object.
-		$request = new Google_Service_AnalyticsReporting_ReportRequest();
+		$request = new ReportRequest();
 		// Set view.
 		$request->setViewId( $this->account );
 		// Set date range.

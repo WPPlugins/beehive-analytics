@@ -14,12 +14,12 @@ namespace Beehive\Core\Modules\Google_Auth;
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
 
-use Beehive\Google_Client;
+use Beehive\Google\Client;
 use Beehive\Core\Helpers\Cache;
 use Beehive\Core\Helpers\General;
 use Beehive\Core\Helpers\Permission;
 use Beehive\Core\Utils\Abstracts\Base;
-use Beehive\Google_Service_PeopleService;
+use Beehive\Google\Service\PeopleService;
 
 /**
  * Class Auth
@@ -33,7 +33,7 @@ class Auth extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @var Google_Client
+	 * @var Client
 	 */
 	private $client;
 
@@ -56,7 +56,7 @@ class Auth extends Base {
 	}
 
 	/**
-	 * Getter method for Google_Client instance.
+	 * Getter method for Client instance.
 	 *
 	 * It will always return the existing client instance.
 	 * If you need new instance set $new param as true.
@@ -65,16 +65,16 @@ class Auth extends Base {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Client
+	 * @return Client
 	 */
 	public function client( $new = false ) {
 		// Make sure the autoloader is ready.
 		General::vendor_autoload();
 
 		// If requested for new instance.
-		if ( $new || ! $this->client instanceof Google_Client ) {
+		if ( $new || ! $this->client instanceof Client ) {
 			// Set new instance.
-			$this->client = new Google_Client();
+			$this->client = new Client();
 
 			// Set our application name.
 			$this->client->setApplicationName( General::plugin_name() );
@@ -137,8 +137,8 @@ class Auth extends Base {
 
 		// These are always required.
 		$required_scopes = array(
-			Google_Service_PeopleService::USERINFO_PROFILE,
-			Google_Service_PeopleService::USERINFO_EMAIL,
+			PeopleService::USERINFO_PROFILE,
+			PeopleService::USERINFO_EMAIL,
 		);
 
 		// Merge all scopes.

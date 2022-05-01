@@ -75,9 +75,12 @@ final class Beehive extends Base {
 		// Run free version.
 		Core::instance()->setup();
 
-		// Run Pro version.
 		if ( $this->is_pro() ) {
+			// Run Pro version.
 			Pro::instance()->setup();
+		} else {
+			// Run free version.
+			Free::instance()->setup();
 		}
 	}
 
@@ -114,7 +117,7 @@ final class Beehive extends Base {
 	private function define() {
 		// Shared UI version.
 		if ( ! defined( 'BEEHIVE_SUI_VERSION' ) ) {
-			define( 'BEEHIVE_SUI_VERSION', '2.10.7' );
+			define( 'BEEHIVE_SUI_VERSION', '2.12.8' );
 		}
 
 		// Plugin directory.

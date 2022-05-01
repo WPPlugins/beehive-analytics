@@ -13,7 +13,7 @@ use Beehive\Psr\Http\Message\StreamInterface;
  *
  * @final
  */
-class BufferStream implements \Beehive\Psr\Http\Message\StreamInterface
+class BufferStream implements StreamInterface
 {
     private $hwm;
     private $buffer = '';

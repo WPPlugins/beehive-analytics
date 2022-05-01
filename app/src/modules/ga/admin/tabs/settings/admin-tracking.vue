@@ -15,11 +15,15 @@
 					type="checkbox"
 					id="beehive-settings-track-admin"
 					value="1"
+					aria-labelledby="beehive-settings-track-admin-label"
 				/>
 				<span class="sui-toggle-slider"></span>
-			</label>
-			<label for="beehive-settings-track-admin" class="sui-toggle-label">
-				{{ $i18n.label.admin_tracking_enable }}
+				<span
+					id="beehive-settings-track-admin-label"
+					class="sui-toggle-label"
+				>
+					{{ $i18n.label.admin_tracking_enable }}
+				</span>
 			</label>
 		</div>
 	</div>

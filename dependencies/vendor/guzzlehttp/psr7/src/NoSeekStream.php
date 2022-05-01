@@ -8,7 +8,7 @@ use Beehive\Psr\Http\Message\StreamInterface;
  *
  * @final
  */
-class NoSeekStream implements \Beehive\Psr\Http\Message\StreamInterface
+class NoSeekStream implements StreamInterface
 {
     use StreamDecoratorTrait;
     public function seek($offset, $whence = \SEEK_SET)

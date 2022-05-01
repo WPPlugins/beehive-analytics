@@ -15,7 +15,7 @@ namespace Beehive\Core\Utils\Abstracts;
 defined( 'WPINC' ) || die;
 
 use Exception;
-use Google_Service_Exception;
+use Beehive\Google\Service\Exception as Google_Exception;
 use Beehive\Core\Helpers\Cache;
 
 /**
@@ -57,7 +57,7 @@ abstract class Google_API extends Base {
 	/**
 	 * Process the Google API error.
 	 *
-	 * @param Google_Service_Exception|Exception $error Error instance.
+	 * @param Google_Exception|Exception $error Error instance.
 	 *
 	 * @since 3.2.0
 	 *

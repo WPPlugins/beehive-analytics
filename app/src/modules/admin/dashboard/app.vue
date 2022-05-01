@@ -23,14 +23,7 @@
 
 		<summary-widget :stats="stats.summary" :loading="loading"/>
 
-		<div class="beehive-tutorials-slider-box">
-			<tutorials-slider
-				:title="$i18n.title.tutorials"
-				category="11229"
-				viewAll="https://wpmudev.com/blog/tutorials/tutorial-category/beehive-pro/"
-				v-if="showTutorials"
-			/>
-		</div>
+		<tutorial-slider/>
 
 		<div class="sui-row">
 			<div class="sui-col-md-6">
@@ -60,11 +53,11 @@ import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
 import SummaryWidget from './widgets/summary-widget'
 import StatisticsWidget from './widgets/statistics-widget'
-import {TutorialsSlider} from '@wpmudev/react-tutorials'
 import RefreshButton from '@/components/elements/refresh-button'
 import SuiCalendarRange from '@/components/sui/sui-calendar-range'
 import WelcomeModal from '@/components/elements/modals/welcome-modal'
 import BlackFridayNotice from '@/components/elements/black-friday-notice'
+import TutorialSlider from '@/components/elements/tutorial-slider.vue'
 
 export default {
 	name: 'App',
@@ -79,8 +72,9 @@ export default {
 		RefreshButton,
 		StatisticsWidget,
 		SuiCalendarRange,
-		TutorialsSlider,
-		BlackFridayNotice
+		TutorialSlider,
+		BlackFridayNotice,
+		TutorialSlider
 	},
 
 	data() {
@@ -203,18 +197,7 @@ export default {
 			} else {
 				return false
 			}
-		},
-
-		/**
-		 * Check if we can show tutorials box.
-		 *
-		 * @since 3.3.7
-		 *
-		 * @return {boolean}
-		 */
-		showTutorials() {
-			return !this.$vars.whitelabel.hide_doc_link
-		},
+		}
 	},
 
 	methods: {

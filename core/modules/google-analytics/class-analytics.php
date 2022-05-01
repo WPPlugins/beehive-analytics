@@ -15,7 +15,7 @@ namespace Beehive\Core\Modules\Google_Analytics;
 defined( 'WPINC' ) || die;
 
 use Beehive\Core\Helpers\Permission;
-use Beehive\Google_Service_Analytics;
+use Beehive\Google\Service\Analytics as Analytics_Service;
 use Beehive\Core\Utils\Abstracts\Base;
 use Beehive\Core\Modules\Google_Analytics\Views\Stats;
 use Beehive\Core\Modules\Google_Analytics\Views\Tracking;
@@ -68,7 +68,7 @@ class Analytics extends Base {
 	 */
 	public function auth_scopes( $scopes = array() ) {
 		// Add Google Analytics auth scope.
-		$scopes[] = Google_Service_Analytics::ANALYTICS_READONLY;
+		$scopes[] = Analytics_Service::ANALYTICS_READONLY;
 
 		return $scopes;
 	}

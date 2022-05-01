@@ -9,7 +9,7 @@ use Beehive\Psr\Http\Message\StreamInterface;
  *
  * @final
  */
-class CachingStream implements \Beehive\Psr\Http\Message\StreamInterface
+class CachingStream implements StreamInterface
 {
     use StreamDecoratorTrait;
     /** @var StreamInterface Stream being wrapped */
@@ -22,14 +22,18 @@ class CachingStream implements \Beehive\Psr\Http\Message\StreamInterface
      * @param StreamInterface $stream Stream to cache. The cursor is assumed to be at the beginning of the stream.
      * @param StreamInterface $target Optionally specify where data is cached
      */
-    public function __construct(\Beehive\Psr\Http\Message\StreamInterface $stream, \Beehive\Psr\Http\Message\StreamInterface $target = null)
+    public function __construct(StreamInterface $stream, StreamInterface $target = null)
     {
         $this->remoteStream = $stream;
-        $this->stream = $target ?: new \Beehive\GuzzleHttp\Psr7\Stream(\Beehive\GuzzleHttp\Psr7\Utils::tryFopen('php://temp', 'r+'));
+        $this->stream = $target ?: new Stream(Utils::tryFopen('php://temp', 'r+'));
     }
     public function getSize()
     {
-        return \max($this->stream->getSize(), $this->remoteStream->getSize());
+        $remoteSize = $this->remoteStream->getSize();
+        if (null === $remoteSize) {
+            return null;
+        }
+        return \max($this->stream->getSize(), $remoteSize);
     }
     public function rewind()
     {
@@ -110,8 +114,8 @@ class CachingStream implements \Beehive\Psr\Http\Message\StreamInterface
     }
     private function cacheEntireStream()
     {
-        $target = new \Beehive\GuzzleHttp\Psr7\FnStream(['write' => 'strlen']);
-        \Beehive\GuzzleHttp\Psr7\Utils::copyToStream($this, $target);
+        $target = new FnStream(['write' => 'strlen']);
+        Utils::copyToStream($this, $target);
         return $this->tell();
     }
 }

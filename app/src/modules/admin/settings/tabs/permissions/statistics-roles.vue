@@ -23,10 +23,8 @@
 						<span class="sui-screen-reader-text">
 							{{ $i18n.label.network_administrator }}
 						</span>
+						<span class="sui-toggle-label">{{ $i18n.label.network_administrator }}</span>
 					</label>
-					<span>
-						{{ $i18n.label.network_administrator }}
-					</span>
 				</div>
 				<div
 					class="sui-accordion-col-auto"
@@ -67,8 +65,8 @@
 						<span class="sui-screen-reader-text">
 							{{ $i18n.label.administrator }}
 						</span>
+						<span class="sui-toggle-label">{{ $i18n.label.administrator }}</span>
 					</label>
-					<span>{{ $i18n.label.administrator }}</span>
 				</div>
 				<div
 					class="sui-accordion-col-auto"

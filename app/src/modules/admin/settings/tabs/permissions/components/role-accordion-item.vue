@@ -21,8 +21,8 @@
 					/>
 					<span aria-hidden="true" class="sui-toggle-slider"></span>
 					<span class="sui-screen-reader-text">{{ title }}</span>
+					<span class="sui-toggle-label">{{ title }}</span>
 				</label>
-				<span>{{ title }}</span>
 			</div>
 			<div class="sui-accordion-col-auto">
 				<button

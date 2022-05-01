@@ -21,12 +21,16 @@
 					type="checkbox"
 					id="beehive-settings-anonymize"
 					value="1"
+					aria-labelledby="beehive-settings-anonymize-label"
 					aria-controls="beehive-settings-anonymize-content"
 				/>
 				<span class="sui-toggle-slider"></span>
-			</label>
-			<label for="beehive-settings-anonymize" class="sui-toggle-label">
-				{{ $i18n.label.ip_anonymization_enable }}
+				<span
+					id="beehive-settings-anonymize-label"
+					class="sui-toggle-label"
+				>
+					{{ $i18n.label.ip_anonymization_enable }}
+				</span>
 			</label>
 			<div
 				v-if="showForceOption"

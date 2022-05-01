@@ -18,7 +18,7 @@ use Beehive\Monolog\Utils;
  *
  * @author Jordi Boggiano <j.boggiano@seld.be>
  */
-class PsrLogMessageProcessor implements \Beehive\Monolog\Processor\ProcessorInterface
+class PsrLogMessageProcessor implements ProcessorInterface
 {
     const SIMPLE_DATE = "Y-m-d\\TH:i:s.uP";
     /** @var string|null */
@@ -54,9 +54,9 @@ class PsrLogMessageProcessor implements \Beehive\Monolog\Processor\ProcessorInte
             } elseif ($val instanceof \DateTime) {
                 $replacements[$placeholder] = $val->format($this->dateFormat ?: static::SIMPLE_DATE);
             } elseif (\is_object($val)) {
-                $replacements[$placeholder] = '[object ' . \Beehive\Monolog\Utils::getClass($val) . ']';
+                $replacements[$placeholder] = '[object ' . Utils::getClass($val) . ']';
             } elseif (\is_array($val)) {
-                $replacements[$placeholder] = 'array' . \Beehive\Monolog\Utils::jsonEncode($val, null, \true);
+                $replacements[$placeholder] = 'array' . Utils::jsonEncode($val, null, \true);
             } else {
                 $replacements[$placeholder] = '[' . \gettype($val) . ']';
             }

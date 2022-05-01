@@ -15,12 +15,12 @@ namespace Beehive\Core\Modules\Google_Analytics\Stats;
 defined( 'WPINC' ) || die;
 
 use Exception;
-use Beehive\Google_Service_Exception;
+use Beehive\Google\Service\Exception as Google_Exception;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Google_API;
-use Beehive\Google_Service_AnalyticsReporting;
+use Beehive\Google\Service\AnalyticsReporting;
 use Beehive\Core\Modules\Google_Analytics\Helper;
-use Beehive\Google_Service_AnalyticsReporting_GetReportsRequest;
+use Beehive\Google\Service\AnalyticsReporting\GetReportsRequest;
 
 /**
  * Class API
@@ -32,7 +32,7 @@ class API extends Google_API {
 	/**
 	 * Google Analytics class instance.
 	 *
-	 * @var Google_Service_AnalyticsReporting
+	 * @var AnalyticsReporting
 	 *
 	 * @since 3.2.0
 	 */
@@ -103,8 +103,8 @@ class API extends Google_API {
 				// Split requests into batches.
 				$request_batch = array_slice( $requests, $i, 5 );
 
-				// Create Google_Service_AnalyticsReporting_GetReportsRequest object.
-				$body = new Google_Service_AnalyticsReporting_GetReportsRequest();
+				// Create GetReportsRequest object.
+				$body = new GetReportsRequest();
 
 				// Set batch requests.
 				$body->setReportRequests( $request_batch );
@@ -116,7 +116,7 @@ class API extends Google_API {
 					$full_reports = array_merge( $full_reports, $reports );
 				}
 			}
-		} catch ( Google_Service_Exception $e ) {
+		} catch ( Google_Exception $e ) {
 			// Oh well, failed.
 			$full_reports = array();
 
@@ -158,7 +158,7 @@ class API extends Google_API {
 		Google_Auth\Helper::instance()->setup_auth( $network );
 
 		// New analytics instance.
-		$this->analytics = new Google_Service_AnalyticsReporting(
+		$this->analytics = new AnalyticsReporting(
 			Google_Auth\Auth::instance()->client()
 		);
 	}

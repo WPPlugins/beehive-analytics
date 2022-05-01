@@ -9,6 +9,8 @@
  * @author Joel James <joel@incsub.com>
  */
 
+/* global window, beehiveI18n, beehiveVars, beehiveModuleVars */
+
 ;(function ($) {
 	'use strict'
 
@@ -135,5 +137,5 @@
 	}
 
 	// Initialize the popular posts widget.
-	window.addEventListener('load', () => beehivePopularWidget.load())
+	$(window).on('load', () => beehivePopularWidget.load())
 })(jQuery)

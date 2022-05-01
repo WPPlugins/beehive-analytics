@@ -19,7 +19,7 @@ namespace Beehive\Core\Modules\Google_Analytics\Stats;
 defined( 'WPINC' ) || die;
 
 use Beehive\Core\Utils\Abstracts\Base;
-use Beehive\Google_Service_Analytics_RealtimeData;
+use Beehive\Google\Service\Analytics\RealtimeData;
 
 /**
  * Class Format
@@ -100,7 +100,7 @@ class Format extends Base {
 	 *
 	 * We are getting all the stats data in a weired format.
 	 *
-	 * @param Google_Service_Analytics_RealtimeData $reports Report data.
+	 * @param RealtimeData $reports Report data.
 	 *
 	 * @since 3.3.8
 	 *

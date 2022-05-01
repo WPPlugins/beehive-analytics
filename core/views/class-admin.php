@@ -107,8 +107,11 @@ class Admin extends View {
 	public function get_settings_icon() {
 		ob_start();
 		?>
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 337.2" fill="#fff">
-			<path d="M125.4 153.4l51.7 47.9 5.9-6.3-38-73.3zM81 112.3l25.5 23.6L147 70.2l54.6 105.4 88.6-92.4L146 0 0 84.3v119.8zm211 58.1v-53.6l-78.1 82.4 10.7 20.9zm-76.2 87.8l-20.5-39.4-17.1 18.1-66.4-61.5L47.1 280l98.9 57.2 146-84.3v-51.4zM93 158l-10.2-9.3L0 242.2v10.7l25.5 14.7z"/>
+		<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path d="M14.5 9.09095H12.7V13.6364H14.5V9.09095Z" fill="#A7AAAD"/>
+			<path d="M9.99988 2.07275L17.1999 6.07272V13.9273L9.99988 17.9272L2.79988 13.9273V6.07272L9.99988 2.07275ZM9.99988 0L0.999878 5V15L9.99988 20L18.9999 15V5L9.99988 0Z" fill="#A7AAAD"/>
+			<path d="M7.29991 11.8182H5.49991V13.6364H7.29991V11.8182Z" fill="#A7AAAD"/>
+			<path d="M10.8999 6.36368H9.09995V13.6364H10.8999V6.36368Z" fill="#A7AAAD"/>
 		</svg>
 		<?php
 		$svg = ob_get_clean();
@@ -483,6 +486,18 @@ class Admin extends View {
 
 		// Only show to admins on single sites.
 		if ( ! $network && ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+
+		// If WPMUDEV Dashboard is active check if allowed user.
+		if ( class_exists( '\WPMUDEV_Dashboard' ) && method_exists( '\WPMUDEV_Dashboard_Site', 'allowed_user' ) ) {
+			if ( ! \WPMUDEV_Dashboard::$site->allowed_user() ) {
+				return false;
+			}
+		}
+
+		// If white label is enabled.
+		if ( apply_filters( 'wpmudev_branding_hide_branding', false ) ) {
 			return false;
 		}
 

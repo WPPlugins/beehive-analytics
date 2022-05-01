@@ -180,7 +180,7 @@ class Popular extends Widget {
 		if ( ! $admin ) {
 			// Most popular widget.
 			$scripts['beehive-popular-widget'] = array(
-				'src'  => 'popular-widget.min.js',
+				'src'  => 'ga-popular-posts.min.js',
 				'deps' => array( 'jquery' ),
 			);
 		}

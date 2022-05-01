@@ -22,7 +22,7 @@ use Beehive\Psr\Cache\CacheItemPoolInterface;
  * A class to implement caching for any object implementing
  * FetchAuthTokenInterface
  */
-class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterface, \Beehive\Google\Auth\GetQuotaProjectInterface, \Beehive\Google\Auth\SignBlobInterface, \Beehive\Google\Auth\ProjectIdProviderInterface, \Beehive\Google\Auth\UpdateMetadataInterface
+class FetchAuthTokenCache implements FetchAuthTokenInterface, GetQuotaProjectInterface, SignBlobInterface, ProjectIdProviderInterface, UpdateMetadataInterface
 {
     use CacheTrait;
     /**
@@ -42,7 +42,7 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
      * @param array $cacheConfig Configuration for the cache
      * @param CacheItemPoolInterface $cache
      */
-    public function __construct(\Beehive\Google\Auth\FetchAuthTokenInterface $fetcher, array $cacheConfig = null, \Beehive\Psr\Cache\CacheItemPoolInterface $cache)
+    public function __construct(FetchAuthTokenInterface $fetcher, array $cacheConfig = null, CacheItemPoolInterface $cache)
     {
         $this->fetcher = $fetcher;
         $this->cache = $cache;
@@ -89,6 +89,9 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
      */
     public function getClientName(callable $httpHandler = null)
     {
+        if (!$this->fetcher instanceof SignBlobInterface) {
+            throw new \RuntimeException('Credentials fetcher does not implement ' . 'Google\\Auth\\SignBlobInterface');
+        }
         return $this->fetcher->getClientName($httpHandler);
     }
     /**
@@ -104,8 +107,15 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
      */
     public function signBlob($stringToSign, $forceOpenSsl = \false)
     {
-        if (!$this->fetcher instanceof \Beehive\Google\Auth\SignBlobInterface) {
+        if (!$this->fetcher instanceof SignBlobInterface) {
             throw new \RuntimeException('Credentials fetcher does not implement ' . 'Google\\Auth\\SignBlobInterface');
+        }
+        // Pass the access token from cache to GCECredentials for signing a blob.
+        // This saves a call to the metadata server when a cached token exists.
+        if ($this->fetcher instanceof Credentials\GCECredentials) {
+            $cached = $this->fetchAuthTokenFromCache();
+            $accessToken = isset($cached['access_token']) ? $cached['access_token'] : null;
+            return $this->fetcher->signBlob($stringToSign, $forceOpenSsl, $accessToken);
         }
         return $this->fetcher->signBlob($stringToSign, $forceOpenSsl);
     }
@@ -117,7 +127,7 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
      */
     public function getQuotaProject()
     {
-        if ($this->fetcher instanceof \Beehive\Google\Auth\GetQuotaProjectInterface) {
+        if ($this->fetcher instanceof GetQuotaProjectInterface) {
             return $this->fetcher->getQuotaProject();
         }
     }
@@ -131,7 +141,7 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
      */
     public function getProjectId(callable $httpHandler = null)
     {
-        if (!$this->fetcher instanceof \Beehive\Google\Auth\ProjectIdProviderInterface) {
+        if (!$this->fetcher instanceof ProjectIdProviderInterface) {
             throw new \RuntimeException('Credentials fetcher does not implement ' . 'Google\\Auth\\ProvidesProjectIdInterface');
         }
         return $this->fetcher->getProjectId($httpHandler);
@@ -148,7 +158,7 @@ class FetchAuthTokenCache implements \Beehive\Google\Auth\FetchAuthTokenInterfac
      */
     public function updateMetadata($metadata, $authUri = null, callable $httpHandler = null)
     {
-        if (!$this->fetcher instanceof \Beehive\Google\Auth\UpdateMetadataInterface) {
+        if (!$this->fetcher instanceof UpdateMetadataInterface) {
             throw new \RuntimeException('Credentials fetcher does not implement ' . 'Google\\Auth\\UpdateMetadataInterface');
         }
         $cached = $this->fetchAuthTokenFromCache($authUri);

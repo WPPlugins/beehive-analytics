@@ -8,7 +8,7 @@ use Beehive\Psr\Http\Message\StreamInterface;
  *
  * @var $stream
  */
-class Stream implements \Beehive\Psr\Http\Message\StreamInterface
+class Stream implements StreamInterface
 {
     /**
      * Resource modes.

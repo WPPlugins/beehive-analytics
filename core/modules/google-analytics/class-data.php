@@ -17,11 +17,11 @@ defined( 'WPINC' ) || die;
 use Exception;
 use Beehive\Core\Helpers\Cache;
 use Beehive\Core\Helpers\General;
-use Beehive\Google_Service_Exception;
+use Beehive\Google\Service\Exception as Google_Exception;
 use Beehive\Core\Modules\Google_Auth;
 use Beehive\Core\Utils\Abstracts\Google_API;
-use Beehive\Google_Service_Analytics_Profile;
-use Beehive\Google_Service_Analytics as Google_Analytics;
+use Beehive\Google\Service\Analytics\Profile;
+use Beehive\Google\Service\Analytics as Google_Analytics;
 
 /**
  * Class Data
@@ -41,11 +41,11 @@ class Data extends Google_API {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return Google_Service_Analytics_Profile[] $profiles.
+	 * @return Profile[] $profiles.
 	 */
 	public function profiles( $network = false, $force = false ) {
 		// Check cache.
-		$profiles = $this->cache( 'google_profiles', $network, $force );
+		$profiles = $this->cache( 'google_profiles_v3313', $network, $force );
 
 		// Nothing in cache.
 		if ( empty( $profiles ) ) {
@@ -71,7 +71,7 @@ class Data extends Google_API {
 
 				// Set the results to cache.
 				if ( ! empty( $profiles ) ) {
-					Cache::set_transient( 'google_profiles', $profiles, $network );
+					Cache::set_transient( 'google_profiles_v3313', $profiles, $network );
 				}
 
 				/**
@@ -82,7 +82,7 @@ class Data extends Google_API {
 				 * @since 3.2.0
 				 */
 				do_action( 'beehive_after_google_profiles', $profiles );
-			} catch ( Google_Service_Exception $e ) {
+			} catch ( Google_Exception $e ) {
 				$profiles = array();
 
 				// Process the exception.

@@ -1,7 +1,6 @@
 import Vue from 'vue'
 import App from './app'
 import store from '@/store/store'
-import { VuePlugin } from 'vuera'
 import Fragment from 'vue-fragment'
 import { sprintf } from 'sprintf-js'
 import {
@@ -35,7 +34,6 @@ Vue.prototype.$i18n = window.beehiveI18n
 Vue.prototype.$vars = window.beehiveVars
 Vue.prototype.$moduleVars = window.beehiveModuleVars
 
-Vue.use(VuePlugin)
 Vue.use(Fragment.Plugin)
 
 new Vue({

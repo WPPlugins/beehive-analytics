@@ -15,17 +15,22 @@
 			></span>
 		</div>
 		<div class="sui-box-settings-col-2">
+			<div class="sui-form-field">
 			<label for="beehive-settings-advertising" class="sui-toggle">
 				<input
 					v-model="advertising"
 					type="checkbox"
 					id="beehive-settings-advertising"
+					aria-labelledby="beehive-settings-advertising-label"
 					value="1"
 				/>
 				<span class="sui-toggle-slider"></span>
-			</label>
-			<label for="beehive-settings-advertising" class="sui-toggle-label">
-				{{ $i18n.label.display_ad_enable }}
+				<span
+					id="beehive-settings-advertising-label"
+					class="sui-toggle-label"
+				>
+					{{ $i18n.label.display_ad_enable }}
+				</span>
 			</label>
 			<sui-notice type="default" class="sui-toggle-content">
 				<p
@@ -37,6 +42,7 @@
 					"
 				></p>
 			</sui-notice>
+			</div>
 		</div>
 	</div>
 </template>

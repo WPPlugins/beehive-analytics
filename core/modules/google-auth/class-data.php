@@ -15,9 +15,9 @@ namespace Beehive\Core\Modules\Google_Auth;
 defined( 'WPINC' ) || die;
 
 use Exception;
-use Beehive\Google_Service_Exception;
+use Beehive\Google\Service\Exception as Google_Exception;
 use Beehive\Core\Utils\Abstracts\Google_API;
-use Beehive\Google_Service_PeopleService as Google_People;
+use Beehive\Google\Service\PeopleService as Google_People;
 
 /**
  * Class Data
@@ -133,7 +133,7 @@ class Data extends Google_API {
 				 * @since 3.2.0
 				 */
 				do_action( 'beehive_after_google_user_fetch', $user );
-			} catch ( Google_Service_Exception $e ) {
+			} catch ( Google_Exception $e ) {
 				$user = array();
 
 				// Process the exception.

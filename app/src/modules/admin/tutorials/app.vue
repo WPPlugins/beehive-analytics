@@ -32,7 +32,7 @@
 <script>
 import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
-import {TutorialsList} from '@wpmudev/react-tutorials'
+import {TutorialsList} from '@wpmudev/shared-tutorials'
 import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {

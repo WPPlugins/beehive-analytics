@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License (Version 2 - GPLv2).
 msgid ""
 msgstr ""
-"Project-Id-Version: Beehive Pro 3.3.13\n"
+"Project-Id-Version: Beehive Pro 3.3.14\n"
 "Report-Msgid-Bugs-To: https://wpmudev.com\n"
-"POT-Creation-Date: 2022-04-28 06:52:53+00:00\n"
+"POT-Creation-Date: 2022-05-07 07:00:18+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -1169,7 +1169,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: core/helpers/class-general.php:346
+#: core/helpers/class-general.php:353
 msgid ""
 "Autoloader is missing. Please run `composer install` if you are on "
 "development version."

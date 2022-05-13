@@ -377,7 +377,7 @@ if ( ! class_exists( __NAMESPACE__ . '\\Handler' ) ) {
 
 			if ( empty( $plugin_id ) ) {
 				// Get a random notice.
-				$notice = $this->get_random_notice( $types );
+				$notice = $this->get_random_notice( $types, $plugin_id );
 			} else {
 				// Get a plugin's notice.
 				$notice = $this->get_plugin_notice( $plugin_id, $types );
@@ -406,6 +406,11 @@ if ( ! class_exists( __NAMESPACE__ . '\\Handler' ) ) {
 			if ( ! empty( $screens ) ) {
 				foreach ( $screens as $screen_id ) {
 					$this->screens[ $screen_id ] = $plugin_id;
+
+					// Remove network suffix for page hook.
+					if ( is_multisite() ) {
+						$screen_id = str_replace( '-network', '', $screen_id );
+					}
 
 					// Register screen notice.
 					add_action( "load-$screen_id", array( $this, 'plugin_notice' ) );
@@ -502,21 +507,25 @@ if ( ! class_exists( __NAMESPACE__ . '\\Handler' ) ) {
 		 * This is usually used for a common WP page where all plugins'
 		 * notices are shown. Eg: WP Dashboard page.
 		 *
-		 * @param array $types Notice types.
+		 * @param array       $types     Notice types.
+		 * @param string|bool $plugin_id Plugin ID.
 		 *
 		 * @since 2.0
 		 *
 		 * @return object|false
 		 */
-		protected function get_random_notice( array $types = array() ) {
+		protected function get_random_notice( array $types = array(), &$plugin_id = false ) {
 			if ( ! empty( $this->stored['queue'] ) ) {
 				// Check all due items.
-				foreach ( $this->stored['queue'] as $plugin_id => $notices ) {
+				foreach ( $this->stored['queue'] as $plugin => $notices ) {
 					if ( ! empty( $notices ) ) {
 						// Chose one with priority.
-						$notice = $this->choose_notice( $plugin_id, $notices, $types );
+						$notice = $this->choose_notice( $plugin, $notices, $types );
 						// Return only if a valid notice is selected.
 						if ( ! empty( $notice ) ) {
+							// Set the plugin id.
+							$plugin_id = $plugin;
+
 							return $notice;
 						}
 					}

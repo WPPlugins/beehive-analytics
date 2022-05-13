@@ -1,6 +1,6 @@
 {
     "name": "incsub\/google-analytics-async",
-    "version": "3.3.13",
+    "version": "3.3.14",
     "description": "Beehive Analytics",
     "keywords": [
         "google",
@@ -38,13 +38,13 @@
         "post-install-cmd": [
             "Google_Task_Composer::cleanup",
             "php misc\/composer\/php-scoper.phar add-prefix --config=misc\/composer\/scoper.inc.php --output-dir=dependencies --force",
-            "cd dependencies && composer dump-autoload",
+            "cd dependencies && composer dump-autoload -o",
             "rm -rf vendor"
         ],
         "post-update-cmd": [
             "Google_Task_Composer::cleanup",
             "php misc\/composer\/php-scoper.phar add-prefix --config=misc\/composer\/scoper.inc.php --output-dir=dependencies --force",
-            "cd dependencies && composer dump-autoload",
+            "cd dependencies && composer dump-autoload -o",
             "rm -rf vendor"
         ]
     }

@@ -28,27 +28,24 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		/**
 		 * Current notice type.
 		 *
-		 * @var string $type
-		 *
 		 * @since 2.0
+		 * @var string $type
 		 */
 		protected $type = 'giveaway';
 
 		/**
 		 * Show after 2 days
 		 *
-		 * @var string $type
-		 *
 		 * @since 2.0
+		 * @var string $type
 		 */
 		protected $time = DAY_IN_SECONDS * 2; // After 2 days.
 
 		/**
 		 * Allowed plugin IDs for the notice.
 		 *
-		 * @var string[] $allowed_plugins
-		 *
 		 * @since 2.0
+		 * @var string[] $allowed_plugins
 		 */
 		protected $allowed_plugins = array(
 			'defender',
@@ -62,23 +59,23 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		/**
 		 * Initializes and returns the notice instance.
 		 *
-		 * @param array $options Plugin options.
-		 *
 		 * @since 2.0
+		 *
+		 * @param array $options Plugin options.
 		 */
 		protected function __construct( array $options ) {
 			parent::__construct( $options );
 
 			// Dismiss all plugin notices once giveaway is dismissed.
-			add_action( 'wpmudev_notices_after_notice_action', array( $this, 'dismiss_all' ), 10, 3 );
+			add_action( 'wpmudev_notices_after_notice_action', array( $this, 'maybe_dismiss_all' ), 10, 3 );
 		}
 
 		/**
 		 * Render a notice type content.
 		 *
-		 * @param string $plugin Plugin ID.
-		 *
 		 * @since 2.0
+		 *
+		 * @param string $plugin Plugin ID.
 		 *
 		 * @return void
 		 */
@@ -91,9 +88,9 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		/**
 		 * Enqueue assets for a notice if required.
 		 *
-		 * @param string $plugin Plugin ID.
-		 *
 		 * @since 2.0
+		 *
+		 * @param string $plugin Plugin ID.
 		 *
 		 * @return void
 		 */
@@ -129,9 +126,9 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		/**
 		 * Check if current notice is allowed for the plugin.
 		 *
-		 * @param string $plugin Plugin ID.
-		 *
 		 * @since 2.0
+		 *
+		 * @param string $plugin Plugin ID.
 		 *
 		 * @return bool
 		 */
@@ -141,15 +138,40 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 			// Check if WPMUDEV Dashboard plugin is active.
 			$dash_installed = class_exists( '\WPMUDEV_Dashboard' );
 
-			return $allowed_plugins && ! $dash_installed;
+			return $allowed_plugins && ! $dash_installed && ! $this->is_dismissed();
+		}
+
+		/**
+		 * Check if any of the plugins has already dismissed the notice.
+		 *
+		 * @since 2.0.1
+		 *
+		 * @return bool
+		 */
+		private function is_dismissed() {
+			$option = Handler::instance()->get_option();
+
+			if ( ! empty( $option['done'] ) ) {
+				foreach ( $option['done'] as $notices ) {
+					// Remove from the queue.
+					if ( isset( $notices[ $this->type ] ) ) {
+						// Make sure to dismiss all.
+						$this->dismiss_all();
+
+						return true;
+					}
+				}
+			}
+
+			return false;
 		}
 
 		/**
 		 * Parse options for the notice.
 		 *
-		 * @param array $options Plugin options.
-		 *
 		 * @since 2.0
+		 *
+		 * @param array $options Plugin options.
 		 *
 		 * @return array
 		 */
@@ -168,35 +190,47 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		 * If a giveaway notice is dismissed permanently, we need to hide
 		 * all plugins' giveaway notices.
 		 *
-		 * @param string $action Action.
+		 * @since 2.0.1
+		 *
 		 * @param string $plugin Plugin ID.
 		 * @param string $type   Notice type.
 		 *
-		 * @since 2.0
+		 * @param string $action Action.
 		 *
 		 * @return void
 		 */
-		public function dismiss_all( $action, $plugin, $type ) {
+		public function maybe_dismiss_all( $action, $plugin, $type ) {
 			// Not a giveaway notice.
 			if ( $this->type === $type && 'dismiss_notice' === $action ) {
-				$option = Handler::instance()->get_option();
+				$this->dismiss_all();
+			}
+		}
 
-				if ( ! empty( $option['queue'] ) ) {
-					foreach ( $option['queue'] as $plugin_id => $notices ) {
-						// Remove from the queue.
-						if ( isset( $notices[ $this->type ] ) ) {
-							unset( $option['queue'][ $plugin_id ][ $this->type ] );
-							// Add to done list.
-							if ( ! isset( $option['done'][ $plugin_id ] ) ) {
-								$option['done'][ $plugin_id ] = array();
-							}
-							$option['done'][ $plugin_id ][ $this->type ] = time();
+		/**
+		 * Mark all plugins' giveaway notices as done.
+		 *
+		 * @since 2.0.1
+		 *
+		 * @return void
+		 */
+		private function dismiss_all() {
+			$option = Handler::instance()->get_option();
+
+			if ( ! empty( $option['queue'] ) ) {
+				foreach ( $option['queue'] as $plugin_id => $notices ) {
+					// Remove from the queue.
+					if ( isset( $notices[ $this->type ] ) ) {
+						unset( $option['queue'][ $plugin_id ][ $this->type ] );
+						// Add to done list.
+						if ( ! isset( $option['done'][ $plugin_id ] ) ) {
+							$option['done'][ $plugin_id ] = array();
 						}
+						$option['done'][ $plugin_id ][ $this->type ] = time();
 					}
-
-					// Update the queue.
-					Handler::instance()->update_option( $option );
 				}
+
+				// Update the queue.
+				Handler::instance()->update_option( $option );
 			}
 		}
 
@@ -205,9 +239,9 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		 *
 		 * If notice not found in queue, it will be added.
 		 *
-		 * @param string $plugin Plugin ID.
-		 *
 		 * @since 2.0
+		 *
+		 * @param string $plugin Plugin ID.
 		 *
 		 * @return void
 		 */

@@ -26,9 +26,9 @@ class General {
 	/**
 	 * List of plugin dashboard pages.
 	 *
+	 * @var array $dashboard_pages
 	 * @since 3.2.4
 	 *
-	 * @var array $dashboard_pages
 	 */
 	public static $dashboard_pages = array(
 		'toplevel_page_beehive',
@@ -38,9 +38,9 @@ class General {
 	/**
 	 * List of plugin settings pages.
 	 *
+	 * @var array $settings_pages
 	 * @since 3.2.4
 	 *
-	 * @var array $settings_pages
 	 */
 	public static $settings_pages = array(
 		'dashboard_page_beehive-settings',
@@ -50,9 +50,9 @@ class General {
 	/**
 	 * List of plugin accounts pages.
 	 *
+	 * @var array $accounts_pages
 	 * @since 3.3.7
 	 *
-	 * @var array $accounts_pages
 	 */
 	public static $accounts_pages = array(
 		'dashboard_page_beehive-accounts',
@@ -62,9 +62,9 @@ class General {
 	/**
 	 * List of plugin tutorials pages.
 	 *
+	 * @var array $accounts_pages
 	 * @since 3.3.7
 	 *
-	 * @var array $accounts_pages
 	 */
 	public static $tutorials_pages = array(
 		'dashboard_page_beehive-tutorials',
@@ -339,6 +339,13 @@ class General {
 		static $loaded = null;
 
 		if ( ! $loaded ) {
+			// Temporary fix for composer conflict.
+			if ( ! empty( $GLOBALS['__composer_autoload_files'] ) ) {
+				foreach ( $GLOBALS['__composer_autoload_files'] as $identifier => $loaded ) {
+					$GLOBALS['__composer_autoload_files'][ $identifier ] = false;
+				}
+			}
+
 			if ( file_exists( plugin_dir_path( BEEHIVE_PLUGIN_FILE ) . '/dependencies/vendor/scoper-autoload.php' ) ) {
 				require_once plugin_dir_path( BEEHIVE_PLUGIN_FILE ) . '/dependencies/vendor/scoper-autoload.php';
 			} elseif ( BEEHIVE_VERSION && version_compare( BEEHIVE_VERSION, '3.2.4', '>' ) ) {

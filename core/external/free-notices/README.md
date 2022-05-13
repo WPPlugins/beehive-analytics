@@ -78,6 +78,10 @@ Only wp.org plugins are listed below.
 | Beehive     | beehive     |
 
 
+## Testing Notices
+
+To see the notices before the due time, you can fake the current time by appending `&wpmudev_notice_time=CUSTOMTIMESTAMP` to the url on a page where the notice should be visible. Please make sure you are using a timestamp after the due time.
+
 ## Optional: Customize the messages via filters ##
 
 ```

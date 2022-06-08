@@ -29,66 +29,59 @@ if ( ! class_exists( __NAMESPACE__ . '\\Rating' ) ) {
 		/**
 		 * Current notice type.
 		 *
-		 * @var string $type
-		 *
 		 * @since 2.0
+		 * @var string $type
 		 */
 		protected $type = 'rate';
 
 		/**
 		 * Show after 2 days
 		 *
-		 * @var string $type
-		 *
 		 * @since 2.0
+		 * @var string $type
 		 */
 		protected $time = WEEK_IN_SECONDS; // After 1 week.
 
 		/**
 		 * Render a notice type content.
 		 *
-		 * @param string $plugin Plugin ID.
-		 *
 		 * @since 2.0
+		 *
+		 * @param string $plugin Plugin ID.
 		 *
 		 * @return void
 		 */
 		public function render( $plugin ) {
 			$this->enqueue_assets( $plugin );
 
-			$user = wp_get_current_user();
+			/* translators: %s - plugin name */
+			$title = __( 'Enjoying %s? We’d love to hear your feedback!', 'wdev_frash' );
+			$title = apply_filters( 'wdev_rating_title_' . $plugin, $title );
 
-			/* translators: %1$s - user name, %2$s - plugin name, %2$s - new line <br> */
-			$msg = __( "Hey %1\$s, you've been using %2\$s for a while now, and we hope you're happy with it.", 'wdev_frash' ) . '%3$s' . __( "We've spent countless hours developing this free plugin for you, and we would really appreciate it if you dropped us a quick rating!", 'wdev_frash' );
-			$msg = apply_filters( 'wdev_rating_message_' . $plugin, $msg );
+			/* translators: %s - plugin name */
+			$message = __( 'You’ve been using %s for over a week now, and we’d love to hear about your experience! We’ve spent countless hours developing it for you, and your feedback is important to us. We’d really appreciate your rating.', 'wdev_frash' );
+			$message = apply_filters( 'wdev_rating_message_' . $plugin, $message );
+
+			// Plugin title.
+			$plugin_title = $this->get_option( 'title', __( 'Plugin', 'wdev_frash' ) );
 
 			?>
-			<div class="notice frash-notice frash-notice-<?php echo esc_attr( $this->type ); ?>" style="display:none">
-				<?php $this->render_hidden_fields( $plugin ); ?>
+			<div class="notice notice-info frash-notice frash-notice-<?php echo esc_attr( $this->type ); ?> hidden">
+				<?php $this->render_hidden_fields( $plugin ); // Render hidden fields. ?>
 
-				<div class="frash-notice-logo"><span></span></div>
+				<div class="frash-notice-logo <?php echo esc_attr( $plugin ); ?>"><span></span></div>
 				<div class="frash-notice-message">
-					<?php
-					printf(
-						esc_html( $msg ),
-						'<strong>' . esc_html( $user->display_name ) . '</strong>',
-						'<strong>' . esc_html( $this->get_option( 'title', __( 'Plugin', 'wdev_frash' ) ) ) . '</strong>',
-						'<br>'
-					);
-					?>
-				</div>
-				<div class="frash-notice-cta">
-					<button class="frash-notice-act button-primary" data-msg="<?php esc_attr_e( 'Thanks :)', 'wdev_frash' ); ?>">
-						<?php
-						printf( /* translators: %s - plugin name */
-							esc_html__( 'Rate %s', 'wdev_frash' ),
-							esc_html( $this->get_option( 'title', __( 'Plugin', 'wdev_frash' ) ) )
-						);
-						?>
-					</button>
-					<button class="frash-notice-dismiss" data-msg="<?php esc_attr_e( 'Saving', 'wdev_frash' ); ?>">
-						<?php esc_html_e( 'No thanks', 'wdev_frash' ); ?>
-					</button>
+					<p class="notice-title"><?php printf( esc_html( $title ), esc_html( $plugin_title ) ); ?></p>
+					<p><?php printf( esc_html( $message ), esc_html( $plugin_title ) ); ?></p>
+					<div class="frash-notice-actions">
+						<a href="#" class="frash-notice-act frash-stars" data-msg="<?php esc_attr_e( 'Thanks :)', 'wdev_frash' ); ?>">
+							<span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+						</a>
+						<span class="frash-notice-cta-divider">|</span>
+						<a href="#" class="frash-notice-dismiss" data-msg="<?php esc_attr_e( 'Saving', 'wdev_frash' ); ?>">
+							<?php esc_html_e( 'Dismiss', 'wdev_frash' ); ?>
+						</a>
+					</div>
 				</div>
 			</div>
 			<?php
@@ -97,9 +90,9 @@ if ( ! class_exists( __NAMESPACE__ . '\\Rating' ) ) {
 		/**
 		 * Check if current notice is allowed for the plugin.
 		 *
-		 * @param string $plugin Plugin ID.
-		 *
 		 * @since 2.0
+		 *
+		 * @param string $plugin Plugin ID.
 		 *
 		 * @return bool
 		 */

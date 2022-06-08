@@ -60,6 +60,7 @@ class Common extends Base {
 	 * it is activated.
 	 *
 	 * @since 3.2.0
+	 * @deprecated 3.3.15 Used only if old plugin structure.
 	 */
 	public function deactivate_free() {
 		// Only when both constants found.

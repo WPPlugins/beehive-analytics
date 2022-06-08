@@ -96,14 +96,7 @@ final class Beehive extends Base {
 	 * @return bool
 	 */
 	public function is_pro() {
-		static $is_pro = null;
-
-		// Check if Pro version file exist.
-		if ( is_null( $is_pro ) ) {
-			$is_pro = is_readable( BEEHIVE_DIR . '/core/class-pro.php' );
-		}
-
-		return $is_pro;
+		return defined( 'BEEHIVE_PRO' ) && BEEHIVE_PRO;
 	}
 
 	/**

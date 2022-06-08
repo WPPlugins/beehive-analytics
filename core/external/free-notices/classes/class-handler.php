@@ -34,7 +34,7 @@ if ( ! class_exists( __NAMESPACE__ . '\\Handler' ) ) {
 		 *
 		 * @since 2.0
 		 */
-		public $version = '2.0';
+		public $version = '2.0.2';
 
 		/**
 		 * Option name to store data.

@@ -9,9 +9,10 @@
  * Description: Enables Google Analytics for your site with statistics inside WordPress admin panel. Single and multi site compatible!
  * Author:      WPMU DEV
  * Author URI:  https://wpmudev.com
- * Version:     3.3.14
+ * Version:     3.3.15
  * License:     GNU General Public License (Version 2 - GPLv2)
  * Text Domain: ga_trans
+ * Update URI:  https://wordpress.org/plugins/beehive-analytics/
  * Domain Path: /languages
  * 
  *
@@ -32,12 +33,10 @@
 // If this file is called directly, abort.
 defined( 'WPINC' ) || die;
 
-/**
- * Flag to check if it's Pro or Free.
- *
- * This flag will be replaced in Free version with `BEEHIVE_FREE`.
- */
-define( 'BEEHIVE_FREE', true );
+// Flag to check if it's Pro or Free.
+if ( ! defined( 'BEEHIVE_FREE' ) ) {
+	define( 'BEEHIVE_FREE', true );
+}
 
 // Define BEEHIVE_PLUGIN_FILE.
 if ( ! defined( 'BEEHIVE_PLUGIN_FILE' ) ) {
@@ -46,7 +45,7 @@ if ( ! defined( 'BEEHIVE_PLUGIN_FILE' ) ) {
 
 // Plugin version.
 if ( ! defined( 'BEEHIVE_VERSION' ) ) {
-	define( 'BEEHIVE_VERSION', '3.3.14' );
+	define( 'BEEHIVE_VERSION', '3.3.15' );
 }
 
 // Auto load classes.

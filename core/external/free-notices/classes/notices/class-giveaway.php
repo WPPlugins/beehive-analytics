@@ -97,6 +97,13 @@ if ( ! class_exists( __NAMESPACE__ . '\\Giveaway' ) ) {
 		protected function enqueue_assets( $plugin ) {
 			$script_handle = 'wpmudev-notices-giveaway';
 
+			wp_enqueue_style(
+				$script_handle,
+				$this->assets_url( 'css/giveaway-banner.min.css' ),
+				array(),
+				Handler::instance()->version
+			);
+
 			wp_enqueue_script(
 				$script_handle,
 				$this->assets_url( 'js/giveaway-banner.min.js' ),

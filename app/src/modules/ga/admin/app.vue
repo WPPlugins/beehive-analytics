@@ -8,14 +8,21 @@
 			:show-doc-link="!isStatsPage"
 		>
 			<template v-slot:left>
+				<sui-select
+					v-model="statisticsType"
+					id="beehive-statics-type-select"
+					width="175px"
+					:options="$moduleVars.stats_types"
+					:is-small="true"
+				/>
+			</template>
+			<template v-slot:right>
 				<!-- Button to clear the cached data -->
 				<refresh-button
 					:notice="!isStatsPage"
 					:loading.sync="loading"
 					@refreshed="$root.$emit('statsRefreshCompleted')"
 				/>
-			</template>
-			<template v-slot:right>
 				<div id="beehive-statics-period" v-if="isStatsPage">
 					<sui-calendar-range
 						id="beehive-stats-datepicker"
@@ -85,6 +92,7 @@
 <script>
 import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
+import SuiSelect from '@/components/sui/sui-select'
 import SuiCheckbox from '@/components/sui/sui-checkbox'
 import MobileNav from '@/components/elements/mobile-nav'
 import RefreshButton from '@/components/elements/refresh-button'
@@ -98,6 +106,7 @@ export default {
 	components: {
 		SuiHeader,
 		SuiFooter,
+		SuiSelect,
 		MobileNav,
 		SuiCheckbox,
 		RefreshButton,
@@ -170,6 +179,26 @@ export default {
 
 			return navs
 		},
+
+		/**
+		 * Computed object to get the selected type.
+		 *
+		 * @since 3.4.0
+		 *
+		 * @returns {string}
+		 */
+		statisticsType: {
+			get() {
+				return this.getOption('statistics_type', 'google', 'ua')
+			},
+			set(value) {
+				this.setOption('statistics_type', 'google', value)
+				// Save right away.
+				this.saveOptions()
+				// Emit type change event.
+				this.$root.$emit('statsTypeChanged', false)
+			},
+		},
 	},
 
 	methods: {
@@ -209,6 +238,17 @@ export default {
 		 * @param data
 		 */
 		changePeriods(data) {
+			this.$root.$emit('statsPeriodChanged', data)
+		},
+
+		/**
+		 * Handle period change for updating stats.
+		 *
+		 * @since 3.3.5
+		 *
+		 * @param data
+		 */
+		changeType(data) {
 			this.$root.$emit('statsPeriodChanged', data)
 		},
 	},

@@ -1,5 +1,5 @@
 <template>
-	<select v-model="selected" :id="id" :class="selectClass" ref="suiSelect">
+	<select v-model="selected" :id="id" :class="selectClass" ref="suiSelect" :data-width="width">
 		<option
 			v-for="(label, key) in options"
 			:value="key"
@@ -20,6 +20,7 @@ export default {
 		value: String | Number,
 		options: Object | Array,
 		isSmall: Boolean,
+		width: Boolean | String
 	},
 
 	mounted() {

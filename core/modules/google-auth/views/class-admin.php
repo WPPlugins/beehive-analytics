@@ -70,8 +70,10 @@ class Admin extends View {
 		// Get Google profiles.
 		if ( Google_Auth\Helper::instance()->is_logged_in( $this->is_network() ) ) {
 			$vars['google']['profiles'] = Google_Analytics\Data::instance()->profiles_list( $this->is_network() );
+			$vars['google']['streams']  = array_values( Google_Analytics\Data::instance()->streams( $this->is_network() ) );
 		} else {
 			$vars['google']['profiles'] = array();
+			$vars['google']['streams']  = array();
 		}
 
 		return $vars;

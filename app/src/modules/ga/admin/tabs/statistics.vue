@@ -49,7 +49,7 @@
 </template>
 
 <script>
-import { restGet } from '@/helpers/api'
+import { restGetStats } from '@/helpers/api'
 import Mediums from './statistics/mediums'
 import Visitors from './statistics/visitors'
 import TopPages from './statistics/top-pages'
@@ -115,6 +115,13 @@ export default {
 		this.$root.$on('statsPeriodChanged', (data) => {
 			this.periodChange(data)
 		})
+
+		// After the stats type change, get again.
+		this.$root.$on('statsTypeChanged', (force) => {
+			if ( this.isStatsPage || force ) {
+				this.getStats()
+			}
+		})
 	},
 
 	computed: {
@@ -130,27 +137,14 @@ export default {
 		},
 
 		/**
-		 * Check if we can show the comparison checkbox.
+		 * Check if current page is statistics page.
 		 *
-		 * @since 3.2.4
+		 * @since 3.4.0
 		 *
 		 * @return {boolean}
 		 */
-		showComparison() {
-			let allowed = Object.keys(this.$vars.dates.periods)
-
-			return allowed.includes(this.selectedDate)
-		},
-
-		/**
-		 * Check if we can compare the data.
-		 *
-		 * @since 3.2.4
-		 *
-		 * @return {boolean|boolean}
-		 */
-		canCompare() {
-			return this.showComparison && this.compare
+		isStatsPage() {
+			return this.$route && '/statistics' === this.$route.path
 		},
 	},
 
@@ -184,7 +178,7 @@ export default {
 
 			this.$emit('update:loading', true)
 
-			await restGet({
+			await restGetStats({
 				path: 'stats/statistics',
 				params: {
 					from: this.startDate,

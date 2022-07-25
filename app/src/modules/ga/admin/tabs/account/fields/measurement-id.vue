@@ -24,6 +24,10 @@ export default {
 			type: String,
 			required: true,
 		},
+		context: {
+			type: String,
+			default: '',
+		},
 	},
 
 	data() {
@@ -36,7 +40,7 @@ export default {
 		/**
 		 * Validate the current measurement ID.
 		 *
-		 * @since 3.3.3
+		 * @since 3.4.0
 		 *
 		 * @return {boolean}
 		 */
@@ -49,7 +53,7 @@ export default {
 		/**
 		 * Handle the input changes in measurement input.
 		 *
-		 * @since 3.3.3
+		 * @since 3.4.0
 		 *
 		 * @param event
 		 */
@@ -58,7 +62,10 @@ export default {
 			this.$emit('input', this.measurement)
 
 			// Emit a validation event on input change.
-			this.$emit('validation', this.isValid)
+			this.$emit('validation', {
+				valid: this.isValid,
+				context: this.context,
+			})
 		},
 	},
 }

@@ -81,7 +81,7 @@
 </template>
 
 <script>
-import { restGet } from '@/helpers/api'
+import { restGetStats } from '@/helpers/api'
 import SuiBox from '@/components/sui/sui-box'
 import ReloadButton from './realtime/reload-button'
 import SuiNotice from '@/components/sui/sui-notice'
@@ -165,7 +165,7 @@ export default {
 			// Start process.
 			this.loading = true
 
-			await restGet({
+			await restGetStats({
 				path: 'stats/realtime',
 				params: {
 					network: this.isNetwork() ? 1 : 0,

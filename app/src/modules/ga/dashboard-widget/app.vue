@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import { restGet } from '@/helpers/api'
+import { restGetStats } from '@/helpers/api'
 import WidgetBody from './views/widget-body'
 import WidgetHeader from './views/widget-header'
 
@@ -69,7 +69,7 @@ export default {
 
 			this.loading = true
 
-			restGet({
+			restGetStats({
 				path: 'stats/dashboard',
 				params: {
 					from: this.dateStart,

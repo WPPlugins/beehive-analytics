@@ -221,7 +221,7 @@ class Admin extends View {
 
 		// Rest data.
 		$vars['rest'] = array(
-			'base'  => rest_url( 'beehive/v1/' ),
+			'base'  => rest_url( 'beehive/' ),
 			'nonce' => wp_create_nonce( 'wp_rest' ),
 		);
 

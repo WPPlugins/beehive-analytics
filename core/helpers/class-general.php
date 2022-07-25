@@ -26,9 +26,8 @@ class General {
 	/**
 	 * List of plugin dashboard pages.
 	 *
-	 * @var array $dashboard_pages
 	 * @since 3.2.4
-	 *
+	 * @var array $dashboard_pages
 	 */
 	public static $dashboard_pages = array(
 		'toplevel_page_beehive',
@@ -38,9 +37,8 @@ class General {
 	/**
 	 * List of plugin settings pages.
 	 *
-	 * @var array $settings_pages
 	 * @since 3.2.4
-	 *
+	 * @var array $settings_pages
 	 */
 	public static $settings_pages = array(
 		'dashboard_page_beehive-settings',
@@ -50,9 +48,8 @@ class General {
 	/**
 	 * List of plugin accounts pages.
 	 *
-	 * @var array $accounts_pages
 	 * @since 3.3.7
-	 *
+	 * @var array $accounts_pages
 	 */
 	public static $accounts_pages = array(
 		'dashboard_page_beehive-accounts',
@@ -62,9 +59,8 @@ class General {
 	/**
 	 * List of plugin tutorials pages.
 	 *
-	 * @var array $accounts_pages
 	 * @since 3.3.7
-	 *
+	 * @var array $accounts_pages
 	 */
 	public static $tutorials_pages = array(
 		'dashboard_page_beehive-tutorials',
@@ -74,8 +70,7 @@ class General {
 	/**
 	 * List of dashboard pages.
 	 *
-	 * @param 3.3.7
-	 *
+	 * @since  3.3.7
 	 * @var array $dashboard_pages
 	 */
 	public static $wp_dashboard_pages = array(
@@ -96,9 +91,9 @@ class General {
 		/**
 		 * Filter to modify Beehive plugin name.
 		 *
-		 * @param string $name Plugin name.
-		 *
 		 * @since 3.2.0
+		 *
+		 * @param string $name Plugin name.
 		 */
 		return apply_filters( 'beehive_plugin_name', $name );
 	}
@@ -215,9 +210,9 @@ class General {
 		/**
 		 * Filter the list of Beehive admin page ids.
 		 *
-		 * @param array $pages Page IDs.
-		 *
 		 * @since 3.2.4
+		 *
+		 * @param array $pages Page IDs.
 		 */
 		return apply_filters( 'beehive_admin_pages_list', $pages );
 	}
@@ -280,9 +275,9 @@ class General {
 		/**
 		 * Filter to modify WPMUDEV membership status or user.
 		 *
-		 * @param string $status Status.
-		 *
 		 * @since 3.2.0
+		 *
+		 * @param string $status Status.
 		 */
 		return apply_filters( 'beehive_wpmudev_membership_status', $status );
 	}
@@ -292,10 +287,10 @@ class General {
 	 *
 	 * If the input is not an array it will not process.
 	 *
+	 * @since 3.2.2
+	 *
 	 * @param array  $data     Data to sanitize.
 	 * @param string $function Function name to use.
-	 *
-	 * @since 3.2.2
 	 *
 	 * @return array
 	 */
@@ -310,10 +305,10 @@ class General {
 	/**
 	 * Check if a given date string is in required format.
 	 *
+	 * @since 3.2.4
+	 *
 	 * @param string $date   Date string to check.
 	 * @param string $format Date format to check.
-	 *
-	 * @since 3.2.4
 	 *
 	 * @return bool
 	 */
@@ -360,9 +355,9 @@ class General {
 	/**
 	 * Check if a plugin is installed in WP.
 	 *
-	 * @param string $plugin Plugin file.
-	 *
 	 * @since 3.3.3
+	 *
+	 * @param string $plugin Plugin file.
 	 *
 	 * @return bool
 	 */

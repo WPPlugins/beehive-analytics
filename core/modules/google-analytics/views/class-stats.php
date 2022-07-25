@@ -35,9 +35,6 @@ class Stats extends View {
 	 * @return void
 	 */
 	public function init() {
-		// Setup vars for the all stats page.
-		add_filter( 'beehive_google_stats_page_localize_vars', array( $this, 'all_stats_vars' ) );
-
 		// Common vars.
 		add_filter( 'beehive_assets_scripts_common_localize_vars', array( $this, 'common_vars' ) );
 
@@ -180,6 +177,10 @@ class Stats extends View {
 	public function stats_vars( $vars ) {
 		$vars['can_get_stats']     = Google_Analytics\Helper::instance()->can_get_stats( $this->is_network() );
 		$vars['stats_permissions'] = $this->stats_permissions();
+		$vars['stats_types']       = array(
+			'ga4' => __( 'Google Analytics 4', 'ga_trans' ),
+			'ua'  => __( 'Universal Analytics', 'ga_trans' ),
+		);
 
 		return $vars;
 	}

@@ -317,15 +317,19 @@ class Auth extends Base {
 
 		// Remove the account id and tracking id.
 		if ( $logout ) {
+			beehive_analytics()->settings->update( 'stream', '', 'google', $network );
+			beehive_analytics()->settings->update( 'api_error', false, 'google', $network );
 			beehive_analytics()->settings->update( 'account_id', '', 'google', $network );
 			beehive_analytics()->settings->update( 'auto_track', '', 'misc', $network );
+			beehive_analytics()->settings->update( 'auto_track_ga4', '', 'misc', $network );
 		}
 
-		// Delete profiles from cache.
+		// Delete profiles and streams from cache.
 		Cache::delete_transient( 'google_profiles', $network );
+		Cache::delete_transient( 'google_streams_v3400', $network );
 
 		// Refresh caches.
-		Cache::refresh_transient();
+		Cache::refresh_transient( $network );
 		Cache::refresh_cache();
 
 		/**

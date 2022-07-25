@@ -173,7 +173,7 @@ export default {
 
 				// Get the auth url from API.
 				restGet({
-					path: 'auth/auth-url',
+					path: 'v1/auth/auth-url',
 					params: {
 						client_id: this.clientId,
 						client_secret: this.clientSecret,

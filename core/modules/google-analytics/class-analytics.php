@@ -52,9 +52,12 @@ class Analytics extends Base {
 		Stats::instance()->init();
 		Tracking::instance()->init();
 
-		// Rest API.
-		Endpoints\Stats::instance();
-		Endpoints\Data::instance();
+		// Rest API for UA.
+		Endpoints\V1\Data::instance();
+		Endpoints\V1\Stats::instance();
+		// Rest API for GA4.
+		Endpoints\V2\Data::instance();
+		Endpoints\V2\Stats::instance();
 	}
 
 	/**
@@ -90,6 +93,7 @@ class Analytics extends Base {
 		}
 	}
 
+
 	/**
 	 * Update the available list of GA profiles after the authentication.
 	 *
@@ -106,6 +110,7 @@ class Analytics extends Base {
 	public function setup_profiles( $success, $default, $network ) {
 		// Fetch the list of profiles.
 		if ( $success ) {
+			Data::instance()->streams( $network, true );
 			Data::instance()->profiles_list( $network, true );
 		}
 	}

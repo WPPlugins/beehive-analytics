@@ -13,7 +13,7 @@
 					class="sui-box-header sui-flatten sui-content-center sui-spacing-top--60 sui-spacing-left--60 sui-spacing-right--60"
 				>
 					<whitelabel-banner
-						src="welcome/realtime-stats.png"
+						src="welcome/ga4.png"
 						:alt="$i18n.title.new_welcome_title"
 					/>
 
@@ -35,22 +35,19 @@
 					<p id="beehive-welcome-modal-desc" class="sui-description">
 						{{ $i18n.desc.new_welcome_desc }}
 					</p>
-					<p
-						id="beehive-welcome-modal-desc2"
-						class="sui-description"
-						v-html="$i18n.desc.new_welcome_desc2"
-					></p>
 				</div>
 
 				<div class="sui-box-footer sui-flatten sui-content-center">
-					<button
+					<a
+						:href="$vars.urls.ga_account"
 						type="button"
-						class="sui-button"
+						class="sui-button sui-button-blue"
 						aria-live="polite"
 						@click="dismiss"
 					>
-						{{ $i18n.button.got_it }}
-					</button>
+						<span class="sui-icon-wrench-tool" aria-hidden="true"></span>
+						{{ $i18n.button.setup_ga4 }}
+					</a>
 				</div>
 			</div>
 		</div>

@@ -49,9 +49,9 @@ class Helper extends Base {
 		 *
 		 * Use this filter to show stats data in a custom post type edit screen.
 		 *
-		 * @param array $post_types Post types.
-		 *
 		 * @since 3.2.0
+		 *
+		 * @param array $post_types Post types.
 		 */
 		return apply_filters( 'beehive_google_analytics_post_types', $post_types );
 	}
@@ -62,10 +62,10 @@ class Helper extends Base {
 	 * If current site is not logged in, we can access the stats
 	 * data using network creds. Only in multisite.
 	 *
+	 * @since 3.2.0
+	 *
 	 * @param bool            $network   Network flag.
 	 * @param \Exception|bool $exception Exception if any.
-	 *
-	 * @since 3.2.0
 	 *
 	 * @return bool
 	 */
@@ -82,9 +82,9 @@ class Helper extends Base {
 		/**
 		 * Filter hook to modify the stats cap flag.
 		 *
-		 * @param bool $can Can get stats.
-		 *
 		 * @since 3.2.0
+		 *
+		 * @param bool $can Can get stats.
 		 */
 		$can = apply_filters( 'beehive_google_can_get_stats', $can );
 
@@ -105,9 +105,9 @@ class Helper extends Base {
 	 * we can use network admin's login to get stats for the subsite.
 	 * But subsite admins can see only their site's stats.
 	 *
-	 * @param bool $network Network flag.
-	 *
 	 * @since 3.2.0
+	 *
+	 * @param bool $network Network flag.
 	 *
 	 * @return string
 	 */
@@ -139,9 +139,9 @@ class Helper extends Base {
 		/**
 		 * Filter the login source for analytics report.
 		 *
-		 * @param string $source Source (network or single).
-		 *
 		 * @since 3.2.0
+		 *
+		 * @param string $source Source (network or single).
 		 */
 		return apply_filters( 'beehive_google_analytics_login_source', $source );
 	}
@@ -168,13 +168,14 @@ class Helper extends Base {
 	/**
 	 * Get the previous date data from the current period.
 	 *
+	 * @since 3.2.7 Moved to helper.
+	 *
+	 * @since 3.2.0
+	 *
 	 * @param string $from   From date.
 	 * @param string $to     To date.
 	 * @param string $format Date format.
 	 *
-	 * @since 3.2.7 Moved to helper.
-	 *
-	 * @since 3.2.0
 	 * @return array
 	 */
 	public static function get_previous_period( $from, $to, $format = 'Y-m-d' ) {
@@ -210,9 +211,9 @@ class Helper extends Base {
 	/**
 	 * Get the all statistics page url.
 	 *
-	 * @param bool $network Network flag.
-	 *
 	 * @since 3.3.0
+	 *
+	 * @param bool $network Network flag.
 	 *
 	 * @return string
 	 */
@@ -245,10 +246,11 @@ class Helper extends Base {
 		/**
 		 * Filter to modify GA statistics url
 		 *
-		 * @param string $url     Statistics url.
+		 * @since 3.3.0
+		 *
 		 * @param bool   $network Network flag.
 		 *
-		 * @since 3.3.0
+		 * @param string $url     Statistics url.
 		 */
 		return apply_filters( 'beehive_ga_statistics_url', $url, $network );
 	}
@@ -256,10 +258,10 @@ class Helper extends Base {
 	/**
 	 * Get the GA settings url.
 	 *
+	 * @since 3.3.0
+	 *
 	 * @param string $tab     Tab.
 	 * @param bool   $network Network flag.
-	 *
-	 * @since 3.3.0
 	 *
 	 * @return string
 	 */
@@ -281,11 +283,46 @@ class Helper extends Base {
 		/**
 		 * Filter to modify main url used to build GA settings url
 		 *
-		 * @param string $url     Settings URL.
+		 * @since 3.3.0
+		 *
 		 * @param bool   $network Network flag.
 		 *
-		 * @since 3.3.0
+		 * @param string $url     Settings URL.
 		 */
 		return apply_filters( 'beehive_ga_settings_url', $url, $network );
+	}
+
+	/**
+	 * Log API error to the db.
+	 *
+	 * @since 3.4.0
+	 *
+	 * @param int    $code    Error code.
+	 * @param string $message Error message.
+	 * @param bool   $network Network flag.
+	 *
+	 * @return void
+	 */
+	public static function log_error( $code, $message, $network = false ) {
+		$error = array(
+			'code'    => $code,
+			'type'    => beehive_analytics()->settings->get( 'statistics_type', 'google', $network ),
+			'message' => '',
+		);
+
+		/**
+		 * Filter to modify main url used to build GA settings url
+		 *
+		 * @since 3.4.0
+		 *
+		 * @param array  $error   Error data.
+		 * @param int    $code    Error code.
+		 * @param string $message Error message.
+		 * @param bool   $network Network flag.
+		 */
+		$error = apply_filters( 'beehive_ga_log_error', $error, $code, $message, $network );
+
+		// Update API error.
+		beehive_analytics()->settings->update( 'api_error', $error, 'google', $network );
 	}
 }

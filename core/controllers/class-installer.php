@@ -51,10 +51,11 @@ class Installer extends Base {
 		/**
 		 * Action hook to execute after activation.
 		 *
-		 * @param int Old version.
+		 * @since 3.2.0
+		 *
 		 * @param int New version.
 		 *
-		 * @since 3.2.0
+		 * @param int Old version.
 		 */
 		do_action( 'beehive_after_activate', $version, BEEHIVE_VERSION );
 	}
@@ -108,6 +109,11 @@ class Installer extends Base {
 			$this->upgrade_3_3_8();
 		}
 
+		// Upgrade to 3.4.
+		if ( version_compare( $version, '3.4.0', '<' ) ) {
+			$this->upgrade_3_4();
+		}
+
 		// If new installation or older versions.
 		if ( BEEHIVE_VERSION !== $version ) {
 			// Mark the plugin version.
@@ -123,10 +129,11 @@ class Installer extends Base {
 			/**
 			 * Action hook to execute after upgrade.
 			 *
-			 * @param int Old version.
+			 * @since 3.2.0
+			 *
 			 * @param int New version.
 			 *
-			 * @since 3.2.0
+			 * @param int Old version.
 			 */
 			do_action( 'beehive_after_upgrade', $version, BEEHIVE_VERSION );
 		}
@@ -141,9 +148,9 @@ class Installer extends Base {
 	 * This method is specific for multisite admin. For subsites
 	 * and single installations we use upgrade_3_2_0_single().
 	 *
-	 * @deprecated 3.3.0
 	 * @since      3.2.0
 	 *
+	 * @deprecated 3.3.0
 	 * @return void
 	 */
 	private function upgrade_3_2_0() {
@@ -224,9 +231,9 @@ class Installer extends Base {
 	 *
 	 * Reports settings changed in 3.2.4.
 	 *
-	 * @deprecated 3.3.8
 	 * @since      3.2.4
 	 *
+	 * @deprecated 3.3.8
 	 * @return void
 	 */
 	private function upgrade_3_2_4() {
@@ -258,7 +265,8 @@ class Installer extends Base {
 	 *
 	 * Added new option to show welcome modal.
 	 *
-	 * @since 3.3.0
+	 * @since      3.3.0
+	 * @deprecated 3.4.0
 	 *
 	 * @return void
 	 */
@@ -311,6 +319,30 @@ class Installer extends Base {
 	}
 
 	/**
+	 * Upgrade to 3.4.0 version.
+	 *
+	 * @since 3.3.8
+	 *
+	 * @return void
+	 */
+	private function upgrade_3_4() {
+		// Check whether old settings still exist.
+		if ( $this->is_network() ) {
+			$old_options = get_site_option( 'ga2_settings', array() );
+		} else {
+			$old_options = get_option( 'ga2_settings', array() );
+		}
+
+		if ( ! empty( $old_options ) ) {
+			// Set statistics type to ua on existing sites.
+			beehive_analytics()->settings->update( 'statistics_type', 'ua', 'google', $this->is_network() );
+		}
+
+		// Show welcome modal.
+		$this->show_welcome();
+	}
+
+	/**
 	 * Delete old options prior to 3.2.0.
 	 *
 	 * @since 3.2.0
@@ -338,11 +370,11 @@ class Installer extends Base {
 	 *
 	 * This works only upto 3.1
 	 *
+	 * @since 3.2.0
+	 *
 	 * @param string $key     Setting key.
 	 * @param string $group   Setting group.
 	 * @param mixed  $default Default value.
-	 *
-	 * @since 3.2.0
 	 *
 	 * @return string
 	 */
@@ -462,9 +494,9 @@ class Installer extends Base {
 	 *
 	 * New reports settings introduced in 3.2.4.
 	 *
-	 * @param array $settings Settings data.
-	 *
 	 * @since 3.2.4
+	 *
+	 * @param array $settings Settings data.
 	 *
 	 * @return array
 	 */
@@ -515,7 +547,7 @@ class Installer extends Base {
 	}
 
 	/**
-	 * Set a user meta field to identify who activated the plugin.
+	 * Set a user id identify who activated the plugin.
 	 *
 	 * @since 3.2.0
 	 *

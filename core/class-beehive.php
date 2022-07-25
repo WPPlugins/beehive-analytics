@@ -27,9 +27,9 @@ final class Beehive extends Base {
 	/**
 	 * Settings helper class instance.
 	 *
+	 * @since  3.2.0
 	 * @var settings
 	 *
-	 * @since  3.2.0
 	 */
 	public $settings;
 
@@ -96,7 +96,9 @@ final class Beehive extends Base {
 	 * @return bool
 	 */
 	public function is_pro() {
-		return defined( 'BEEHIVE_PRO' ) && BEEHIVE_PRO;
+		return defined( 'BEEHIVE_PRO' ) && BEEHIVE_PRO && (
+				! defined( 'BEEHIVE_FREE' ) || ! BEEHIVE_FREE
+			);
 	}
 
 	/**
@@ -110,7 +112,7 @@ final class Beehive extends Base {
 	private function define() {
 		// Shared UI version.
 		if ( ! defined( 'BEEHIVE_SUI_VERSION' ) ) {
-			define( 'BEEHIVE_SUI_VERSION', '2.12.8' );
+			define( 'BEEHIVE_SUI_VERSION', '2.12.10' );
 		}
 
 		// Plugin directory.

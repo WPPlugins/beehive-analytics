@@ -1,11 +1,5 @@
 <template>
 	<div class="google-account-selector">
-		<sui-notice type="default" v-if="accountSelected">
-			<p v-html="$i18n.notice.ga4_not_available_selected"></p>
-		</sui-notice>
-		<sui-notice type="default" v-else>
-			<p v-html="$i18n.notice.ga4_not_available"></p>
-		</sui-notice>
 		<profiles
 			id="beehive-settings-google-account-id"
 			:label="$i18n.label.choose_account"
@@ -100,17 +94,6 @@ export default {
 		 */
 		emptyProfiles() {
 			return this.$store.state.helpers.google.profiles.length <= 0
-		},
-
-		/**
-		 * Check if account is selected.
-		 *
-		 * @since 3.3.5
-		 *
-		 * @returns {boolean}
-		 */
-		accountSelected() {
-			return !!this.getOption('account_id', 'google', '')
 		},
 	},
 }

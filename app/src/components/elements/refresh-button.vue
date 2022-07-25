@@ -66,7 +66,7 @@ export default {
 			this.$emit('update:loading', true)
 
 			restGet({
-				path: 'actions',
+				path: 'v1/actions',
 				params: {
 					action: 'refresh',
 					network: this.isNetwork() ? 1 : 0,

@@ -18,6 +18,7 @@ $sui-image-path: '~@wpmudev/shared-ui/dist/images/';
 @import '../../../styles/components/chart-map';
 @import '../../../styles/components/visitors';
 @import '../../../styles/components/chart-progress';
+@import '../../../styles/components/header';
 
 // Onboarding.
 @import '../../../styles/modals/onboarding';
@@ -31,3 +32,4 @@ $sui-image-path: '~@wpmudev/shared-ui/dist/images/';
 
 // Page styles.
 @import 'settings';
+@import '../../../admin/dashboard/styles/header';

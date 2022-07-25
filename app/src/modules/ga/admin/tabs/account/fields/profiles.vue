@@ -9,9 +9,7 @@
 			:parent-element="parentElement"
 			v-model="account"
 		/>
-		<span v-if="showDesc" class="sui-description">
-			{{ $i18n.desc.account_not_here }}
-		</span>
+		<span v-if="showDesc" class="sui-description" v-html="$i18n.desc.account_not_here"></span>
 	</div>
 </template>
 

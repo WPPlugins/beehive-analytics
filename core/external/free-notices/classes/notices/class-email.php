@@ -189,7 +189,7 @@ if ( ! class_exists( __NAMESPACE__ . '\\Email' ) ) {
 		 */
 		public function can_show( $plugin ) {
 			// Mailchimp list id is required.
-			$list_id = $this->get_option( 'mc_list_id', 'ss' );
+			$list_id = $this->get_option( 'mc_list_id' );
 
 			// Show only on dashboard.
 			return 'dashboard' === $this->screen_id() && ! empty( $list_id );

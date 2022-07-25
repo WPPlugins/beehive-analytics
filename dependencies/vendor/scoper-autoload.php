@@ -69,8 +69,8 @@ if (!class_exists('Google_Task_Runner', false) && !interface_exists('Google_Task
 if (!class_exists('Google_Utils_UriTemplate', false) && !interface_exists('Google_Utils_UriTemplate', false) && !trait_exists('Google_Utils_UriTemplate', false)) {
     spl_autoload_call('Beehive\Google_Utils_UriTemplate');
 }
-if (!class_exists('ComposerAutoloaderInit3010794aa5462baa38f0b24162151733', false) && !interface_exists('ComposerAutoloaderInit3010794aa5462baa38f0b24162151733', false) && !trait_exists('ComposerAutoloaderInit3010794aa5462baa38f0b24162151733', false)) {
-    spl_autoload_call('Beehive\ComposerAutoloaderInit3010794aa5462baa38f0b24162151733');
+if (!class_exists('ComposerAutoloaderInita8dcb320363f2c8668128271016b108a', false) && !interface_exists('ComposerAutoloaderInita8dcb320363f2c8668128271016b108a', false) && !trait_exists('ComposerAutoloaderInita8dcb320363f2c8668128271016b108a', false)) {
+    spl_autoload_call('Beehive\ComposerAutoloaderInita8dcb320363f2c8668128271016b108a');
 }
 
 // Exposed functions. For more information see:
@@ -90,9 +90,9 @@ if (!function_exists('oauth2client_php_autoload')) {
         return \Beehive\oauth2client_php_autoload(...func_get_args());
     }
 }
-if (!function_exists('composerRequire3010794aa5462baa38f0b24162151733')) {
-    function composerRequire3010794aa5462baa38f0b24162151733() {
-        return \Beehive\composerRequire3010794aa5462baa38f0b24162151733(...func_get_args());
+if (!function_exists('composerRequirea8dcb320363f2c8668128271016b108a')) {
+    function composerRequirea8dcb320363f2c8668128271016b108a() {
+        return \Beehive\composerRequirea8dcb320363f2c8668128271016b108a(...func_get_args());
     }
 }
 if (!function_exists('RandomCompat_intval')) {

@@ -118,7 +118,7 @@ export default {
 			this.processing = true
 
 			restGet({
-				path: 'actions',
+				path: 'v1/actions',
 				params: {
 					action: 'reset_settings',
 					network: this.isNetwork() ? 1 : 0,

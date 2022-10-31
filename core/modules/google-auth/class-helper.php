@@ -157,6 +157,9 @@ class Helper extends Base {
 	public function auth_url( $network = false, $default = false, $redirect_current = false, $data = array() ) {
 		$core = Auth::instance();
 
+		// Make sure to create new client instance.
+		$core->client( true );
+
 		// Setup credentials.
 		$default ? $core->setup_default( $network ) : $core->setup( $network );
 
@@ -244,6 +247,8 @@ class Helper extends Base {
 			// To identify if it is from modal.
 			'modal'         => empty( $data['is_modal'] ) ? 0 : 1,
 			'page'          => empty( $data['page'] ) ? 'settings' : $data['page'],
+			'redirect_uri'  => network_site_url(),
+			'client'        => Auth::instance()->client()->getClientId(),
 		);
 
 		// Encode the data for url.

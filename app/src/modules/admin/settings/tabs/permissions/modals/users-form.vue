@@ -190,7 +190,7 @@ export default {
 			const vm = this
 
 			return {
-				url: this.$vars.rest.base + 'data/users',
+				url: this.$vars.rest.base + 'v1/data/users',
 				dataType: 'json',
 				data: this.formatParams,
 				beforeSend: (xhr) => {

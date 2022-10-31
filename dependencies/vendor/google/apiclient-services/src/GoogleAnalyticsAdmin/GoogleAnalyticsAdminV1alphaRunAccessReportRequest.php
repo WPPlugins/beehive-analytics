@@ -43,7 +43,7 @@ class GoogleAnalyticsAdminV1alphaRunAccessReportRequest extends \Beehive\Google\
     /**
      * @var bool
      */
-    public $returnPropertyQuota;
+    public $returnEntityQuota;
     /**
      * @var string
      */
@@ -163,16 +163,16 @@ class GoogleAnalyticsAdminV1alphaRunAccessReportRequest extends \Beehive\Google\
     /**
      * @param bool
      */
-    public function setReturnPropertyQuota($returnPropertyQuota)
+    public function setReturnEntityQuota($returnEntityQuota)
     {
-        $this->returnPropertyQuota = $returnPropertyQuota;
+        $this->returnEntityQuota = $returnEntityQuota;
     }
     /**
      * @return bool
      */
-    public function getReturnPropertyQuota()
+    public function getReturnEntityQuota()
     {
-        return $this->returnPropertyQuota;
+        return $this->returnEntityQuota;
     }
     /**
      * @param string

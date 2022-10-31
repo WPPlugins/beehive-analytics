@@ -135,14 +135,12 @@ class Admin extends Base {
 		// Expired membership.
 		if ( ! beehive_analytics()->is_pro() || 'upgrade' === $membership ) {
 			$custom['upgrade'] = '<a href="https://wpmudev.com/hub/account/?utm_source=beehive&utm_medium=plugin&utm_campaign=beehive_pluginlist_upgrade" aria-label="' . esc_attr( __( 'Upgrade to Beehive Pro', 'ga_trans' ) ) . '" target="_blank" style="color: #8D00B1;">' . esc_html__( 'Upgrade', 'ga_trans' ) . '</a>';
-		} elseif ( 'expired' === $membership || 'free' === $membership ) {
+		} elseif ( 'renew' === $membership ) {
 			$custom['renew'] = '<a href="https://wpmudev.com/?utm_source=beehive&utm_medium=plugin&utm_campaign=beehive_pluginlist_renew" aria-label="' . esc_attr( __( 'Renew Your Membership', 'ga_trans' ) ) . '" target="_blank" style="color: #8D00B1;">' . esc_html__( 'Renew Membership', 'ga_trans' ) . '</a>';
 		}
 
 		// Merge custom links to first.
-		$links = array_merge( $custom, $links );
-
-		return $links;
+		return array_merge( $custom, $links );
 	}
 
 	/**

@@ -72,7 +72,7 @@ class Data extends Google_API {
 
 				// Set the results to cache.
 				if ( ! empty( $profiles ) ) {
-					Cache::set_transient( 'google_profiles_v3313', $profiles, $network );
+					Cache::set_transient( 'google_profiles_v3313', $profiles, $network, 0 );
 				}
 
 				/**
@@ -113,6 +113,10 @@ class Data extends Google_API {
 	 *
 	 * @since 3.4.0
 	 *
+	 * @todo  Performance improvement. listPropertiesDataStreams sends separate API request for
+	 *        each accounts. We need to find a way to avoid this or do it with cron.
+	 *        See https://incsub.atlassian.net/browse/SLS-4191
+	 *
 	 * @param bool $network Is network wide?.
 	 * @param bool $force   Should skip cache?.
 	 *
@@ -136,8 +140,28 @@ class Data extends Google_API {
 				// Analytics V4 instance.
 				$analytics_admin = new GoogleAnalyticsAdmin( Google_Auth\Auth::instance()->client() );
 
+				/**
+				 * Filter to modify maximum no. of accounts returned in streams request.
+				 *
+				 * @since 3.4.1
+				 *
+				 * @param int $page_size No. of items (default 200).
+				 */
+				$accounts_page_size = (int) apply_filters( 'beehive_google_analytics_ga4_accounts_page_size', 200 );
+
+				/**
+				 * Filter to modify maximum no. of streams returned from request.
+				 *
+				 * @since 3.4.1
+				 *
+				 * @param int $page_size No. of items (default 200).
+				 */
+				$streams_page_size = (int) apply_filters( 'beehive_google_analytics_ga4_streams_page_size', 200 );
+
 				// Get the list of streams (profiles) for the authorized user.
-				$accounts = $analytics_admin->accountSummaries->listAccountSummaries()->getAccountSummaries(); // phpcs:ignore
+				$accounts = $analytics_admin->accountSummaries // phpcs:ignore
+					->listAccountSummaries( array( 'pageSize' => $accounts_page_size ) )
+					->getAccountSummaries();
 
 				if ( ! empty( $accounts ) ) {
 					foreach ( $accounts as $account ) {
@@ -146,7 +170,10 @@ class Data extends Google_API {
 							foreach ( $properties as $property ) {
 								// phpcs:ignore
 								$data_streams = $analytics_admin->properties_dataStreams
-									->listPropertiesDataStreams( $property->getProperty() )
+									->listPropertiesDataStreams(
+										$property->getProperty(),
+										array( 'pageSize' => $streams_page_size )
+									)
 									->getDataStreams();
 
 								if ( ! empty( $data_streams ) ) {
@@ -155,10 +182,10 @@ class Data extends Google_API {
 
 										if ( 'WEB_DATA_STREAM' === $data_stream->type ) {
 											$streams[ $data_stream->getName() ] = array(
-												'title'    => $data_stream->getDisplayName(),
-												'name'     => $data_stream->getName(),
-												'url'      => $web_stream->getDefaultUri(),
-												'property' => $property->getProperty(),
+												'title'       => $data_stream->getDisplayName(),
+												'name'        => $data_stream->getName(),
+												'url'         => $web_stream->getDefaultUri(),
+												'property'    => $property->getProperty(),
 												'measurement' => $web_stream->getMeasurementId(),
 											);
 										}
@@ -180,7 +207,7 @@ class Data extends Google_API {
 
 				// Set the results to cache.
 				if ( ! empty( $streams ) ) {
-					Cache::set_transient( 'google_streams_v3400', $streams, $network );
+					Cache::set_transient( 'google_streams_v3400', $streams, $network, 0 );
 
 					// Sync streams.
 					$this->sync_streams( $streams, $network );

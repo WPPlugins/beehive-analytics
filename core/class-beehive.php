@@ -29,7 +29,6 @@ final class Beehive extends Base {
 	 *
 	 * @since  3.2.0
 	 * @var settings
-	 *
 	 */
 	public $settings;
 
@@ -112,7 +111,7 @@ final class Beehive extends Base {
 	private function define() {
 		// Shared UI version.
 		if ( ! defined( 'BEEHIVE_SUI_VERSION' ) ) {
-			define( 'BEEHIVE_SUI_VERSION', '2.12.10' );
+			define( 'BEEHIVE_SUI_VERSION', '2.12.13' );
 		}
 
 		// Plugin directory.

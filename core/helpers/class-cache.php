@@ -99,7 +99,7 @@ class Cache {
 	 *
 	 * @return bool False on failure, true on success.
 	 */
-	public static function set_cache( $key, $data, $network = false, $group = self::CACHE_GROUP, $expire = 0 ) {
+	public static function set_cache( $key, $data, $network = false, $group = self::CACHE_GROUP, $expire = self::CACHE_EXPIRY ) {
 		// Check if caching disabled.
 		if ( ! self::can_cache() ) {
 			return false;
@@ -148,7 +148,7 @@ class Cache {
 	 *
 	 * @return bool|mixed False on failure or the transient content.
 	 */
-	public static function set_transient( $key, $data, $network = false, $expire = 0 ) {
+	public static function set_transient( $key, $data, $network = false, $expire = self::CACHE_EXPIRY ) {
 		// Check if caching disabled.
 		if ( ! self::can_transient() ) {
 			return false;
@@ -464,10 +464,7 @@ class Cache {
 	 *
 	 * @return int
 	 */
-	private static function expiry( $expire = 0, $key = '' ) {
-		// Get default expiry if not set.
-		$expire = empty( $expire ) ? self::CACHE_EXPIRY : $expire;
-
+	private static function expiry( $expire = self::CACHE_EXPIRY, $key = '' ) {
 		/**
 		 * See beehive_cache_expiry.
 		 *

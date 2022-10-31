@@ -53,9 +53,8 @@ class Installer extends Base {
 		 *
 		 * @since 3.2.0
 		 *
-		 * @param int New version.
-		 *
-		 * @param int Old version.
+		 * @param int $version     Old version.
+		 * @param int $new_version New version.
 		 */
 		do_action( 'beehive_after_activate', $version, BEEHIVE_VERSION );
 	}

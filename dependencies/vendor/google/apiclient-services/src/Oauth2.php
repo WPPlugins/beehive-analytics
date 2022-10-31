@@ -34,7 +34,7 @@ use Beehive\Google\Service\Oauth2\Tokeninfo;
  */
 class Oauth2 extends \Beehive\Google\Service
 {
-    /** View your email address. */
+    /** See your primary Google Account email address. */
     const USERINFO_EMAIL = "https://www.googleapis.com/auth/userinfo.email";
     /** See your personal info, including any personal info you've made publicly available. */
     const USERINFO_PROFILE = "https://www.googleapis.com/auth/userinfo.profile";

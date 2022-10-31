@@ -96,6 +96,9 @@ class Admin extends View {
 			$vars['google'] = array();
 		}
 
+		// Temporarily disable fallback to old credentials.
+		add_filter( 'beehive_google_auth_fallback_old_credentials', '__return_false' );
+
 		if ( is_multisite() ) {
 			// Network admin.
 			if ( $this->is_network() ) {
@@ -136,6 +139,9 @@ class Admin extends View {
 			// Client ID.
 			$vars['google']['client_id'] = $creds['client_id'];
 		}
+
+		// Remove temporary filter.
+		remove_filter( 'beehive_google_auth_fallback_old_credentials', '__return_false' );
 
 		// Get the home url.
 		$redirect_url = network_site_url();

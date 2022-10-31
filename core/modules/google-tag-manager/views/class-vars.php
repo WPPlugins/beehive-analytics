@@ -157,12 +157,12 @@ class Vars extends Base {
 
 			// Set the user ID.
 			if ( Helper::is_enabled( 'user_id', $network ) ) {
-				$vars[ $this->get_name( 'user_id', $names ) ] = empty( $user->roles[0] ) ? array() : $user->roles[0];
+				$vars[ $this->get_name( 'user_id', $names ) ] = get_current_user_id();
 			}
 
 			// Set the user role.
 			if ( Helper::is_enabled( 'user_role', $network ) ) {
-				$vars[ $this->get_name( 'user_role', $names ) ] = get_current_user_id();
+				$vars[ $this->get_name( 'user_role', $names ) ] = empty( $user->roles[0] ) ? array() : $user->roles[0];
 			}
 
 			// Set the user name.

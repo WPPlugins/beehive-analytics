@@ -246,29 +246,34 @@ class General {
 	 *
 	 * @since 3.2.0
 	 *
-	 * @return bool
+	 * @return string
 	 */
 	public static function membership_status() {
 		static $status = null;
 
 		// Get the status.
 		if ( is_null( $status ) ) {
-			// Dashboard is active.
-			if ( class_exists( 'WPMUDEV_Dashboard' ) ) {
-				// Get membership type.
-				$status = WPMUDEV_Dashboard::$api->get_membership_type();
-				// Get available projects.
-				$projects = WPMUDEV_Dashboard::$api->get_membership_projects();
+			$status = 'renew';
 
-				// Beehive single plan.
-				if ( ( 'unit' === $status && ! in_array( 51, $projects, true ) ) || ( 'single' === $status && 51 !== $projects ) ) {
-					$status = 'upgrade';
-				} elseif ( 'free' === $status && WPMUDEV_Dashboard::$api->has_key() ) {
-					// Check if API key is available but status is free, then it's expired.
-					$status = 'expired';
+			// Dashboard is active and required methods are available.
+			if (
+				class_exists( 'WPMUDEV_Dashboard' )
+				&& isset( WPMUDEV_Dashboard::$api, WPMUDEV_Dashboard::$upgrader )
+				&& method_exists( WPMUDEV_Dashboard::$api, 'get_membership_status' )
+				&& method_exists( WPMUDEV_Dashboard::$upgrader, 'user_can_install' )
+			) {
+				// Check if current membership has access.
+				$has_access = WPMUDEV_Dashboard::$upgrader->user_can_install( 51, true );
+
+				// If no access and not an expired type request to upgrade.
+				if ( ! $has_access ) {
+					// Get membership type.
+					$membership_type = WPMUDEV_Dashboard::$api->get_membership_status();
+					// expired/free/inactive = renew.
+					$status = in_array( $membership_type, array( 'expired', 'free', '' ), true ) ? 'renew' : 'upgrade';
+				} else {
+					$status = 'pro';
 				}
-			} else {
-				$status = 'free';
 			}
 		}
 
@@ -363,5 +368,35 @@ class General {
 	 */
 	public static function is_plugin_installed( $plugin ) {
 		return file_exists( trailingslashit( WP_PLUGIN_DIR ) . $plugin );
+	}
+
+	/**
+	 * Get the API server URL dynamically.
+	 *
+	 * @since 3.4.1
+	 *
+	 * @param string $path Path.
+	 *
+	 * @return string
+	 */
+	public static function get_api_url( $path ) {
+		$base_url = 'https://wpmudev.com/';
+		// Custom API server.
+		if ( defined( 'WPMUDEV_CUSTOM_API_SERVER' ) && WPMUDEV_CUSTOM_API_SERVER ) {
+			$base_url = trailingslashit( WPMUDEV_CUSTOM_API_SERVER );
+		}
+
+		// Append path.
+		$url = $base_url . 'api/beehive-analytics/' . $path;
+
+		/**
+		 * Filter to modify API URL.
+		 *
+		 * @since 3.4.1
+		 *
+		 * @param string $url  API URL.
+		 * @param string $path Path.
+		 */
+		return apply_filters( 'beehive_get_api_url', $url, $path );
 	}
 }

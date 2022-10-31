@@ -93,7 +93,6 @@ class Locale {
 				'saving_changes' => __( 'Saving Changes', 'ga_trans' ),
 				'open_options'   => __( 'Open options', 'ga_trans' ),
 				'authorize'      => __( 'Authorize', 'ga_trans' ),
-				'authorizing'    => __( 'Authorizing', 'ga_trans' ),
 				'got_it'         => __( 'Got it', 'ga_trans' ),
 				'copy'           => __( 'Copy', 'ga_trans' ),
 			),
@@ -330,7 +329,6 @@ class Locale {
 			'title'       => array(),
 			'label'       => array(
 				'connect_google'          => __( 'Connect with Google', 'ga_trans' ),
-				'access_code'             => __( 'Access Code', 'ga_trans' ),
 				'choose_account'          => __( 'Choose your view (profile)', 'ga_trans' ),
 				'choose_stream'           => __( 'Choose your stream (profile)', 'ga_trans' ),
 				'auto_detect_id'          => __( 'Automatically detect tracking ID', 'ga_trans' ),
@@ -339,12 +337,11 @@ class Locale {
 				'add_measurement_id'      => __( 'Add Measurement ID', 'ga_trans' ),
 			),
 			'placeholder' => array(
-				'access_code'    => __( 'Paste access code here', 'ga_trans' ),
 				'no_website'     => __( 'No website information', 'ga_trans' ),
 				'select_website' => __( 'Select a website', 'ga_trans' ),
 			),
 			'desc'        => array(
-				'connect_google' => __( 'Easily connect with Google by clicking the “Connect with Google” button and pasting the access code below.', 'ga_trans' ),
+				'connect_google' => __( 'Easily connect with Google by clicking the “Connect with Google” button.', 'ga_trans' ),
 			),
 			'notice'      => array(
 				'google_connect_error' => self::hide_doc_links() ?
@@ -358,9 +355,7 @@ class Locale {
 						'https://wpmudev.com/get-support/'
 					),
 			),
-			'error'       => array(
-				'access_code' => __( 'Please enter access code.', 'ga_trans' ),
-			),
+			'error'       => array(),
 			'tooltip'     => array(
 				'tracking_id'    => __( 'A tracking ID is what connects your website to your Google Analytics account. Use \'Automatically detect tracking ID,\' and Beehive will find and set up your tracking code automatically.', 'ga_trans' ),
 				'measurement_id' => __( 'A tracking ID is what connects your website to your Google Analytics account. Use \'Automatically detect tracking ID,\' and Beehive will find and set up your tracking code automatically.', 'ga_trans' ),

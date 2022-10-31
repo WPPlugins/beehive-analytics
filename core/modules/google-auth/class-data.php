@@ -43,24 +43,36 @@ class Data extends Google_API {
 		$creds = array(
 			'640050123521-r5bp4142nh6dkh8bn0e6sn3pv852v3fm.apps.googleusercontent.com' => array(
 				'secret' => 'wWEelqN4DvE2DJjUPp-4KSka',
-				'weight' => 1,
+				'weight' => 0,
 			),
 			'600314239770-5huksonskhpspttt9euamsd2vfv3m0gr.apps.googleusercontent.com' => array(
 				'secret' => 'z02i4rsfhTLNC0hYjLJgn5P_',
-				'weight' => 5,
+				'weight' => 0,
 			),
 			'928518476274-818pcuoanph73nduovspp3g9gvs8u3ho.apps.googleusercontent.com' => array(
 				'secret' => 'iG7m1aeBsZ7S1WWcrC_YUzNN',
+				'weight' => 0,
+			),
+			'600314239770-j8lonvu12nb72bsrklgdlidtted8isbe.apps.googleusercontent.com' => array(
+				'secret' => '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',
 				'weight' => 5,
+			),
+			'928518476274-roh17tm1kj9daj237remm0r7e3qknr2c.apps.googleusercontent.com' => array(
+				'secret' => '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',
+				'weight' => 5,
+			),
+			'640050123521-kgeea9rdre2fig0rbmsmlvq9vgj8m89v.apps.googleusercontent.com' => array(
+				'secret' => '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',
+				'weight' => 1,
 			),
 		);
 
 		/**
 		 * Filter to add/remove default API credentials.
 		 *
-		 * @param array $creds Credentials.
-		 *
 		 * @since 3.3.0
+		 *
+		 * @param array $creds Credentials.
 		 */
 		return apply_filters( 'beehive_google_default_credentials', $creds );
 	}
@@ -68,10 +80,10 @@ class Data extends Google_API {
 	/**
 	 * Get authenticated user's name and email address.
 	 *
+	 * @since 3.2.0
+	 *
 	 * @param bool $network Is network wide?.
 	 * @param bool $force   Should skip cache?.
-	 *
-	 * @since 3.2.0
 	 *
 	 * @return array $user { 'name', 'email' }.
 	 */
@@ -128,9 +140,9 @@ class Data extends Google_API {
 				/**
 				 * Action hook to execute after fetching Google profiles list.
 				 *
-				 * @param array $user User data.
-				 *
 				 * @since 3.2.0
+				 *
+				 * @param array $user User data.
 				 */
 				do_action( 'beehive_after_google_user_fetch', $user );
 			} catch ( Google_Exception $e ) {
@@ -149,10 +161,11 @@ class Data extends Google_API {
 		/**
 		 * Filter hook to modify user data.
 		 *
-		 * @param array $user    User data array (this includes Google login data also).
+		 * @since 3.2.0
+		 *
 		 * @param bool  $network Is network level.
 		 *
-		 * @since 3.2.0
+		 * @param array $user    User data array (this includes Google login data also).
 		 */
 		return apply_filters( 'beehive_google_user', $user, $network );
 	}

@@ -115,7 +115,7 @@ class GA4 extends Request {
 		// Set top pages request.
 		$metrics = $this->get_metrics( array( 'screenPageViews' ) );
 
-		$dimensions = $this->get_dimensions( array( 'hostName', 'pageTitle', 'pagePathPlusQueryString' ) );
+		$dimensions = $this->get_dimensions( array( 'hostname', 'pageTitle', 'pagePathPlusQueryString' ) );
 
 		// Order by pageviews.
 		$orders = $this->get_orders( array( 'screenPageViews' ) );
@@ -266,7 +266,7 @@ class GA4 extends Request {
 		// Set top pages request.
 		$metrics = $this->get_metrics( array( 'averageSessionDuration', 'screenPageViews' ) );
 
-		$dimensions = $this->get_dimensions( array( 'hostName', 'pageTitle', 'pagePathPlusQueryString' ) );
+		$dimensions = $this->get_dimensions( array( 'hostname', 'pageTitle', 'pagePathPlusQueryString' ) );
 
 		// Order by pageviews.
 		$orders = $this->get_orders( array( 'screenPageViews' ) );
@@ -621,7 +621,7 @@ class GA4 extends Request {
 
 		// Include basic filters.
 		if ( ! empty( $basic_filters ) ) {
-			$filter_expressions = array_merge( $basic_filters, $filter_expressions );
+			$filter_expressions = is_array( $filter_expressions ) ? array_merge( $basic_filters, $filter_expressions ) : $basic_filters;
 		}
 
 		// Set dimension filters.
@@ -877,6 +877,8 @@ class GA4 extends Request {
 	 * data is being displayed.
 	 *
 	 * @since 3.4.0
+	 *
+	 * @return array
 	 */
 	protected function get_basic_filters() {
 		$filters = array();
@@ -884,7 +886,7 @@ class GA4 extends Request {
 		// When subsite data is loaded from network credentials,
 		// make sure to show stats only for current site.
 		if ( ! $this->network && Helper::instance()->login_source( $this->network ) === 'network' ) {
-			$filters[] = $this->get_url_filter();
+			$filters = $this->get_url_filter();
 		}
 
 		return $filters;
@@ -931,16 +933,26 @@ class GA4 extends Request {
 			$url_parts = explode( '/', str_replace( array( 'http://', 'https://' ), '', site_url() ) );
 		}
 
+		// Get host filter.
+		$host_filter = $this->get_dimension_filter( array( 'hostname' => $url_parts[0] ) );
+
 		// Set host filter.
-		$filters[] = $this->get_dimension_filter( array( 'hostname' => $url_parts[0] ) );
+		if ( ! empty( $host_filter ) ) {
+			$filters = array_merge( $host_filter, $filters );
+		}
 
 		// If its in subdirectory mode, then set correct beginning for page path.
 		if ( count( $url_parts ) > 1 ) {
 			unset( $url_parts[0] );
 			$page_path = implode( '/', $url_parts );
 
+			// Get page path filter.
+			$page_path_filter = $this->get_dimension_filter( array( 'pagePath' => "^/$page_path/.*" ) );
+
 			// Set path filter.
-			$filters[] = $this->get_dimension_filter( array( 'pagePath' => "^/$page_path/.*" ) );
+			if ( ! empty( $page_path_filter ) ) {
+				$filters = array_merge( $page_path_filter, $filters );
+			}
 		}
 
 		return $filters;

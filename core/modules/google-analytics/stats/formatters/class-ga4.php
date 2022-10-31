@@ -264,7 +264,7 @@ class GA4 extends Formatter {
 
 		// Format summary data.
 		if ( isset( $data['current'], $data['multiple'] ) ) {
-			$stats['summary'] = $this->summary( $data['multiple']['summary'] );
+			$stats['summary'] = isset( $data['multiple']['summary'] ) ? $this->summary( $data['multiple']['summary'] ) : array();
 
 			// Format pages list.
 			// @todo Avoid double foreach loop.
@@ -279,7 +279,7 @@ class GA4 extends Formatter {
 
 					if ( isset( $page['dimensions']['dateRange'] ) && 'date_range_0' === $page['dimensions']['dateRange'] ) {
 						// Top page full details.
-						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['link']    = $this->get_anchor( $page['dimensions']['hostName'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'] );
+						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['link']    = $this->get_anchor( $page['dimensions']['hostname'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'] );
 						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['session'] = $this->get_time( $page['metrics']['averageSessionDuration'], 'string' );
 						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['current'] = $page['metrics']['screenPageViews'];
 
@@ -287,7 +287,7 @@ class GA4 extends Formatter {
 						if ( 0 === $page_count ) {
 							$stats['summary']['page'] = array(
 								'value'     => $page['dimensions']['pageTitle'],
-								'html'      => $this->get_anchor( $page['dimensions']['hostName'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'], true ),
+								'html'      => $this->get_anchor( $page['dimensions']['hostname'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'], true ),
 								'pageviews' => $page['metrics']['screenPageViews'],
 							);
 						}
@@ -471,9 +471,9 @@ class GA4 extends Formatter {
 		// Format pages list.
 		if ( ! empty( $data['current']['popular_pages'] ) ) {
 			foreach ( $data['current']['popular_pages'] as $row ) {
-				if ( isset( $row['dimensions']['hostName'], $row['dimensions']['pagePathPlusQueryString'] ) ) {
+				if ( isset( $row['dimensions']['hostname'], $row['dimensions']['pagePathPlusQueryString'] ) ) {
 					// Top pages list.
-					$stats[] = $this->get_link( $row['dimensions']['hostName'], $row['dimensions']['pagePathPlusQueryString'] );
+					$stats[] = $this->get_link( $row['dimensions']['hostname'], $row['dimensions']['pagePathPlusQueryString'] );
 				}
 			}
 		}
@@ -525,7 +525,7 @@ class GA4 extends Formatter {
 		if ( isset( $data['multiple'], $data['current'] ) ) {
 			$stats = array(
 				// Setup summary.
-				'summary'       => $this->summary( $data['multiple']['summary'] ),
+				'summary'       => isset( $data['multiple']['summary'] ) ? $this->summary( $data['multiple']['summary'] ) : array(),
 				'medium'        => array(),
 				'search_engine' => array(),
 				'page'          => array(),
@@ -538,7 +538,7 @@ class GA4 extends Formatter {
 			if ( ! empty( $current['popular_pages'][0]['dimensions'] ) && ! empty( $current['popular_pages'][0]['metrics'] ) ) {
 				$stats['page'] = array(
 					'anchor'    => $this->get_anchor(
-						$current['popular_pages'][0]['dimensions']['hostName'],
+						$current['popular_pages'][0]['dimensions']['hostname'],
 						$current['popular_pages'][0]['dimensions']['pagePathPlusQueryString'],
 						$current['popular_pages'][0]['dimensions']['pageTitle'],
 						true
@@ -701,7 +701,7 @@ class GA4 extends Formatter {
 
 					if ( isset( $page['dimensions']['dateRange'] ) && 'date_range_0' === $page['dimensions']['dateRange'] ) {
 						// Top page full details.
-						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['link']    = $this->get_anchor( $page['dimensions']['hostName'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'] );
+						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['link']    = $this->get_anchor( $page['dimensions']['hostname'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'] );
 						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['session'] = $this->get_time( $page['metrics']['averageSessionDuration'], 'string' );
 						$pages[ $page['dimensions']['pagePathPlusQueryString'] ]['current'] = $page['metrics']['screenPageViews'];
 
@@ -709,7 +709,7 @@ class GA4 extends Formatter {
 						if ( 0 === $page_count ) {
 							$stats['summary']['page'] = array(
 								'value'     => $page['dimensions']['pageTitle'],
-								'html'      => $this->get_anchor( $page['dimensions']['hostName'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'], true ),
+								'html'      => $this->get_anchor( $page['dimensions']['hostname'], $page['dimensions']['pagePathPlusQueryString'], $page['dimensions']['pageTitle'], true ),
 								'pageviews' => $page['metrics']['screenPageViews'],
 							);
 						}

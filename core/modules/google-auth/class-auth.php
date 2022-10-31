@@ -227,7 +227,7 @@ class Auth extends Base {
 		 *
 		 * @since 3.2.0
 		 */
-		$url = apply_filters( 'beehive_google_default_redirect_url', 'urn:ietf:wg:oauth:2.0:oob' );
+		$url = apply_filters( 'beehive_google_default_redirect_url', General::get_api_url( 'v1/intermediate-auth/google' ) );
 
 		// Override redirect url.
 		Helper::instance()->set_redirect_url( $url );
@@ -258,39 +258,47 @@ class Auth extends Base {
 	 * @return array
 	 */
 	public function get_default_credential( $network = false ) {
-		static $credentials = null;
+		// Check if already logged in.
+		$loggedin = Helper::instance()->is_logged_in( $network );
 
-		// Only if empty.
-		if ( is_null( $credentials ) ) {
-			// Check if already logged in.
-			$loggedin = Helper::instance()->is_logged_in( $network );
+		if ( $loggedin ) {
+			// Get the pair from the db.
+			$credentials = array(
+				'client_id'     => beehive_analytics()->settings->get( 'client_id', 'google_login', $network, '' ),
+				'client_secret' => beehive_analytics()->settings->get( 'client_secret', 'google_login', $network, '' ),
+			);
 
-			if ( $loggedin ) {
-				// Get the pair from the db.
+			// Backward compatibility for 3.2.6 and below.
+			if (
+				/**
+				 * Filter to allow/disallow fallback to old default credentials.
+				 *
+				 * @since 3.4.1
+				 *
+				 * @param bool $fallback Should fallback (default true).
+				 */
+				apply_filters( 'beehive_google_auth_fallback_old_credentials', true )
+				// If no credentials found after login.
+				&& ( empty( $credentials['client_id'] ) || empty( $credentials['client_secret'] ) )
+			) {
 				$credentials = array(
-					'client_id'     => beehive_analytics()->settings->get( 'client_id', 'google_login', $network, '' ),
-					'client_secret' => beehive_analytics()->settings->get( 'client_secret', 'google_login', $network, '' ),
+					'client_id'     => '640050123521-r5bp4142nh6dkh8bn0e6sn3pv852v3fm.apps.googleusercontent.com',
+					'client_secret' => 'wWEelqN4DvE2DJjUPp-4KSka',
 				);
-
-				// Backward compatibility for 3.2.6 and below.
-				if ( empty( $credentials['client_id'] ) || empty( $credentials['client_secret'] ) ) {
-					$credentials = array(
-						'client_id'     => '640050123521-r5bp4142nh6dkh8bn0e6sn3pv852v3fm.apps.googleusercontent.com',
-						'client_secret' => 'wWEelqN4DvE2DJjUPp-4KSka',
-					);
-				}
-			} else {
-				// Get random credentials.
-				$credentials = $this->get_random_creds();
 			}
+		}
+
+		// Get random credentials if not set.
+		if ( empty( $credentials['client_id'] ) || empty( $credentials['client_secret'] ) ) {
+			$credentials = $this->get_random_creds();
 		}
 
 		/**
 		 * Filter to modify default credentials before processing.
 		 *
-		 * @param array $credentials Client ID and Client secret.
-		 *
 		 * @since 3.2.7
+		 *
+		 * @param array $credentials Client ID and Client secret.
 		 */
 		return apply_filters( 'beehive_google_auth_get_default_credential', $credentials );
 	}
@@ -325,7 +333,7 @@ class Auth extends Base {
 		}
 
 		// Delete profiles and streams from cache.
-		Cache::delete_transient( 'google_profiles', $network );
+		Cache::delete_transient( 'google_profiles_v3313', $network );
 		Cache::delete_transient( 'google_streams_v3400', $network );
 
 		// Refresh caches.

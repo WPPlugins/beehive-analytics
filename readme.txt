@@ -1,6 +1,6 @@
 === Beehive Analytics - Google Analytics Dashboard ===
 Plugin Name: Beehive Analytics - Google Analytics Dashboard
-Version: 3.4.1
+Version: 3.4.2
 Plugin URI: https://wpmudev.com/project/beehive-analytics-pro/
 Tags: google analytics, website analytics, google analytics report, google analytics dashboard, google analytics tracking, google analytics WordPress plugin, google analytics WordPress plugin, statistics, add google analytics to WordPress
 Author URI: https://wpmudev.com/
@@ -9,7 +9,7 @@ Contributors: WPMUDEV
 Requires at least: 5.2
 Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 3.4.1
+Stable tag: 3.4.2
 License: GPLv2
 License URI: http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -125,7 +125,11 @@ Beehive includes tools that make it easy for you to comply with data protection 
 
 == Changelog ==
 
-= 3.4.1 ( 2021-10-03 ) =
+= 3.4.2 ( 2022-11-02 ) =
+
+- Enhance: Remove unused notices.
+
+= 3.4.1 ( 2022-10-03 ) =
 
 - Enhance: Migrate Google OAuth.
 - Enhance: Membership status check.
@@ -137,23 +141,23 @@ Beehive includes tools that make it easy for you to comply with data protection 
 - Fix: GA4 streams are missing when there are more than 50 items.
 - Fix: Transients are slowing down the Dashboard.
 
-= 3.4.0 ( 2021-07-21 ) =
+= 3.4.0 ( 2022-07-21 ) =
 
 - New: Google Analytics 4 statistics & tracking.
 - Enhance: Upgrade GA APIs.
 - Enhance: Performance improvements.
 
-= 3.3.15 ( 2021-06-06 ) =
+= 3.3.15 ( 2022-06-06 ) =
 
 - Enhance: WordPress 6.0 compatibility.
 - Enhance: Update submodules.
 - Enhance: Notice styles.
 
-= 3.3.14 ( 2021-05-06 ) =
+= 3.3.14 ( 2022-05-06 ) =
 
 - Fix: GuzzleHttp conflict.
 
-= 3.3.13 ( 2021-04-27 ) =
+= 3.3.13 ( 2022-04-27 ) =
 
 - Enhance: PHP 8.0 compatibility.
 - Enhance: Update libraries.

@@ -1,7 +1,5 @@
 <template>
 	<div class="sui-wrap" id="beehive-wrap">
-		<black-friday-notice/>
-
 		<sui-header
 			:title="$i18n.title.tutorials"
 			:show-doc-link="false"
@@ -33,7 +31,6 @@
 import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
 import {TutorialsList} from '@wpmudev/shared-tutorials'
-import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -42,7 +39,6 @@ export default {
 		SuiHeader,
 		SuiFooter,
 		TutorialsList,
-		BlackFridayNotice,
 	},
 }
 </script>

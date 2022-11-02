@@ -1,8 +1,6 @@
 <template>
 	<!-- Open sui-wrap -->
 	<div class="sui-wrap" id="beehive-wrap">
-		<black-friday-notice/>
-
 		<sui-header :title="$i18n.title.settings"/>
 
 		<div class="sui-row-with-sidenav">
@@ -63,7 +61,6 @@ import {hasPermissionsAccess} from '@/helpers/utils'
 import MobileNav from '@/components/elements/mobile-nav'
 import WelcomeModal from '@/components/elements/modals/welcome-modal'
 import ResetConfirmation from './tabs/data/modals/reset-confirmation'
-import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -75,7 +72,6 @@ export default {
 		Onboarding,
 		WelcomeModal,
 		ResetConfirmation,
-		BlackFridayNotice,
 	},
 
 	data() {

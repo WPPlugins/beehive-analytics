@@ -266,7 +266,6 @@ class Admin extends View {
 				'admin'       => Helpers\Permission::is_admin_user( $this->is_network() ) ? 1 : 0,
 				'super_admin' => is_multisite() && current_user_can( 'manage_network' ) ? 1 : 0,
 				'is_pro'      => beehive_analytics()->is_pro(),
-				'show_bf'     => $this->show_bf_notice(),
 			);
 
 			$vars['dates'] = array(
@@ -466,59 +465,5 @@ class Admin extends View {
 		 * @since  3.3.5
 		 */
 		return apply_filters( 'beehive_settings_can_show_permissions', $can );
-	}
-
-	/**
-	 * Check if we need to show Black Friday banner.
-	 *
-	 * @since 3.3.11
-	 *
-	 * @return bool
-	 */
-	private function show_bf_notice() {
-		// Is the plugin active networkwide.
-		$network = Helpers\General::is_networkwide();
-
-		// Only show to super admins on multisite.
-		if ( $network && ! current_user_can( 'manage_network' ) ) {
-			return false;
-		}
-
-		// Only show to admins on single sites.
-		if ( ! $network && ! current_user_can( 'manage_options' ) ) {
-			return false;
-		}
-
-		// If WPMUDEV Dashboard is active check if allowed user.
-		if ( class_exists( '\WPMUDEV_Dashboard' ) && method_exists( '\WPMUDEV_Dashboard_Site', 'allowed_user' ) ) {
-			if ( ! \WPMUDEV_Dashboard::$site->allowed_user() ) {
-				return false;
-			}
-		}
-
-		// If white label is enabled.
-		if ( apply_filters( 'wpmudev_branding_hide_branding', false ) ) {
-			return false;
-		}
-
-		// If dismissed already.
-		if ( beehive_analytics()->settings->get( 'hide_bf_notice', 'misc', $network, false ) ) {
-			return false;
-		}
-
-		// Don't show before Nov 1st.
-		if ( date_create( date_i18n( 'd-m-Y' ) ) < date_create( date_i18n( '01-11-Y' ) ) ) {
-			return false;
-		}
-
-		// Don't show after Dec 6th.
-		if ( date_create( date_i18n( 'd-m-Y' ) ) >= date_create( date_i18n( '06-12-Y' ) ) ) {
-			// Set the flag.
-			beehive_analytics()->settings->update( 'hide_bf_notice', true, 'misc', $network );
-
-			return false;
-		}
-
-		return true;
 	}
 }

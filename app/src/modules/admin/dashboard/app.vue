@@ -1,7 +1,5 @@
 <template>
 	<div class="sui-wrap" id="beehive-wrap">
-		<black-friday-notice/>
-
 		<sui-notice type="warning" v-if="showGA4Notice">
 			<p v-html="$i18n.notice.ga4_not_setup"></p>
 		</sui-notice>
@@ -81,7 +79,6 @@ import StatisticsWidget from './widgets/statistics-widget'
 import RefreshButton from '@/components/elements/refresh-button'
 import SuiCalendarRange from '@/components/sui/sui-calendar-range'
 import WelcomeModal from '@/components/elements/modals/welcome-modal'
-import BlackFridayNotice from '@/components/elements/black-friday-notice'
 import TutorialSlider from '@/components/elements/tutorial-slider.vue'
 
 export default {
@@ -101,7 +98,6 @@ export default {
 		StatisticsWidget,
 		SuiCalendarRange,
 		TutorialSlider,
-		BlackFridayNotice,
 	},
 
 	data() {

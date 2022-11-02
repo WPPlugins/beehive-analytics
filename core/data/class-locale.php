@@ -102,14 +102,6 @@ class Locale {
 			'placeholder' => array(
 				'tracking_id' => __( 'E.g: UA-XXXXXXXXX-X', 'ga_trans' ),
 			),
-			'bf'          => array(
-				'bold'     => __( 'Black Friday Offer!', 'ga_trans' ),
-				'main'     => __( 'Get 11 Pro plugins on unlimited sites and much more with 50% OFF WPMU DEV Agency plan FOREVER', 'ga_trans' ),
-				'sub'      => __( '*Only admin users can see this message', 'ga_trans' ),
-				'discount' => __( '50% Off', 'ga_trans' ),
-				'close'    => __( 'Close', 'ga_trans' ),
-				'label'    => __( 'See the deals', 'ga_trans' ),
-			),
 		);
 	}
 

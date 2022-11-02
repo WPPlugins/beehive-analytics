@@ -1,8 +1,6 @@
 <template>
 	<!-- Open sui-wrap -->
 	<div class="sui-wrap" id="beehive-wrap">
-		<black-friday-notice/>
-
 		<sui-header :title="$i18n.title.accounts" />
 
 		<div class="sui-row-with-sidenav">
@@ -34,7 +32,6 @@ import SuiHeader from '@/components/sui/sui-header'
 import SuiFooter from '@/components/sui/sui-footer'
 import SuiSelect from '@/components/sui/sui-select'
 import MobileNav from '@/components/elements/mobile-nav'
-import BlackFridayNotice from '@/components/elements/black-friday-notice'
 
 export default {
 	name: 'App',
@@ -43,8 +40,7 @@ export default {
 		SuiHeader,
 		SuiFooter,
 		SuiSelect,
-		MobileNav,
-		BlackFridayNotice
+		MobileNav
 	},
 
 	data() {

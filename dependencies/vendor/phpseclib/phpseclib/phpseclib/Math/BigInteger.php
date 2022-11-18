@@ -345,7 +345,7 @@ class BigInteger
                         break;
                     case self::MODE_BCMATH:
                         // round $len to the nearest 4 (thanks, DavidMJ!)
-                        $len = \strlen($x) + 3 & 0xfffffffc;
+                        $len = \strlen($x) + 3 & ~3;
                         $x = \str_pad($x, $len, \chr(0), \STR_PAD_LEFT);
                         for ($i = 0; $i < $len; $i += 4) {
                             $this->value = \bcmul($this->value, '4294967296', 0);

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit474a3b4bfb114045c2114e869f47054c
+class ComposerStaticInita1973e9684faa24c4e49bd19bdff2d96
 {
     public static $files = array (
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
@@ -494,6 +494,12 @@ class ComposerStaticInit474a3b4bfb114045c2114e869f47054c
         'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLink.php',
         'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaDisplayVideo360AdvertiserLinkProposal.php',
         'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaEnhancedMeasurementSettings.php',
+        'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaExpandedDataSet' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaExpandedDataSet.php',
+        'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaExpandedDataSetFilter' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaExpandedDataSetFilter.php',
+        'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression.php',
+        'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpressionList' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpressionList.php',
+        'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaExpandedDataSetFilterInListFilter.php',
+        'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter.php',
         'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaFirebaseLink' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaFirebaseLink.php',
         'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaGlobalSiteTag' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaGlobalSiteTag.php',
         'Beehive\\Google\\Service\\GoogleAnalyticsAdmin\\GoogleAnalyticsAdminV1alphaGoogleAdsLink' => __DIR__ . '/..' . '/google/apiclient-services/src/GoogleAnalyticsAdmin/GoogleAnalyticsAdminV1alphaGoogleAdsLink.php',
@@ -907,9 +913,9 @@ class ComposerStaticInit474a3b4bfb114045c2114e869f47054c
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit474a3b4bfb114045c2114e869f47054c::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit474a3b4bfb114045c2114e869f47054c::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit474a3b4bfb114045c2114e869f47054c::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInita1973e9684faa24c4e49bd19bdff2d96::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInita1973e9684faa24c4e49bd19bdff2d96::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInita1973e9684faa24c4e49bd19bdff2d96::$classMap;
 
         }, null, ClassLoader::class);
     }

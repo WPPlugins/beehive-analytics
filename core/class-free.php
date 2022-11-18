@@ -42,8 +42,9 @@ class Free extends Base {
 		 */
 		add_action( 'init', array( $this, 'init_modules' ), - 1 );
 
-		// Initialize free notices.
+		// Initialize sub modules.
 		add_action( 'admin_init', array( $this, 'init_notices' ), 1 );
+		add_action( 'admin_init', array( $this, 'init_banners' ), 1 );
 
 		/**
 		 * Action hook to trigger after initializing all free features.
@@ -91,6 +92,36 @@ class Free extends Base {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Setup WPMUDEV Black Friday banner.
+	 *
+	 * @since 3.4.3
+	 *
+	 * @return void
+	 */
+	public function init_banners() {
+		// Banner module file.
+		include_once BEEHIVE_DIR . '/core/external/black-friday/banner.php';
+
+		// Register plugin for banner.
+		if ( class_exists( '\WPMUDEV\BlackFriday\Banner' ) ) {
+			new \WPMUDEV\BlackFriday\Banner(
+				array(
+					'close'       => __( 'Close', 'ga_trans' ),
+					'get_deal'    => __( 'Get deal', 'ga_trans' ),
+					'intro'       => __( 'Black Friday offer for WP businesses and agencies', 'ga_trans' ),
+					'off'         => __( 'Off', 'ga_trans' ),
+					'title'       => __( 'Everything you need to run your WP business for', 'ga_trans' ),
+					'discount'    => __( '83.5', 'ga_trans' ),
+					'price'       => __( '3000', 'ga_trans' ),
+					'description' => __( 'From the creators of Beehive, WPMU DEV’s all-in-one platform gives you all the Pro tools and support you need to run and grow a web development business. Trusted by over 50,000 web developers. Limited deals available.', 'ga_trans' ),
+				),
+				'https://wpmudev.com/black-friday/?coupon=BFP-2022&utm_source=beehive&utm_medium=plugin&utm_campaign=BFP-2022-beehive&utm_id=BFP-2022&utm_term=BF-2022-plugin-Beehive&utm_content=BF-2022',
+				\WPMUDEV\BlackFriday\Banner::BEEHIVE
+			);
+		}
 	}
 
 	/**

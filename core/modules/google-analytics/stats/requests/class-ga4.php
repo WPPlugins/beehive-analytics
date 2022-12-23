@@ -266,7 +266,7 @@ class GA4 extends Request {
 		// Set top pages request.
 		$metrics = $this->get_metrics( array( 'averageSessionDuration', 'screenPageViews' ) );
 
-		$dimensions = $this->get_dimensions( array( 'hostname', 'pageTitle', 'pagePathPlusQueryString' ) );
+		$dimensions = $this->get_dimensions( array( 'hostname', 'pageTitle', 'pagePath' ) );
 
 		// Order by pageviews.
 		$orders = $this->get_orders( array( 'screenPageViews' ) );

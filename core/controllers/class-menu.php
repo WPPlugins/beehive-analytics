@@ -80,8 +80,8 @@ class Menu extends Base {
 
 		// Add the main page.
 		add_menu_page(
-			$main_item['page_title'],
-			$main_item['menu_title'],
+			esc_attr( $main_item['page_title'] ),
+			esc_attr( $main_item['menu_title'] ),
 			$main_item['cap'],
 			$main_slug,
 			$main_item['callback'],
@@ -92,8 +92,8 @@ class Menu extends Base {
 		foreach ( $submenus as $slug => $submenu ) {
 			add_submenu_page(
 				$main_slug,
-				$submenu['page_title'],
-				$submenu['menu_title'],
+				esc_attr( $submenu['page_title'] ),
+				esc_attr( $submenu['menu_title'] ),
 				$submenu['cap'],
 				$slug,
 				$submenu['callback']

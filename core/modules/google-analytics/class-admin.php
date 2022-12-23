@@ -198,8 +198,8 @@ class Admin extends Base {
 
 			// Add the statistics main menu.
 			add_menu_page(
-				$menu_title,
-				$menu_title,
+				esc_attr( $menu_title ),
+				esc_attr( $menu_title ),
 				Capability::ANALYTICS_CAP,
 				'beehive-statistics',
 				array( Views\Stats::instance(), 'stats_page' ),

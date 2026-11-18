@@ -176,10 +176,10 @@ class GA4 extends Request {
 			$metrics = $this->get_metrics(
 				array(
 					'sessions',
-					'pageviews',
-					'users',
-					'pageviewsPerSession',
-					'avgSessionDuration',
+					'screenPageViews',
+					'totalUsers',
+					'screenPageViewsPerSession',
+					'averageSessionDuration',
 					'bounceRate',
 				),
 				'summary'
@@ -614,6 +614,11 @@ class GA4 extends Request {
 		// Set sorting if required.
 		if ( ! empty( $orders ) ) {
 			$request->setOrderBys( $orders );
+		} else {
+			$orders = $this->get_order_from_dimensions( $dimensions );
+			if ( ! empty( $orders ) ) {
+				$request->setOrderBys( $orders );
+			}
 		}
 
 		// Get url filters.
@@ -626,12 +631,36 @@ class GA4 extends Request {
 
 		// Set dimension filters.
 		if ( ! empty( $filter_expressions ) ) {
-			$request->setDimensionFilter( $this->get_dimension_filter_expression( $filter_expressions ) );
+			$dimension_filter = $this->get_dimension_filter_expression( $filter_expressions );
+			// Only if proper instance.
+			if ( $dimension_filter instanceof FilterExpression ) {
+				$request->setDimensionFilter( $dimension_filter );
+			}
 		}
+
 		// Do not exclude empty rows.
 		$request->setKeepEmptyRows( true );
 
 		return $request;
+	}
+
+	/**
+	 * Get sort order from dimensions.
+	 *
+	 * @param Dimension[] $dimensions Dimensions array.
+	 *
+	 * @return array
+	 */
+	private function get_order_from_dimensions( $dimensions = array() ) {
+		$orders = array();
+
+		// If dimensions are not empty.
+		if ( ! empty( $dimensions[0] ) && $dimensions[0] instanceof Dimension ) {
+			// Sort based on first dimension.
+			$orders = $this->get_orders( array( $dimensions[0]->getName() ), 'dimension' );
+		}
+
+		return $orders;
 	}
 
 	/**
@@ -703,7 +732,7 @@ class GA4 extends Request {
 	 * @since 3.4.0
 	 *
 	 * @param array  $filter_params Filter items.
-	 * @param string $operator      Operator (OR or AND).
+	 * @param string $operator      Match type (ignore the variable name).
 	 *
 	 * @return array
 	 */
@@ -716,6 +745,10 @@ class GA4 extends Request {
 			// Setup value.
 			$string_filter = new StringFilter();
 			$string_filter->setValue( $value );
+			// Ignore the variable name.
+			if ( ! empty( $operator ) ) {
+				$string_filter->setMatchType( $operator );
+			}
 
 			// Setup field.
 			$filter = new Filter();
@@ -765,10 +798,11 @@ class GA4 extends Request {
 	 * @since 3.4.0
 	 *
 	 * @param array $fields Fields to sort based on.
+	 * @param array $type   Type (metric or dimension).
 	 *
 	 * @return OrderBy[]|array
 	 */
-	public function get_orders( $fields = array() ) {
+	public function get_orders( $fields = array(), $type = 'metric' ) {
 		// Empty the sorting.
 		$orders = array();
 
@@ -776,11 +810,19 @@ class GA4 extends Request {
 		if ( ! empty( $fields ) ) {
 			// Set each metrics.
 			foreach ( (array) $fields as $field ) {
-				$order_by        = new OrderBy();
-				$metric_order_by = new MetricOrderBy();
-				$metric_order_by->setMetricName( $field );
-				$order_by->setMetric( $metric_order_by );
-				$order_by->setDesc( true );
+				$order_by = new OrderBy();
+				if ( 'metric' === $type ) {
+					$metric_order_by = new MetricOrderBy();
+					$metric_order_by->setMetricName( $field );
+					$order_by->setMetric( $metric_order_by );
+					$order_by->setDesc( true );
+				} else {
+					$dimension_order_by = new DimensionOrderBy();
+					$dimension_order_by->setDimensionName( $field );
+					// $dimension_order_by->setOrderType( 'NUMERIC' );
+					$order_by->setDimension( $dimension_order_by );
+					$order_by->setDesc( false );
+				}
 
 				// Set to sorting instances.
 				$orders[] = $order_by;
@@ -818,14 +860,21 @@ class GA4 extends Request {
 			$days = 0;
 		}
 
-		// We need to show date in month format.
-		if ( $days >= 364 ) {
-			$this->period_dimension = 'month';
-		} elseif ( $days >= 89 ) {
-			$this->period_dimension = 'week';
+		// Choose appropriate granularity for breathable line chart rendering.
+		if ( $days >= 730 ) {
+			// 2+ years: yearly granularity (2+ data points)
+			$this->period_dimension = 'year';
+		} elseif ( $days >= 180 ) {
+			// 6+ months: monthly granularity (6+ data points)
+			$this->period_dimension = 'yearMonth';
+		} elseif ( $days >= 60 ) {
+			// 3+ months: weekly granularity (12+ data points)
+			$this->period_dimension = 'yearWeek';
 		} elseif ( $days > 0 ) {
+			// 1-89 days: daily granularity (1-89 data points)
 			$this->period_dimension = 'date';
 		} else {
+			// Same day: hourly granularity (24 data points)
 			$this->period_dimension = 'dateHour';
 		}
 
@@ -944,14 +993,17 @@ class GA4 extends Request {
 		// If its in subdirectory mode, then set correct beginning for page path.
 		if ( count( $url_parts ) > 1 ) {
 			unset( $url_parts[0] );
-			$page_path = implode( '/', $url_parts );
 
-			// Get page path filter.
-			$page_path_filter = $this->get_dimension_filter( array( 'pagePath' => "^/$page_path/.*" ) );
+			$page_path = rtrim( implode( '/', $url_parts ), '/' );
 
-			// Set path filter.
-			if ( ! empty( $page_path_filter ) ) {
-				$filters = array_merge( $page_path_filter, $filters );
+			if ( ! empty( $page_path ) ) {
+				// Get page path filter.
+				$page_path_filter = $this->get_dimension_filter( array( 'pagePath' => "^/$page_path(/.*)?$" ), 'FULL_REGEXP' );
+
+				// Set path filter.
+				if ( ! empty( $page_path_filter ) ) {
+					$filters = array_merge( $page_path_filter, $filters );
+				}
 			}
 		}
 
@@ -967,50 +1019,23 @@ class GA4 extends Request {
 	 *
 	 * @return void
 	 */
-	public function setup_account( $network = false ) {
+	public function setup_account( $network = false ): void {
 		// Decide login source.
 		$network = Helper::instance()->login_source( $network ) === 'network';
 
 		// Get currently assigned id.
-		$stream = beehive_analytics()->settings->get( 'stream', 'google', $network );
+		$property = beehive_analytics()->settings->get( 'property', 'google', $network );
 
-		// Some times, stream can be empty when user didn't save the settings. We need to handle this ourselves.
-		if ( empty( $stream ) ) {
-			// Get available profiles.
-			$streams = Data::instance()->streams( $network );
-			if ( ! empty( $streams ) ) {
-				// Set the first item for now.
-				$stream = $streams[0]['property'];
-				// Update the settings.
-				beehive_analytics()->settings->update( 'stream', $stream, 'google', $network );
+		// Sometimes, property can be empty when user didn't save the settings. We need to handle this ourselves.
+		if ( empty( $property ) ) {
+			$stream = beehive_analytics()->settings->get( 'stream', 'google', $network );
+			if ( empty( $stream ) ) {
+				// Get first property.
+				$property = Data::instance()->default_property( $network );
+			} else {
+				$property = Data::instance()->fetch_property( $stream, $network );
 			}
 		}
-
-		// Set stream instead of account.
-		$this->set_property_from_stream( $stream, $network );
-	}
-
-	/**
-	 * Set the property ID from the stream string.
-	 *
-	 * @since 3.4.0
-	 *
-	 * @param string $stream  Stream string.
-	 * @param bool   $network Network flag.
-	 *
-	 * @return void
-	 */
-	private function set_property_from_stream( $stream, $network ) {
-		// We need a stream.
-		if ( empty( $stream ) ) {
-			return;
-		}
-
-		// Get available profiles.
-		$streams = Data::instance()->streams( $network );
-
-		if ( isset( $streams[ $stream ]['property'] ) ) {
-			$this->account = $streams[ $stream ]['property'];
-		}
+		$this->account = $property;
 	}
 }

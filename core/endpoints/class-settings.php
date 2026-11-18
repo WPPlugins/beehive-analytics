@@ -169,28 +169,6 @@ class Settings extends Endpoint {
 	}
 
 	/**
-	 * Make sure we don't expose sensitive data in API.
-	 *
-	 * @param array $data Data.
-	 *
-	 * @since 3.2.4
-	 *
-	 * @return array
-	 */
-	private function mask_data( $data ) {
-		unset( $data['google_login']['access_token'] );
-
-		/**
-		 * Filter to perform additional masking for settings endpoint.
-		 *
-		 * @param array $data Data.
-		 *
-		 * @since 3.2.4
-		 */
-		return apply_filters( 'beehive_api_settings_mask_data', $data );
-	}
-
-	/**
 	 * Check if a given request has access to stats data.
 	 *
 	 * @param WP_REST_Request $request Request object.

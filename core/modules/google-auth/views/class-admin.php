@@ -29,16 +29,14 @@ class Admin extends View {
 	/**
 	 * Initialize the class by registering hooks.
 	 *
+	 * @return void
 	 * @since 3.2.0
 	 *
-	 * @return void
 	 */
 	public function init() {
 		// Localization.
 		add_filter( 'beehive_assets_scripts_common_localize_vars', array( $this, 'common_vars' ) );
-		add_filter( 'beehive_assets_scripts_localize_vars_beehive-accounts', array( $this, 'google_vars' ) );
-		add_filter( 'beehive_assets_scripts_localize_vars_beehive-dashboard', array( $this, 'google_vars' ) );
-		add_filter( 'beehive_assets_scripts_localize_vars_beehive-settings', array( $this, 'google_vars' ) );
+		add_filter( 'beehive_assets_scripts_localize_vars_beehive-admin', array( $this, 'google_vars' ) );
 	}
 
 	/**
@@ -49,9 +47,9 @@ class Admin extends View {
 	 *
 	 * @param array $vars Vars.
 	 *
+	 * @return array
 	 * @since 3.2.4
 	 *
-	 * @return array
 	 */
 	public function common_vars( $vars ) {
 		// Only for admins.
@@ -67,13 +65,24 @@ class Admin extends View {
 		// Check if the site is logged in with Google.
 		$vars['google']['logged_in'] = Google_Auth\Helper::instance()->is_logged_in( $this->is_network() );
 
-		// Get Google profiles.
+		// Get the GA accounts count.
+		$accounts_count = beehive_analytics()->settings->get( 'accounts_count', 'google_login', $this->is_network(), 0 );
+
+		/**
+		 * Filter to modify maximum no. of accounts returned in streams request.
+		 *
+		 * @param int $page_size No. of items (default 200).
+		 *
+		 * @since 3.4.8 Changed the limit to 25.
+		 *
+		 * @since 3.4.1
+		 */
+		$accounts_limit = (int) apply_filters( 'beehive_google_analytics_ga4_accounts_page_size', 25 );
+
 		if ( Google_Auth\Helper::instance()->is_logged_in( $this->is_network() ) ) {
-			$vars['google']['profiles'] = Google_Analytics\Data::instance()->profiles_list( $this->is_network() );
-			$vars['google']['streams']  = array_values( Google_Analytics\Data::instance()->streams( $this->is_network() ) );
+			$vars['google']['show_limit_notice'] = ! empty( $accounts_count ) && $accounts_count > $accounts_limit;
 		} else {
-			$vars['google']['profiles'] = array();
-			$vars['google']['streams']  = array();
+			$vars['google']['show_limit_notice'] = false;
 		}
 
 		return $vars;
@@ -84,9 +93,9 @@ class Admin extends View {
 	 *
 	 * @param array $vars Existing vars.
 	 *
+	 * @return array
 	 * @since 3.2.4
 	 *
-	 * @return array
 	 */
 	public function google_vars( $vars ) {
 		$google_helper = Google_Auth\Helper::instance();

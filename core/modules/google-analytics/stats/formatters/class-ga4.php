@@ -105,31 +105,34 @@ class GA4 extends Formatter {
 			$dimension_headers      = $report->getDimensionHeaders();
 			$metric_headers_count   = count( $metric_headers );
 			$dimension_header_count = count( $dimension_headers );
+			$rows                   = $report->getRows();
 
-			foreach ( $report->getRows() as $row ) {
-				$values           = array();
-				$metric_values    = $row->getMetricValues();
-				$dimension_values = $row->getDimensionValues();
+			if ( is_array( $rows ) ) {
+				foreach ( $report->getRows() as $row ) {
+					$values           = array();
+					$metric_values    = $row->getMetricValues();
+					$dimension_values = $row->getDimensionValues();
 
-				// Get dimension data.
-				for ( $i = 0; $i < $dimension_header_count; $i ++ ) {
-					$name = $dimension_headers[ $i ]->getName();
+					// Get dimension data.
+					for ( $i = 0; $i < $dimension_header_count; $i ++ ) {
+						$name = $dimension_headers[ $i ]->getName();
 
-					if ( ! empty( $dimension_values[ $i ] ) ) {
-						$values['dimensions'][ $name ] = $this->format_value( $name, $dimension_values[ $i ]->getValue() );
+						if ( ! empty( $dimension_values[ $i ] ) ) {
+							$values['dimensions'][ $name ] = $this->format_value( $name, $dimension_values[ $i ]->getValue() );
+						}
 					}
-				}
 
-				// Get metrics data.
-				for ( $i = 0; $i < $metric_headers_count; $i ++ ) {
-					$name = $metric_headers[ $i ]->getName();
+					// Get metrics data.
+					for ( $i = 0; $i < $metric_headers_count; $i ++ ) {
+						$name = $metric_headers[ $i ]->getName();
 
-					if ( ! empty( $metric_values[ $i ] ) ) {
-						$values['metrics'][ $name ] = $this->format_value( $name, $metric_values[ $i ]->getValue() );
+						if ( ! empty( $metric_values[ $i ] ) ) {
+							$values['metrics'][ $name ] = $this->format_value( $name, $metric_values[ $i ]->getValue() );
+						}
 					}
-				}
 
-				$report_stats[] = $values;
+					$report_stats[] = $values;
+				}
 			}
 
 			// Set report data for type.
@@ -230,10 +233,12 @@ class GA4 extends Formatter {
 	 */
 	protected function get_period_value( $data ) {
 		// Get the dimension type.
-		if ( isset( $data['dimensions']['month'] ) ) {
-			return $data['dimensions']['month'];
-		} elseif ( isset( $data['dimensions']['week'] ) ) {
-			return $data['dimensions']['week'];
+		if ( isset( $data['dimensions']['year'] ) ) {
+			return $data['dimensions']['year'];
+		} elseif ( isset( $data['dimensions']['yearMonth'] ) ) {
+			return $data['dimensions']['yearMonth'];
+		} elseif ( isset( $data['dimensions']['yearWeek'] ) ) {
+			return $data['dimensions']['yearWeek'];
 		} elseif ( isset( $data['dimensions']['dateHour'] ) ) {
 			return $data['dimensions']['dateHour'];
 		} elseif ( isset( $data['dimensions']['date'] ) ) {
@@ -301,16 +306,18 @@ class GA4 extends Formatter {
 				// @todo Avoid double foreach loop.
 				foreach ( $pages as $page ) {
 					// Top countries full details.
-					$stats['pages'][] = array(
-						$page['link'],
-						$page['session'],
-						$page['current'],
-						$this->trend_value(
-							'screenPageViews',
-							$page['current'], // Current period value.
-							isset( $page['previous'] ) ? $page['previous'] : 0 // Previous period value.
-						),
-					);
+					if ( isset( $page['link'] ) ) {
+						$stats['pages'][] = array(
+							$page['link'],
+							isset( $page['session'] ) ? $page['session'] : 0,
+							isset( $page['current'] ) ? $page['current'] : 0,
+							$this->trend_value(
+								'screenPageViews',
+								isset( $page['current'] ) ? $page['current'] : 0, // Current period value.
+								isset( $page['previous'] ) ? $page['previous'] : 0 // Previous period value.
+							),
+						);
+					}
 				}
 			}
 
@@ -723,16 +730,18 @@ class GA4 extends Formatter {
 				// @todo Avoid double foreach loop.
 				foreach ( $pages as $page ) {
 					// Top countries full details.
-					$stats['pages'][] = array(
-						$page['link'],
-						$page['session'],
-						$page['current'],
-						$this->trend_value(
-							'screenPageViews',
-							$page['current'], // Current period value.
-							isset( $page['previous'] ) ? $page['previous'] : 0 // Previous period value.
-						),
-					);
+					if ( isset( $page['link'] ) ) {
+						$stats['pages'][] = array(
+							$page['link'],
+							isset( $page['session'] ) ? $page['session'] : 0,
+							isset( $page['current'] ) ? $page['current'] : 0,
+							$this->trend_value(
+								'screenPageViews',
+								isset( $page['current'] ) ? $page['current'] : 0, // Current period value.
+								isset( $page['previous'] ) ? $page['previous'] : 0 // Previous period value.
+							),
+						);
+					}
 				}
 			}
 
@@ -774,15 +783,16 @@ class GA4 extends Formatter {
 	 * Format the summary data to required format.
 	 *
 	 * @since 3.4.0
+	 * @since 3.5.3 Match rows using the dateRange dimension.
 	 *
 	 * @param array $data Report data from Google.
 	 *
 	 * @return array
 	 */
 	private function summary( $data ) {
-		// Summary data should be single array.
-		$current  = isset( $data[0]['metrics'] ) ? $data[0]['metrics'] : array();
-		$previous = isset( $data[1]['metrics'] ) ? $data[1]['metrics'] : array();
+		// GA4 does not guarantee the row order, so match rows by date range.
+		$current  = $this->get_date_range_metrics( $data, 0 );
+		$previous = $this->get_date_range_metrics( $data, 1 );
 
 		// Format summary data.
 		$summary = array(
@@ -832,6 +842,45 @@ class GA4 extends Formatter {
 	}
 
 	/**
+	 * Get the metrics of a date range from a multi date range report.
+	 *
+	 * GA4 does not guarantee the row order of multi date range reports,
+	 * so rows are matched using the dateRange dimension. The row position
+	 * is used only when the dimension is not available in the response.
+	 *
+	 * @since 3.5.3
+	 *
+	 * @param array $rows  Report rows.
+	 * @param int   $index Date range index (0 for current, 1 for previous).
+	 *
+	 * @return array
+	 */
+	private function get_date_range_metrics( $rows, $index ) {
+		// GA4 labels the date ranges as date_range_0, date_range_1 and so on.
+		$range     = 'date_range_' . $index;
+		$has_range = false;
+
+		foreach ( (array) $rows as $row ) {
+			if ( ! isset( $row['dimensions']['dateRange'] ) ) {
+				continue;
+			}
+
+			$has_range = true;
+
+			if ( $range === $row['dimensions']['dateRange'] ) {
+				return isset( $row['metrics'] ) ? $row['metrics'] : array();
+			}
+		}
+
+		// Fallback to row position only when date ranges are not labelled.
+		if ( ! $has_range && isset( $rows[ $index ]['metrics'] ) ) {
+			return $rows[ $index ]['metrics'];
+		}
+
+		return array();
+	}
+
+	/**
 	 * Calculate new vs returning users using available values.
 	 *
 	 * @since 3.4.0
@@ -872,6 +921,9 @@ class GA4 extends Formatter {
 	 * @return mixed
 	 */
 	private function format_value( $name, $value ) {
+		if ( empty( $value ) ) {
+			return $value;
+		}
 		switch ( $name ) {
 			// Normal numbers.
 			case 'sessions':
@@ -889,19 +941,19 @@ class GA4 extends Formatter {
 				break;
 
 			// Year and month.
-			case 'month':
+			case 'yearMonth':
 				// Create a DateTime object from the Ym format.
 				$date = \DateTime::createFromFormat( 'Ym', $value );
-				// Use the d/m/Y format.
-				$value = $date->format( 'M Y' );
+				// Use the M format.
+				$value = $date->format( 'M' );
 				break;
 
 			// Year and week.
-			case 'week':
+			case 'yearWeek':
 				// Get year from the string.
-				$year = substr( $value, 0, 4 );
+				$year = (int) substr( $value, 0, 4 );
 				// Get week number from the string.
-				$week = substr( $value, 4, 2 );
+				$week = (int) substr( $value, 4, 2 );
 
 				try {
 					$dto = new \DateTime();
@@ -923,9 +975,9 @@ class GA4 extends Formatter {
 
 			// Hour.
 			case 'dateHour':
-				// Create a DateTime object from the Ym format.
+				// Create a DateTime object from the YmdH format.
 				$date = \DateTime::createFromFormat( 'YmdH', $value );
-				// Use the d/m/Y format.
+				// Use the ga, D, M j, Y format.
 				$value = $date->format( 'ga, D, M j, Y' );
 				break;
 
@@ -933,7 +985,7 @@ class GA4 extends Formatter {
 			case 'date':
 				// Create a DateTime object from the Ymd format.
 				$date = \DateTime::createFromFormat( 'Ymd', $value );
-				// Use the d/m/Y format.
+				// Use the M j format.
 				$value = $date->format( 'M j' );
 				break;
 

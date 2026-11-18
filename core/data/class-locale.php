@@ -69,7 +69,7 @@ class Locale {
 				'tos'          => __( 'Terms of Service', 'ga_trans' ),
 				'privacy'      => __( 'Privacy Policy', 'ga_trans' ),
 				'facebook'     => __( 'Facebook', 'ga_trans' ),
-				'twitter'      => __( 'Twitter', 'ga_trans' ),
+				'twitter'      => __( 'X', 'ga_trans' ),
 				'instagram'    => __( 'Instagram', 'ga_trans' ),
 				'free_plugins' => __( 'Free Plugins', 'ga_trans' ),
 				'membership'   => __( 'Membership', 'ga_trans' ),
@@ -99,9 +99,7 @@ class Locale {
 			'tooltip'     => array(
 				'refresh' => __( 'Clear Beehive\'s local analytics cache and grab the latest data from Google.', 'ga_trans' ),
 			),
-			'placeholder' => array(
-				'tracking_id' => __( 'E.g: UA-XXXXXXXXX-X', 'ga_trans' ),
-			),
+			'placeholder' => array(),
 		);
 	}
 
@@ -300,7 +298,7 @@ class Locale {
 				'finishing_setup'        => __( 'Please wait a few moments while we set up your account. Note that data can take up to 24 hours to display.', 'ga_trans' ),
 				'welcome_network'        => __( 'Let\'s get started by connecting your Google Analytics account to get your tracking ID. This will enable statistics for your whole network and all subsites. Alternately, you can choose to enable network-wide tracking by adding a tracking ID manually below.', 'ga_trans' ),
 				/* translators: %s: Current user name. */
-				'welcome_single'         => sprintf( __( '%s, welcome to the hottest Google Analytics plugin for WordPress. Let\'s get started by connecting your Google Analytics account to feed your analytics data. If you only want to enable tracking without reports, you can paste your Measurement ID via the link blow.', 'ga_trans' ), General::get_user_name() ),
+				'welcome_single'         => sprintf( __( '%s, welcome to the hottest Google Analytics plugin for WordPress. Let\'s get started by connecting your Google Analytics account to feed your analytics data. If you only want to enable tracking without reports, you can paste your Measurement ID via the link below.', 'ga_trans' ), General::get_user_name() ),
 				'google_connect_success' => __( 'Your account was connected successfully! The next step is to choose your Analytics Data Stream to start feeding data.', 'ga_trans' ),
 				/* translators: %s: Link to get measurement id. */
 				'measurement_id'         => __( 'Paste your Google Analytics 4 Measurement ID in the field below to enable analytics tracking. You can get your Measurement ID <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
@@ -322,13 +320,16 @@ class Locale {
 			'label'       => array(
 				'connect_google'          => __( 'Connect with Google', 'ga_trans' ),
 				'choose_account'          => __( 'Choose your view (profile)', 'ga_trans' ),
-				'choose_stream'           => __( 'Choose your stream (profile)', 'ga_trans' ),
-				'auto_detect_id'          => __( 'Automatically detect tracking ID', 'ga_trans' ),
+				'choose_ga_account'       => __( 'Choose your account', 'ga_trans' ),
+				'choose_ga_property'      => __( 'Choose your property', 'ga_trans' ),
+				'choose_stream'           => __( 'Choose your stream', 'ga_trans' ),
 				'auto_detect_measurement' => __( 'Automatically detect Measurement ID', 'ga_trans' ),
-				'add_tracking_id'         => __( 'Add Tracking ID', 'ga_trans' ),
 				'add_measurement_id'      => __( 'Add Measurement ID', 'ga_trans' ),
 			),
 			'placeholder' => array(
+				'account_id'     => __( 'Select Account to load properties', 'ga_trans' ),
+				'property_id'    => __( 'Select Property to load streams', 'ga_trans' ),
+				'stream_id'      => __( 'Select Stream', 'ga_trans' ),
 				'no_website'     => __( 'No website information', 'ga_trans' ),
 				'select_website' => __( 'Select a website', 'ga_trans' ),
 			),
@@ -349,7 +350,6 @@ class Locale {
 			),
 			'error'       => array(),
 			'tooltip'     => array(
-				'tracking_id'    => __( 'A tracking ID is what connects your website to your Google Analytics account. Use \'Automatically detect tracking ID,\' and Beehive will find and set up your tracking code automatically.', 'ga_trans' ),
 				'measurement_id' => __( 'A tracking ID is what connects your website to your Google Analytics account. Use \'Automatically detect tracking ID,\' and Beehive will find and set up your tracking code automatically.', 'ga_trans' ),
 			),
 		);
@@ -395,7 +395,6 @@ class Locale {
 				'item_inactive'     => __( 'Inactive', 'ga_trans' ),
 				'gtm_variables'     => __( 'Variables', 'ga_trans' ),
 				'ga4'               => __( 'Google Analytics 4', 'ga_trans' ),
-				'ua'                => __( 'Universal Analytics', 'ga_trans' ),
 			),
 			'button' => array(
 				'finish_setup' => __( 'Finish Setup', 'ga_trans' ),
@@ -405,7 +404,7 @@ class Locale {
 			'desc'   => array(
 				'statistics_box' => __( 'View your websites full analytics report with Sessions, Users Pageviews, Average time and Bounce Rate.', 'ga_trans' ),
 				'gtm_box'        => __( 'Set up Google Tag Manager on your website and assign predefined and customizable variables to the data layer.', 'ga_trans' ),
-				'ga_box'         => __( 'Monitor Google Analytics 4 and Universal Analytics status.', 'ga_trans' ),
+				'ga_box'         => __( 'Monitor Google Analytics 4 status.', 'ga_trans' ),
 			),
 			'notice' => array(
 				'auth_required'         => __( 'You need to authenticate with your Google account to automatically get the tracking ID for this website and enable access to statistics, or you can add the tracking ID manually.', 'ga_trans' ),
@@ -414,32 +413,6 @@ class Locale {
 				/* translators: %s: Link to statistics page. */
 				'account_setup'         => __( 'Your account has been set up successfully. You can view the statistics <a href="%s">here</a>.', 'ga_trans' ),
 				'gtm_not_setup'         => __( 'Google Tag Manager has not been added to your website. Add your Container ID to finish setup.', 'ga_trans' ),
-				'ga4_not_setup'         => sprintf(
-				// translators: %s Link to configure GA4.
-					__( 'Google is dropping Universal Analytics Property soon. To ensure that all analytics features continue working without interruptions, please <a href="%s">configure the Analytics 4 Property</a> as soon as possible.', 'ga_trans' ),
-					Helper::settings_url( 'account', is_network_admin() )
-				),
-			),
-		);
-	}
-
-	/**
-	 * Get the localization vars for the tutorials page.
-	 *
-	 * This data will be only available in tutorials scripts.
-	 *
-	 * @since 3.3.7
-	 *
-	 * @return array
-	 */
-	public static function tutorials() {
-		return array(
-			'title' => array(
-				'tutorials'         => __( 'Tutorials', 'ga_trans' ),
-				'beehive_tutorials' => __( 'Beehive Tutorials', 'ga_trans' ),
-			),
-			'label' => array(
-				'view_all' => __( 'View all', 'ga_trans' ),
 			),
 		);
 	}
@@ -454,13 +427,13 @@ class Locale {
 	public static function welcome() {
 		return array(
 			'title'  => array(
-				'new_welcome_title' => __( 'Google is dropping UA soon', 'ga_trans' ),
+				'new_welcome_title' => '',
 			),
 			'desc'   => array(
-				'new_welcome_desc' => __( 'Google has announced that it will be dropping Universal Analytics in July 2023. We recommend setting up a Google Analytics 4 (GA4) stream for your website from our new GA4 settings section to continue tracking visits and receiving Google Analytics statistics without interruptions.', 'ga_trans' ),
+				'new_welcome_desc' => '',
 			),
 			'button' => array(
-				'setup_ga4' => __( 'Setup Analytics 4', 'ga_trans' ),
+				'setup_ga4' => '',
 			),
 		);
 	}

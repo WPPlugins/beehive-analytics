@@ -23,7 +23,7 @@ use Beehive\Google\Service\Analytics\CustomDataSources;
  * Typical usage is:
  *  <code>
  *   $analyticsService = new Google\Service\Analytics(...);
- *   $customDataSources = $analyticsService->customDataSources;
+ *   $customDataSources = $analyticsService->management_customDataSources;
  *  </code>
  */
 class ManagementCustomDataSources extends \Beehive\Google\Service\Resource
@@ -43,6 +43,7 @@ class ManagementCustomDataSources extends \Beehive\Google\Service\Resource
      * retrieve. Use this parameter as a pagination mechanism along with the max-
      * results parameter.
      * @return CustomDataSources
+     * @throws \Google\Service\Exception
      */
     public function listManagementCustomDataSources($accountId, $webPropertyId, $optParams = [])
     {

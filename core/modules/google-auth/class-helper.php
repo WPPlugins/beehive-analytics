@@ -276,7 +276,7 @@ class Helper extends Base {
 	public function set_token( $token = false, $network = false ) {
 		// Try to get from db if param is empty.
 		if ( empty( $token ) ) {
-			$token = beehive_analytics()->settings->get( 'access_token', 'google_login', $network );
+			$token = beehive_analytics()->settings->get( 'access_token', 'google_login', $network, '', false, false );
 		}
 
 		// Set only if not empty.

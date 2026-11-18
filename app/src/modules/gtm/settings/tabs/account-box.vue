@@ -121,7 +121,7 @@ export default {
 		isValid() {
 			let id = this.getOption('container', 'gtm', '')
 
-			return /^GTM-[A-Z0-9]{1,7}$/i.test(id) || !id
+			return /^GTM-[A-Z0-9]{1,8}$/i.test(id) || !id
 		},
 
 		/**

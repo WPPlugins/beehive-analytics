@@ -50,7 +50,7 @@ export default {
 		 */
 		account: {
 			get() {
-				return this.getOption('account_id', 'google', '')
+				return this.getOption('account_id', 'google', 0)
 			},
 			set(value) {
 				this.setOption('account_id', 'google', value)
@@ -65,7 +65,10 @@ export default {
 		 * @return {[]}
 		 */
 		getAccounts() {
-			let options = []
+			let options = [{
+				id: 0,
+				text: '- None -',
+			}]
 
 			// Loop and format profile data.
 			this.getProfiles.forEach((profile) => {

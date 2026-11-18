@@ -192,19 +192,6 @@ export function imageUrl(path) {
 }
 
 /**
- * Check if the tracking ID is in valid format.
- *
- * @param {string} id Tracking ID.
- *
- * @since 3.2.4
- *
- * @return {boolean}
- */
-export function isValidGAID(id) {
-	return /^ua-\d{4,9}-\d{1,4}$/i.test(id)
-}
-
-/**
  * Check if the tracking ID is in valid GA4 format.
  *
  * @param {string} id Tracking ID.
@@ -302,4 +289,37 @@ export function hasPermissionsAccess() {
  */
 export function hideDocLinks() {
 	return window.beehiveVars.whitelabel.hide_doc_link > 0
+}
+
+/**
+ * Resets the URL of the current page to the URL of the accounts page.
+ *
+ * This will fix https://incsub.atlassian.net/browse/BEE-377 error.
+ *
+ * @return {void}
+ */
+export function resetAccountPageUrl() {
+	window.history.replaceState(null, null, window.beehiveVars.urls.accounts)
+}
+
+/**
+ * Check if the current page is in network admin.
+ *
+ * @since 3.3.9
+ *
+ * @return {boolean}
+ */
+export function inNetworkAdmin() {
+	return window.beehiveVars.flags.in_network_admin === 1
+}
+
+/**
+ * Check if the current page is in subsite admin.
+ *
+ * @since 3.3.9
+ *
+ * @return {boolean}
+ */
+export function inSubsiteAdmin() {
+	return window.beehiveVars.flags.in_subsite_admin === 1
 }

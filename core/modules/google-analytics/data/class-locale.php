@@ -30,9 +30,9 @@ class Locale {
 	 *
 	 * This data will be available only in post stats scripts.
 	 *
+	 * @return array
 	 * @since 3.2.4
 	 *
-	 * @return array
 	 */
 	public static function post() {
 		return array(
@@ -72,9 +72,9 @@ class Locale {
 	 *
 	 * This data will be available only in dashboard widget script.
 	 *
+	 * @return array
 	 * @since 3.2.4
 	 *
-	 * @return array
 	 */
 	public static function dashboard_widget() {
 		return array(
@@ -130,9 +130,9 @@ class Locale {
 	/**
 	 * Get the localise vars specific to the GA admin pages.
 	 *
+	 * @return array
 	 * @since 3.2.4
 	 *
-	 * @return array
 	 */
 	public static function admin() {
 		return array(
@@ -140,11 +140,7 @@ class Locale {
 				/* translators: %s: Google support doc link. */
 				'privacy_policy'                => __( 'Note: Enabling this feature requires <a href="%s" target="_blank">updating your privacy policy</a>.', 'ga_trans' ),
 				/* translators: %s: Link to statistics page. */
-				'account_setup_both'            => __( 'Your Google account is now connected and analytics are being tracked. You can view this site\'s analytics on the <a href="%s">Statistics page</a>.', 'ga_trans' ),
-				/* translators: %s: Link to statistics page. */
-				'account_setup_tracking'        => __( 'Your Tracking ID is set up and being output in the %1$s section of your site\'s code. To view analytics in your <a href="%2$s">WordPress Dashboard</a>, connect the Google account you\'re tracking analytics for.', 'ga_trans' ),
-				/* translators: %s: Link to statistics page. */
-				'account_setup_login'           => __( 'Your Google account is now connected and you can view this site\'s analytics on the <a href="%s">Statistics page</a>. If you want to track analytics using Beehive, add your Tracking ID below to set up tracking.', 'ga_trans' ),
+				'account_setup_login'           => __( 'Your Google account is now connected and you can view this site\'s analytics on the <a href="%s">Statistics page</a>.', 'ga_trans' ),
 				'no_accounts'                   => sprintf( /* translators: %s: Google analytics signup link. */
 					__( 'You don\'t have any Google Analytics profile connected to your account. To get going, just <a href="%s" target="_blank">sign up for Google Analytics</a>.', 'ga_trans' ),
 					'https://analytics.google.com/analytics/web/'
@@ -155,12 +151,6 @@ class Locale {
 				),
 				/* translators: %s: Link to accounts page. */
 				'authentication_required'       => __( 'To choose your profile first you need to go to the <a href="%s">Authentication</a> page and connect your Google account.', 'ga_trans' ),
-				'invalid_tracking_id'           => sprintf( /* translators: %s: Google support docs link. */
-					__( 'Whoops, looks like that\'s an invalid tracking ID. Double check you have your <a href="%s" target="_blank">Google tracking ID</a> and try again.', 'ga_trans' ),
-					'https://support.google.com/analytics/answer/1032385?rd=1'
-				),
-				/* translators: %1$s: < and %2$s: >. */
-				'automatic_tracking_enabled'    => __( 'You\'ve selected to automatically detect the tracking ID in the Account settings. This tracking ID is being output in the %1$shead%2$s section of your pages.', 'ga_trans' ),
 				/* translators: %1$s: < and %2$s: >. */
 				'automatic_measurement_enabled' => __( 'You\'ve selected to automatically detect the measurement ID in the Account settings. This measurement ID is being output in the %1$shead%2$s section of your pages.', 'ga_trans' ),
 				'measurement_id'                => sprintf(
@@ -173,12 +163,17 @@ class Locale {
 					__( 'Whoops, looks like that\'s an invalid measurement ID. Double check you have your <a href="%s" target="_blank">Analytics 4 measurement ID</a> and try again.', 'ga_trans' ),
 					'https://support.google.com/analytics/answer/9539598?hl=en'
 				),
+				'invalid_propery_id'            => __( 'Please select a valid property.', 'ga_trans' ),
+				'invalid_stream_id'             => __( 'Please select a valid stream.', 'ga_trans' ),
 				/* translators: %s: Google API error message. */
 				'api_error'                     => __( 'Google API error: %s', 'ga_trans' ),
+				/* translators: %s: Link to doc. */
+				'limit_notice'                  => sprintf(
+					__( 'Multiple analytics accounts are linked to your Google account. To enhance your site\'s performance, we display the list of streams from a maximum of 25 accounts. <a href="%s" target="_blank">Learn more</a>', 'ga_trans' ),
+					'https://wpmudev.com/docs/wpmu-dev-plugins/beehive/#linking-multiple-analytics-account'
+				),
 			),
-			'error'       => array(
-				'tracking_id' => __( 'Please use a valid Google Analytics Tracking ID', 'ga_trans' ),
-			),
+			'error'       => array(),
 			'placeholder' => array(
 				'measurement_id' => __( 'E.g: G-XXXXXXXXXX', 'ga_trans' ),
 			),
@@ -195,11 +190,7 @@ class Locale {
 				'ip_anonymization_force_network' => __( 'Whole network tracking', 'ga_trans' ),
 				'ip_anonymization_force_subsite' => __( 'Force on sub-sites tracking', 'ga_trans' ),
 				'prosites_settings'              => __( 'Pro Site Permissions', 'ga_trans' ),
-				'analytics_profile'              => __( 'Universal Analytics Profile', 'ga_trans' ),
 				'analytics_4_profile'            => __( 'Analytics 4 Profile', 'ga_trans' ),
-				'network_tracking_id'            => __( 'Network Tracking ID', 'ga_trans' ),
-				'tracking_id'                    => __( 'Tracking ID', 'ga_trans' ),
-				'use_different_tracking'         => __( 'Use a different tracking ID', 'ga_trans' ),
 				'use_different_measurement'      => __( 'Use a different measurement ID', 'ga_trans' ),
 				'network_measurement_id'         => __( 'Network Measurement ID', 'ga_trans' ),
 				'measurement_id'                 => __( 'Measurement ID', 'ga_trans' ),
@@ -217,19 +208,10 @@ class Locale {
 				/* translators: %s: Google support docs link. */
 				'ip_anonymization'         => __( 'When enabled, visitor IP address will be <a href="%s" target="_blank">anonymized</a>.', 'ga_trans' ),
 				'prosites_settings'        => __( 'We see you have Pro Sites active. Choose which levels you want to access analytics.', 'ga_trans' ),
-				'account'                  => __( 'Connect and authenticate your Google Analytics account to view analytics data on Beehive\'s Dashboard. If you only want to connect your site to Google Analytics without displaying the analytics data on Beehive\'s dashboard, add the Measurement ID or Tracking ID in the corresponding fields.', 'ga_trans' ),
-				'analytics_profile'        => __( 'Authenticate with Google to connect your Universal Analytics profile and begin feeding analytics to your WordPress Dashboard.', 'ga_trans' ),
+				'account'                  => __( 'Connect and authenticate your Google Analytics account to view analytics data on Beehive\'s Dashboard. If you only want to connect your site to Google Analytics without displaying the analytics data on Beehive\'s dashboard, add the Measurement ID in the corresponding field.', 'ga_trans' ),
 				'analytics_4_profile'      => __( 'Authenticate with Google to connect your Google Analytics 4 profile and begin feeding analytics to your WordPress Dashboard.', 'ga_trans' ),
 				// translators: %s Google account setup link.
 				'account_not_here'         => sprintf( __( 'Site not here? Try logging into another <a href="%s">Google account</a>', 'ga_trans' ), Template::accounts_url() ),
-				'network_tracking'         => __( 'Copy and paste your Google Universal Analytics tracking ID to add it to your website. Note: This tracking code will track your whole network. To track subsites, you need to add the tracking code separately for each one.', 'ga_trans' ),
-				'tracking_statistics'      => __( 'Copy and paste your Google Universal Analytics tracking ID to add it to your website. Note: Universal Analytics refers to the previous generation of Analytics.', 'ga_trans' ),
-				'tracking_id_help'         => sprintf(
-				/* translators: %s: Google support docs link. */
-					__( 'Having trouble finding your tracking code? You can grab it <a href="%s" target="_blank">here</a>.', 'ga_trans' ),
-					'https://support.google.com/analytics/answer/1032385?rd=1'
-				),
-				'tracking_id_inherited'    => __( 'Note: Currently your statistics are provided from network wide tracking code. You can increase stats accuracy by logging in and configuring your own profile.', 'ga_trans' ),
 				'measurement_id_inherited' => __( 'Note: Currently your statistics are provided from network wide measurement ID. You can increase stats accuracy by logging in and configuring your own stream.', 'ga_trans' ),
 				'measurement_id'           => __( 'Copy and paste your Google Analytics ID to add it to your website. Note: The new Google Analytics 4 is now the default experience for all new properties.', 'ga_trans' ),
 				'network_measurement_id'   => __( 'Copy and paste your Google Analytics ID to add it to your website. Note: This measurement ID will track your whole network. To track subsites, you need to add the Measurement ID separately for each one.', 'ga_trans' ),
@@ -244,9 +226,9 @@ class Locale {
 	 *
 	 * This data will be available only in statistics pages script.
 	 *
+	 * @return array
 	 * @since 3.3.7
 	 *
-	 * @return array
 	 */
 	public static function statistics() {
 		return array(

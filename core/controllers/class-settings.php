@@ -35,6 +35,20 @@ class Settings extends Base {
 	private $setting_key = 'beehive_settings';
 
 	/**
+	 * Settings to mask.
+	 *
+	 * Key as key and group as value.
+	 * Array values are not supported.
+	 *
+	 * @since 3.4.5
+	 *
+	 * @var string
+	 */
+	private $masked_settings = array(
+		'access_token' => 'google_login',
+	);
+
+	/**
 	 * Default network settings array.
 	 *
 	 * @since 3.2.0
@@ -69,28 +83,26 @@ class Settings extends Base {
 		),
 		'reports'      => array(), // Selected report permissions.
 		'google'       => array(
-			'client_id'       => '', // Google client id entered by user.
-			'client_secret'   => '', // Google client secret entered by user.
-			'api_key'         => '', // Google API key (unused).
-			'account_id'      => '', // UA account.
-			'stream'          => '', // GA4 stream.
-			'auto_track'      => true, // Check if automatic tracking code detection is enabled for UA.
-			'auto_track_ga4'  => true, // Check if automatic tracking code detection is enabled for GA4.
-			'statistics_type' => 'ga4', // Analytics statistics type (ua or ga4).
+			'client_id'      => '', // Google client id entered by user.
+			'client_secret'  => '', // Google client secret entered by user.
+			'api_key'        => '', // Google API key (unused).
+			'account_id'     => '', // UA account.
+			'stream'         => '', // GA4 stream.
+			'auto_track_ga4' => true, // Check if automatic tracking code detection is enabled for GA4.
 		),
 		'google_login' => array(
-			'client_id'     => '', // The client id used to login.
-			'client_secret' => '', // The client secret used to login.
-			'access_token'  => '', // The access token for the auth.
-			'logged_in'     => '', // Login flag.
-			'method'        => 'connect', // connect or api.
-			'name'          => '', // Logged in user's name.
-			'email'         => '', // Logged in user's email.
-			'photo'         => '', // Logged in user's photo.
+			'client_id'      => '', // The client id used to login.
+			'client_secret'  => '', // The client secret used to login.
+			'access_token'   => '', // The access token for the auth.
+			'logged_in'      => '', // Login flag.
+			'method'         => 'connect', // connect or api.
+			'name'           => '', // Logged in user's name.
+			'email'          => '', // Logged in user's email.
+			'photo'          => '', // Logged in user's photo.
+			'accounts_count' => 0, // Whether accounts limit reached.
 		),
 		'misc'         => array(
 			'onboarding_done' => false, // Flag to check if onboarding is dismissed/done.
-			'auto_track'      => false, // Auto tracking code collected from selected profile.
 			'auto_track_ga4'  => false, // Auto tracking code collected from selected profile.
 			'show_welcome'    => false, // To show welcome modal.
 			'hide_tutorials'  => false, // To show tutorials.
@@ -149,7 +161,7 @@ class Settings extends Base {
 	 */
 	public function init( $network = false ) {
 		// Get network options.
-		$options = $this->get_options( false, $network, true );
+		$options = $this->get_options( false, $network, true, false );
 
 		// Set setting value.
 		$network ? $this->network_settings = $options : $this->settings = $options;
@@ -183,6 +195,8 @@ class Settings extends Base {
 		$settings = $this->default_settings;
 
 		if ( $network ) {
+			$settings['permissions']['roles']          = array( 'super_admin' );
+			$settings['permissions']['settings_roles'] = array( 'super_admin' );
 			/**
 			 * Filter to modify default network settings array.
 			 *
@@ -203,6 +217,9 @@ class Settings extends Base {
 				unset( $settings['data']['data'] );
 				unset( $settings['data']['settings'] );
 			}
+
+			$settings['permissions']['roles']          = array( 'administrator' );
+			$settings['permissions']['settings_roles'] = array( 'administrator' );
 
 			/**
 			 * Filter to modify default settings array.
@@ -226,12 +243,13 @@ class Settings extends Base {
 	 * @since 3.2.4
 	 *
 	 * @param bool $network Is network level?.
+	 * @param bool $mask    Should mask?.
 	 *
 	 * @return array
 	 */
-	public function get_settings_with_default( $network = false ) {
+	public function get_settings_with_default( $network = false, $mask = true ) {
 		// Get the settings.
-		$settings = $this->get_options( false, $network );
+		$settings = $this->get_options( false, $network, false, $mask );
 
 		// Default values.
 		$default = $this->default_settings( $network );
@@ -250,7 +268,7 @@ class Settings extends Base {
 		}
 
 		// Get all roles.
-		$roles = Permission::get_roles( false );
+		$roles = Permission::get_roles();
 
 		// Report items.
 		$items = Views\Admin::instance()->report_items();
@@ -274,9 +292,8 @@ class Settings extends Base {
 		 *
 		 * @since 3.2.4
 		 *
-		 * @param bool  $network  Network flag.
-		 *
 		 * @param array $settings Settings data.
+		 * @param bool  $network  Network flag.
 		 */
 		return apply_filters( 'beehive_get_settings_with_default', $settings, $network );
 	}
@@ -291,17 +308,18 @@ class Settings extends Base {
 	 * @param bool   $network Should check network wide?.
 	 * @param mixed  $default Default value.
 	 * @param bool   $force   Should force from db?.
+	 * @param bool   $mask    Should mask?.
 	 *
 	 * @return mixed
 	 */
-	public function get( $key, $group, $network = false, $default = false, $force = false ) {
+	public function get( $key, $group, $network = false, $default = false, $force = false, $mask = true ) {
 		// We need key and group.
 		if ( empty( $key ) || empty( $group ) ) {
 			return $default;
 		}
 
 		// Get group values.
-		$options = $this->get_options( $group, $network, $force );
+		$options = $this->get_options( $group, $network, $force, $mask );
 
 		return isset( $options[ $key ] ) ? $options[ $key ] : $default;
 	}
@@ -314,10 +332,11 @@ class Settings extends Base {
 	 * @param bool $group   Setting group.
 	 * @param bool $network Should check network wide?.
 	 * @param bool $force   Should force from db?.
+	 * @param bool $mask    Should mask?.
 	 *
 	 * @return mixed
 	 */
-	public function get_options( $group = false, $network = false, $force = false ) {
+	public function get_options( $group = false, $network = false, $force = false, $mask = true ) {
 		if ( $force ) {
 			// Get option from WP.
 			$options = $network ? get_site_option( $this->setting_key, array() ) : get_option( $this->setting_key, array() );
@@ -327,52 +346,19 @@ class Settings extends Base {
 		}
 
 		/**
-		 * Filter hook to filter all settings.
-		 *
-		 * Keeping this for backward compatibility.
-		 *
-		 * @deprecated 3.2.0
-		 *
-		 * @param bool   $network
-		 * @param string $setting
-		 *
-		 * @param array  $settings
-		 */
-		$options = apply_filters_deprecated(
-			'ga_get_options',
-			array( $options, $network, $this->setting_key ),
-			'3.2.0',
-			'beehive_get_options'
-		);
-
-		/**
 		 * Filter to modify settings values before returning.
 		 *
 		 * @since 1.0.0
 		 *
-		 * @param bool  $network Network flag.
-		 *
 		 * @param array $options Option values.
+		 * @param bool  $network Network flag.
 		 */
-		$options = apply_filters( 'beehive_get_options', $options, $network );
+		$options = apply_filters( 'beehive_get_options', $options, $network, $mask );
 
-		/**
-		 * Action hook to perform after settings are retrieved.
-		 *
-		 * Keeping this for backward compatibility.
-		 *
-		 * @deprecated 3.2.0
-		 *
-		 * @param bool   $network
-		 * @param string $setting
-		 *
-		 * @param array  $settings
-		 */
-		do_action_deprecated(
-			'ga_plus_before_return_options',
-			array( $options, $network, $this->setting_key ),
-			'3.2.0'
-		);
+		// Mask required data.
+		if ( $mask ) {
+			$options = $this->mask_data( $options );
+		}
 
 		// If group is not given, return all values.
 		if ( empty( $group ) ) {
@@ -401,7 +387,7 @@ class Settings extends Base {
 		}
 
 		// Get all values first.
-		$options = $this->get_options( false, $network, true );
+		$options = $this->get_options( false, $network, true, false );
 
 		/**
 		 * Filter to modify settings a value before updating.
@@ -437,7 +423,7 @@ class Settings extends Base {
 		}
 
 		// Get all values first.
-		$options = $this->get_options( false, $network, true );
+		$options = $this->get_options( false, $network, true, false );
 
 		/**
 		 * Filter to modify a settings group values before updating.
@@ -480,7 +466,7 @@ class Settings extends Base {
 		$values = apply_filters( 'beehive_update_options', $values );
 
 		// Get old values.
-		$options = $this->get_options( false, $network, true );
+		$options = $this->get_options( false, $network, true, false );
 
 		// Format reports.
 		$values = $this->format_reports( $values );
@@ -489,6 +475,9 @@ class Settings extends Base {
 		if ( $options === $values ) {
 			return true;
 		}
+
+		// Unmask if required.
+		$values = $this->maybe_unmask_data( $values, $network );
 
 		// Update options.
 		(bool) $network ? update_site_option( $this->setting_key, $values ) : update_option( $this->setting_key, $values );
@@ -501,10 +490,9 @@ class Settings extends Base {
 		 *
 		 * @since 3.2.0
 		 *
+		 * @param array $options Old values.
 		 * @param array $values  New values.
 		 * @param bool  $network Network flag.
-		 *
-		 * @param array $options Old values.
 		 */
 		do_action( 'beehive_settings_update', $options, $values, $network );
 
@@ -588,7 +576,7 @@ class Settings extends Base {
 			// Now process the parent.
 			if ( isset( $child['name'] ) && in_array( $child['name'], $items, true ) ) {
 				// Increase the selected children count.
-				$selected_count ++;
+				++$selected_count;
 			}
 		}
 
@@ -635,12 +623,67 @@ class Settings extends Base {
 		 *
 		 * @since 3.3.5
 		 *
-		 * @param bool $network Network flag.
-		 *
 		 * @param bool $success Success?.
+		 * @param bool $network Network flag.
 		 */
 		do_action( 'beehive_after_settings_reset', $success, $network );
 
 		return $success;
+	}
+
+	/**
+	 * Make sure we don't expose sensitive data.
+	 *
+	 * @since 3.4.5
+	 *
+	 * @param array $data Data.
+	 *
+	 * @return array
+	 */
+	private function mask_data( $data ) {
+		foreach ( $this->masked_settings as $key => $group ) {
+			// Mask item.
+			if ( isset( $data[ $group ] ) ) {
+				$data[ $group ][ $key ] = '****';
+			}
+		}
+
+		/**
+		 * Filter to perform additional masking for settings.
+		 *
+		 * @since 3.4.5
+		 *
+		 * @param array $data Data.
+		 */
+		return apply_filters( 'beehive_settings_mask_data', $data );
+	}
+
+	/**
+	 * Make sure we add masked data back before update.
+	 *
+	 * @since 3.4.5
+	 *
+	 * @param array $data    Settings data.
+	 * @param bool  $network Network flag.
+	 *
+	 * @return array
+	 */
+	private function maybe_unmask_data( array $data, $network = false ) {
+		foreach ( $this->masked_settings as $key => $group ) {
+			// Add item back.
+			if ( isset( $data[ $group ][ $key ] ) && '****' === $data[ $group ][ $key ] ) {
+				$data[ $group ][ $key ] = $this->get( $key, $group, $network, false, false, false );
+			}
+		}
+
+		/**
+		 * Filter to perform additional unmasking for settings.
+		 *
+		 * @since 3.2.4
+		 *
+		 * @param array $data    Data.
+		 * @param bool  $network Network flag.
+		 */
+		return apply_filters( 'beehive_settings_unmask_data', $data, $network );
 	}
 }

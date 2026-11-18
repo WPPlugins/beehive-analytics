@@ -28,7 +28,7 @@ export default {
 			required: true,
 		},
 		value: {
-			type: String | Array,
+			type: String | Number | Array,
 			required: true,
 		},
 		isSmall: {

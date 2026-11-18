@@ -11,7 +11,6 @@
 			<table class="sui-table beehive-outside-table">
 				<tbody>
 				<config-row :label="$i18n.label.ga4" :status="getGA4Status"/>
-				<config-row :label="$i18n.label.ua" :status="getUAStatus"/>
 				</tbody>
 				<tfoot>
 				<tr>
@@ -51,24 +50,6 @@ export default {
 		 */
 		isConnected() {
 			return this.$store.state.helpers.google.logged_in
-		},
-
-		/**
-		 * Get UA account status.
-		 *
-		 * @since 3.4.0
-		 *
-		 * @returns {string}
-		 */
-		getUAStatus() {
-			// Check if account setup.
-			let setup  = !!this.getOption('account_id', 'google')
-			// If logged in but account is not setup.
-			if ( this.isConnected && ! setup ) {
-				return 'error'
-			} else {
-				return setup ? 'active' : 'inactive'
-			}
 		},
 
 		/**

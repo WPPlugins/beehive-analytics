@@ -34,14 +34,6 @@
 					<i class="sui-icon-wrench-tool" aria-hidden="true"></i>
 					{{ $i18n.label.configure_account }}
 				</a>
-
-				<a
-					role="button"
-					class="sui-button sui-button-ghost"
-					:href="$vars.urls.ga_account"
-				>
-					{{ $i18n.label.add_tracking_id }}
-				</a>
 			</fragment>
 
 			<sui-notice v-else-if="isEmpty" type="info">
@@ -91,7 +83,7 @@ export default {
 		 * @returns {boolean}
 		 */
 		canGetStats() {
-			return this.$moduleVars.can_get_stats || this.isConnected
+			return this.$store.state.helpers.canGetStats || this.isConnected
 		},
 
 		/**

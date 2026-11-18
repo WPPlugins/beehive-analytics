@@ -223,7 +223,7 @@ class Actions extends Base {
 		// Only if valid.
 		if ( isset( $fields[ $type ] ) ) {
 			// Get all values first.
-			$options = beehive_analytics()->settings->get_options( $type, $network );
+			$options = beehive_analytics()->settings->get_options( $type, $network, false, false );
 
 			// Loop through each items.
 			foreach ( $fields[ $type ] as $key => $value ) {

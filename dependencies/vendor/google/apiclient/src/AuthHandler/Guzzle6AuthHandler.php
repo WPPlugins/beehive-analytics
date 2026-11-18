@@ -3,8 +3,8 @@
 namespace Beehive\Google\AuthHandler;
 
 use Beehive\Google\Auth\CredentialsLoader;
-use Beehive\Google\Auth\HttpHandler\HttpHandlerFactory;
 use Beehive\Google\Auth\FetchAuthTokenCache;
+use Beehive\Google\Auth\HttpHandler\HttpHandlerFactory;
 use Beehive\Google\Auth\Middleware\AuthTokenMiddleware;
 use Beehive\Google\Auth\Middleware\ScopedAccessTokenMiddleware;
 use Beehive\Google\Auth\Middleware\SimpleMiddleware;
@@ -12,8 +12,8 @@ use Beehive\GuzzleHttp\Client;
 use Beehive\GuzzleHttp\ClientInterface;
 use Beehive\Psr\Cache\CacheItemPoolInterface;
 /**
-* This supports Guzzle 6
-*/
+ * This supports Guzzle 6
+ */
 class Guzzle6AuthHandler
 {
     protected $cache;
@@ -71,6 +71,6 @@ class Guzzle6AuthHandler
     }
     private function createAuthHttp(ClientInterface $http)
     {
-        return new Client(['base_uri' => $http->getConfig('base_uri'), 'http_errors' => \true, 'verify' => $http->getConfig('verify'), 'proxy' => $http->getConfig('proxy')]);
+        return new Client(['http_errors' => \true] + $http->getConfig());
     }
 }

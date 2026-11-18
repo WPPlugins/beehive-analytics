@@ -24,7 +24,7 @@ use Beehive\Google\Service\Analytics\HashClientIdResponse;
  * Typical usage is:
  *  <code>
  *   $analyticsService = new Google\Service\Analytics(...);
- *   $clientId = $analyticsService->clientId;
+ *   $clientId = $analyticsService->management_clientId;
  *  </code>
  */
 class ManagementClientId extends \Beehive\Google\Service\Resource
@@ -35,6 +35,7 @@ class ManagementClientId extends \Beehive\Google\Service\Resource
      * @param HashClientIdRequest $postBody
      * @param array $optParams Optional parameters.
      * @return HashClientIdResponse
+     * @throws \Google\Service\Exception
      */
     public function hashClientId(HashClientIdRequest $postBody, $optParams = [])
     {

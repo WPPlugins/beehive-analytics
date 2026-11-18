@@ -18,9 +18,9 @@
 namespace Beehive\Google\Task;
 
 use Beehive\Composer\Script\Event;
+use InvalidArgumentException;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
-use InvalidArgumentException;
 class Composer
 {
     /**

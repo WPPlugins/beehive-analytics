@@ -56,30 +56,13 @@ class Tracking extends Base {
 	 */
 	public function tracking() {
 		/**
-		 * Filter hook to disable auto loading of tracking.
-		 *
-		 * Will be removed from 3.4.0
-		 *
-		 * @param bool $load_tracking Should load?.
-		 *
-		 * @deprecated 3.3.3
-		 * @since      3.2.0
-		 */
-		$load_tracking = apply_filters_deprecated(
-			'beehive_google_load_tracking',
-			array( true ),
-			'3.3.3',
-			'beehive_google_enable_tracking'
-		);
-
-		/**
 		 * Filter hook to disable the tracking script completely.
 		 *
 		 * @param bool $enabled Should enable?.
 		 *
 		 * @since 3.2.0
 		 */
-		$enable = apply_filters( 'beehive_google_enable_tracking', $load_tracking );
+		$enable = apply_filters( 'beehive_google_enable_tracking', true );
 
 		// No need to continue on ajax and preview mode.
 		if ( ! $enable || is_preview() || wp_doing_ajax() ) {
@@ -88,23 +71,13 @@ class Tracking extends Base {
 
 		$items = array();
 
-		// Get single site tracking and measurement IDs.
-		$tracking    = $this->get_tracking_id();
+		// Get single site measurement IDs.
 		$measurement = $this->get_measurement_id();
 		$anonymize   = $this->get_anonymize_ip();
 		$advertising = $this->get_advertising();
 
 		// Network admin tracking does not require subsite tracking code.
 		if ( ( ! $this->is_network() || ! is_admin() ) && $this->is_enabled() ) {
-			// Universal analytics ID.
-			if ( ! empty( $tracking ) ) {
-				$items[ $tracking ] = array(
-					'id'          => $tracking,
-					'anonymize'   => $anonymize,
-					'advertising' => $advertising,
-				);
-			}
-
 			// GA4 measurement id.
 			if ( ! empty( $measurement ) ) {
 				$items[ $measurement ] = array(
@@ -117,20 +90,10 @@ class Tracking extends Base {
 
 		// On multisite site.
 		if ( General::is_networkwide() && $this->is_enabled( true ) ) {
-			// Get network tracking and measurement ids.
-			$network_tracking    = $this->get_tracking_id( true );
+			// Get network measurement ids.
 			$network_measurement = $this->get_measurement_id( true );
 			$network_anonymize   = $this->get_anonymize_ip( true );
 			$network_advertising = $this->get_advertising( true );
-
-			// Output only if it's different than subsite.
-			if ( ! empty( $network_tracking ) && $tracking !== $network_tracking ) {
-				$items[ $network_tracking ] = array(
-					'id'          => $network_tracking,
-					'anonymize'   => $network_anonymize,
-					'advertising' => $network_advertising,
-				);
-			}
 
 			// Output only if it's different than subsite.
 			if ( ! empty( $network_measurement ) && $measurement !== $network_measurement ) {
@@ -184,8 +147,7 @@ class Tracking extends Base {
 	 *
 	 * Both network tracking code and single site tracking
 	 * code will be rendered if multisite.
-	 * To support GA4, we need to render both universal analytics
-	 * and measurement IDs.
+	 * To support GA4, we need to render measurement IDs.
 	 *
 	 * @param array $items Tracking data.
 	 *
@@ -223,13 +185,8 @@ class Tracking extends Base {
 
 		// Get the first ID.
 		$first_key = array_keys( $items )[0];
-
 		?>
-		<?php if ( beehive_analytics()->is_pro() ) : ?>
-			<!-- Google Analytics tracking code output by Beehive Analytics Pro -->
-		<?php else : ?>
-			<!-- Google Analytics tracking code output by Beehive Analytics -->
-		<?php endif; ?>
+		<!-- Google Analytics tracking code output by <?php echo esc_html( $comment_text ?? 'Beehive Analytics' ); ?> -->
 		<?php // phpcs:ignore ?>
 		<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo esc_attr( $first_key ); ?>&l=<?php echo esc_attr( $data_layer ); ?>"></script>
 		<script>
@@ -242,36 +199,6 @@ class Tracking extends Base {
 			foreach ( $items as $id => $options ) :
 				$this->tracking_config_output( $id, $options, $function ); // Output each IDs.
 			endforeach;
-
-			/**
-			 * Action hook to add something in GA single tracking.
-			 *
-			 * Will be removed from 3.4.0
-			 *
-			 * @deprecated 3.3.3
-			 * @since      3.2.0
-			 */
-			do_action_deprecated(
-				'beehive_google_tracking_vars',
-				array(),
-				'3.3.3',
-				'beehive_google_after_tracking_config_item_output'
-			);
-
-			/**
-			 * Action hook to add something in GA network tracking.
-			 *
-			 * Will be removed from 3.4.0
-			 *
-			 * @deprecated 3.3.3
-			 * @since      3.2.0
-			 */
-			do_action_deprecated(
-				'beehive_google_network_tracking_vars',
-				array(),
-				'3.3.3',
-				'beehive_google_after_tracking_config_item_output'
-			);
 
 			/**
 			 * Action hook to add script at the end of gtag.js script.
@@ -325,40 +252,6 @@ class Tracking extends Base {
 	}
 
 	/**
-	 * Get Google Analytics tracking ID.
-	 *
-	 * Previous to Google Analytics 4, we have universal
-	 * tracking ID to track visits.
-	 *
-	 * @param bool $network Network flag.
-	 *
-	 * @since 3.3.3
-	 *
-	 * @return string
-	 */
-	private function get_tracking_id( $network = false ) {
-		// Get tracking code options.
-		$tracking      = beehive_analytics()->settings->get( 'code', 'tracking', $network );
-		$auto_tracking = beehive_analytics()->settings->get( 'auto_track', 'google', $network );
-		$auto_code     = beehive_analytics()->settings->get( 'auto_track', 'misc', $network );
-
-		// User auto-tracking single code.
-		if ( ! empty( $auto_tracking ) && ! empty( $auto_code ) ) {
-			$tracking = $auto_code;
-		}
-
-		/**
-		 * Filter to modify tracking ID for GA.
-		 *
-		 * @param string $measurement Measurement ID.
-		 * @param bool   $network     Network flag.
-		 *
-		 * @since 3.3.3
-		 */
-		return apply_filters( 'beehive_google_tracking_get_tracking_id', $tracking, $network );
-	}
-
-	/**
 	 * Get Google Analytics 4 measurement ID.
 	 *
 	 * @param bool $network Network flag.
@@ -368,8 +261,15 @@ class Tracking extends Base {
 	 * @return string
 	 */
 	private function get_measurement_id( $network = false ) {
-		// Get GA4 measurement ID.
-		$measurement = beehive_analytics()->settings->get( 'measurement', 'tracking', $network );
+		// Get GA4 measurement ID options.
+		$measurement         = beehive_analytics()->settings->get( 'measurement', 'tracking', $network );
+		$auto_measurement    = beehive_analytics()->settings->get( 'auto_track_ga4', 'google', $network );
+		$auto_measurement_id = beehive_analytics()->settings->get( 'auto_track_ga4', 'misc', $network );
+
+		// User auto measurement ID.
+		if ( ! empty( $auto_measurement ) && ! empty( $auto_measurement_id ) ) {
+			$measurement = $auto_measurement_id;
+		}
 
 		/**
 		 * Filter to modify measurement ID for GA.

@@ -17,23 +17,24 @@
  */
 namespace Beehive\Google\AccessToken;
 
-use Beehive\Firebase\JWT\ExpiredException as ExpiredExceptionV3;
-use Beehive\Firebase\JWT\SignatureInvalidException;
-use Beehive\GuzzleHttp\Client;
-use Beehive\GuzzleHttp\ClientInterface;
-use Beehive\phpseclib3\Crypt\PublicKeyLoader;
-use Beehive\phpseclib3\Crypt\RSA\PublicKey;
-use Beehive\Psr\Cache\CacheItemPoolInterface;
-use Beehive\Google\Auth\Cache\MemoryCacheItemPool;
-use Beehive\Google\Exception as GoogleException;
-use Beehive\Stash\Driver\FileSystem;
-use Beehive\Stash\Pool;
 use DateTime;
 use DomainException;
 use Exception;
 use Beehive\ExpiredException;
-// Firebase v2
+use Beehive\Firebase\JWT\ExpiredException as ExpiredExceptionV3;
+use Beehive\Firebase\JWT\JWT;
+use Beehive\Firebase\JWT\Key;
+use Beehive\Firebase\JWT\SignatureInvalidException;
+use Beehive\Google\Auth\Cache\MemoryCacheItemPool;
+use Beehive\Google\Exception as GoogleException;
+use Beehive\GuzzleHttp\Client;
+use Beehive\GuzzleHttp\ClientInterface;
+use InvalidArgumentException;
 use LogicException;
+use Beehive\phpseclib3\Crypt\AES;
+use Beehive\phpseclib3\Crypt\PublicKeyLoader;
+use Beehive\phpseclib3\Math\BigInteger;
+use Beehive\Psr\Cache\CacheItemPoolInterface;
 /**
  * Wrapper around Google Access Tokens which provides convenience functions
  *
@@ -51,6 +52,10 @@ class Verify
      * @var CacheItemPoolInterface cache class
      */
     private $cache;
+    /**
+     * @var \Firebase\JWT\JWT
+     */
+    public $jwt;
     /**
      * Instantiates the class, but does not initiate the login flow, leaving it
      * to the discretion of the caller.
@@ -75,7 +80,7 @@ class Verify
      *
      * @param string $idToken the ID token in JWT format
      * @param string $audience Optional. The audience to verify against JWt "aud"
-     * @return array the token payload, if successful
+     * @return array|false the token payload, if successful
      */
     public function verifyIdToken($idToken, $audience = null)
     {
@@ -88,7 +93,15 @@ class Verify
         $certs = $this->getFederatedSignOnCerts();
         foreach ($certs as $cert) {
             try {
-                $payload = $this->jwt->decode($idToken, $this->getPublicKey($cert), array('RS256'));
+                $args = [$idToken];
+                $publicKey = $this->getPublicKey($cert);
+                if (\class_exists(Key::class)) {
+                    $args[] = new Key($publicKey, 'RS256');
+                } else {
+                    $args[] = $publicKey;
+                    $args[] = ['RS256'];
+                }
+                $payload = \call_user_func_array([$this->jwt, 'decode'], $args);
                 if (\property_exists($payload, 'aud')) {
                     if ($audience && $payload->aud != $audience) {
                         return \false;
@@ -96,12 +109,13 @@ class Verify
                 }
                 // support HTTP and HTTPS issuers
                 // @see https://developers.google.com/identity/sign-in/web/backend-auth
-                $issuers = array(self::OAUTH2_ISSUER, self::OAUTH2_ISSUER_HTTPS);
+                $issuers = [self::OAUTH2_ISSUER, self::OAUTH2_ISSUER_HTTPS];
                 if (!isset($payload->iss) || !\in_array($payload->iss, $issuers)) {
                     return \false;
                 }
                 return (array) $payload;
             } catch (ExpiredException $e) {
+                // @phpstan-ignore-line
                 return \false;
             } catch (ExpiredExceptionV3 $e) {
                 return \false;
@@ -120,7 +134,7 @@ class Verify
     /**
      * Retrieve and cache a certificates file.
      *
-     * @param $url string location
+     * @param string $url location
      * @throws \Google\Exception
      * @return array certificates
      */
@@ -133,6 +147,7 @@ class Verify
             }
             return \json_decode($file, \true);
         }
+        // @phpstan-ignore-next-line
         $response = $this->http->get($url);
         if ($response->getStatusCode() == 200) {
             return \json_decode((string) $response->getBody(), \true);
@@ -164,65 +179,21 @@ class Verify
     }
     private function getJwtService()
     {
-        $jwtClass = 'JWT';
-        if (\class_exists('Beehive\\Firebase\\JWT\\JWT')) {
-            $jwtClass = 'Beehive\\Firebase\\JWT\\JWT';
-        }
-        if (\property_exists($jwtClass, 'leeway') && $jwtClass::$leeway < 1) {
+        $jwt = new JWT();
+        if ($jwt::$leeway < 1) {
             // Ensures JWT leeway is at least 1
             // @see https://github.com/google/google-api-php-client/issues/827
-            $jwtClass::$leeway = 1;
+            $jwt::$leeway = 1;
         }
-        return new $jwtClass();
+        return $jwt;
     }
     private function getPublicKey($cert)
     {
-        $bigIntClass = $this->getBigIntClass();
-        $modulus = new $bigIntClass($this->jwt->urlsafeB64Decode($cert['n']), 256);
-        $exponent = new $bigIntClass($this->jwt->urlsafeB64Decode($cert['e']), 256);
-        $component = array('n' => $modulus, 'e' => $exponent);
-        if (\class_exists('Beehive\\phpseclib3\\Crypt\\RSA\\PublicKey')) {
-            /** @var PublicKey $loader */
-            $loader = PublicKeyLoader::load($component);
-            return $loader->toString('PKCS8');
-        }
-        $rsaClass = $this->getRsaClass();
-        $rsa = new $rsaClass();
-        $rsa->loadKey($component);
-        return $rsa->getPublicKey();
-    }
-    private function getRsaClass()
-    {
-        if (\class_exists('Beehive\\phpseclib3\\Crypt\\RSA')) {
-            return 'Beehive\\phpseclib3\\Crypt\\RSA';
-        }
-        if (\class_exists('Beehive\\phpseclib\\Crypt\\RSA')) {
-            return 'Beehive\\phpseclib\\Crypt\\RSA';
-        }
-        return 'Crypt_RSA';
-    }
-    private function getBigIntClass()
-    {
-        if (\class_exists('Beehive\\phpseclib3\\Math\\BigInteger')) {
-            return 'Beehive\\phpseclib3\\Math\\BigInteger';
-        }
-        if (\class_exists('Beehive\\phpseclib\\Math\\BigInteger')) {
-            return 'Beehive\\phpseclib\\Math\\BigInteger';
-        }
-        return 'Math_BigInteger';
-    }
-    private function getOpenSslConstant()
-    {
-        if (\class_exists('Beehive\\phpseclib3\\Crypt\\AES')) {
-            return 'phpseclib3\\Crypt\\AES::ENGINE_OPENSSL';
-        }
-        if (\class_exists('Beehive\\phpseclib\\Crypt\\RSA')) {
-            return 'phpseclib\\Crypt\\RSA::MODE_OPENSSL';
-        }
-        if (\class_exists('Beehive\\Crypt_RSA')) {
-            return 'CRYPT_RSA_MODE_OPENSSL';
-        }
-        throw new Exception('Cannot find RSA class');
+        $modulus = new BigInteger($this->jwt->urlsafeB64Decode($cert['n']), 256);
+        $exponent = new BigInteger($this->jwt->urlsafeB64Decode($cert['e']), 256);
+        $component = ['n' => $modulus, 'e' => $exponent];
+        $loader = PublicKeyLoader::load($component);
+        return $loader->toString('PKCS8');
     }
     /**
      * phpseclib calls "phpinfo" by default, which requires special
@@ -239,7 +210,7 @@ class Verify
                 \define('MATH_BIGINTEGER_OPENSSL_ENABLED', \true);
             }
             if (!\defined('CRYPT_RSA_MODE')) {
-                \define('CRYPT_RSA_MODE', \constant($this->getOpenSslConstant()));
+                \define('CRYPT_RSA_MODE', AES::ENGINE_OPENSSL);
             }
         }
     }
